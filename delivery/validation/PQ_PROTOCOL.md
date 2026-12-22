@@ -1,6 +1,6 @@
 # PQ protocol — Performance Qualification (W11)
 
-> **Status: executed 2026-12-22 on a clean tree of `326f8da` (14 suites: `crucible_testdata verify`
+> **Status: executed 2026-12-22 on a clean tree of `349a124` (14 suites: `crucible_testdata verify`
 > plus the OQ suites, all on the same commit; 1,294 passed, 0 failed, 65 ignored, 0 not run, 0
 > deviations); not yet signed by an independent reviewer.** The record is `PQ_2026-12-22.json` /
 > `.md` with `PQ_2026-12-22_logs\` at `C:\Users\josep\Projects\crucible-validation-pq-out`, outside

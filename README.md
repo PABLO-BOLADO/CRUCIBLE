@@ -23,6 +23,7 @@ delivery documents are what counts.
 
 | If you want to | Open |
 | --- | --- |
+| See the map of the delivery package | [`delivery/README.md`](delivery/README.md) |
 | Read the five-minute summary | [`delivery/EXECUTIVE_SUMMARY.md`](delivery/EXECUTIVE_SUMMARY.md) |
 | Walk the product on one page | [`delivery/guide/index.html`](delivery/guide/index.html) (interactive guide, with a recorded walkthrough) |
 | Watch the project presentation | [`delivery/presentations/CRUCIBLE_project_presentation.mp4`](delivery/presentations/CRUCIBLE_project_presentation.mp4) or the deck `.pptx` beside it |

@@ -1,6 +1,6 @@
 # OQ protocol — Operational Qualification (W11)
 
-> **Status: executed 2026-12-22 on a clean tree of `326f8da` (13 suites, 1,294 passed, 0 failed, 65
+> **Status: executed 2026-12-22 on a clean tree of `349a124` (13 suites, 1,294 passed, 0 failed, 65
 > ignored, 0 not run, 0 deviations; 82 of 83 requirements passed, `REQ-ENG-3` has no mapped test);
 > not yet signed by an independent reviewer.** The record is `OQ_2026-12-22.json` / `.md` with its
 > `OQ_2026-12-22_logs\` at `C:\Users\josep\Projects\crucible-validation-out`, outside the repository

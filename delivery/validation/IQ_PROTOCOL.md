@@ -1,6 +1,6 @@
 # IQ protocol — Installation Qualification (W11)
 
-> **Status: portable and MSI layouts executed 2026-12-22 on the signed build of `326f8da` (portable 11
+> **Status: portable and MSI layouts executed 2026-12-22 on the signed build of `3026a86` (portable 11
 > checks passed, MSI after install 17 passed, after uninstall 11 passed; `RESULTS.md` §14.4); the
 > clean-room run and a signature under a trusted certificate remain to be executed.** `iq_verify.ps1`
 > ran on the portable folder and on the per-user MSI installed and uninstalled on the authoring machine

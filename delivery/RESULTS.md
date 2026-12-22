@@ -665,12 +665,14 @@ self-signed). Earlier releases of the day were archived in
 ### 14.5 OQ and PQ executed records, 2026-12-22
 
 Both on the same clean tree (`commit_dirty: false`), without `-IncludeLong`, same machine and toolchain
-as §13.4 (rustc 1.99.1, cargo 1.99.1, 16 CPUs, 31.5 GiB RAM, mapping W11-1).
+as §13.4 (rustc 1.99.1, cargo 1.99.1, 16 CPUs, 31.5 GiB RAM, mapping W11-1). They ran on `349a124`,
+whose product code is the code of the release build `3026a86` (§14.4): the two commits differ only
+in `delivery/RESULTS.md`.
 
 | Qualification | Record | Location | Commit | Suites | Tests | Requirements | Deviations |
 | --- | --- | --- | --- | ---: | --- | --- | ---: |
-| OQ | `OQ_2026-12-22.json` (632,348 bytes), `OQ_2026-12-22.md` (175,964 bytes), `OQ_2026-12-22_logs\` (13 files, 215,640 bytes) | `C:\Users\josep\Projects\crucible-validation-out` | `326f8da3792abd5bd88af9d4135f9b43acbcb7f0` | 13 | 1,294 passed, 0 failed, 65 ignored, 0 skipped, 0 not run, 0 unmapped (1,359 in the inventory) | 82 passed, 0 failed, 1 without a mapped test (`REQ-ENG-3`) | 0 |
-| PQ | `PQ_2026-12-22.json` (632,828 bytes), `PQ_2026-12-22.md` (176,059 bytes), `PQ_2026-12-22_logs\` (14 files, 214,094 bytes) | `C:\Users\josep\Projects\crucible-validation-pq-out` | `326f8da3792abd5bd88af9d4135f9b43acbcb7f0` | 14 | 1,294 passed, 0 failed, 65 ignored, 0 skipped, 0 not run, 0 unmapped (1,359 in the inventory) | 82 passed, 0 failed, 1 without a mapped test (`REQ-ENG-3`) | 0 |
+| OQ | `OQ_2026-12-22.json` (632,352 bytes), `OQ_2026-12-22.md` (175,966 bytes), `OQ_2026-12-22_logs\` (13 files, 214,947 bytes) | `C:\Users\josep\Projects\crucible-validation-out` | `349a1242bd297b03f1346a93cfbbc49d28e2b30c` | 13 | 1,294 passed, 0 failed, 65 ignored, 0 skipped, 0 not run, 0 unmapped (1,359 in the inventory) | 82 passed, 0 failed, 1 without a mapped test (`REQ-ENG-3`) | 0 |
+| PQ | `PQ_2026-12-22.json` (632,832 bytes), `PQ_2026-12-22.md` (176,061 bytes), `PQ_2026-12-22_logs\` (14 files, 214,096 bytes) | `C:\Users\josep\Projects\crucible-validation-pq-out` | `349a1242bd297b03f1346a93cfbbc49d28e2b30c` | 14 | 1,294 passed, 0 failed, 65 ignored, 0 skipped, 0 not run, 0 unmapped (1,359 in the inventory) | 82 passed, 0 failed, 1 without a mapped test (`REQ-ENG-3`) | 0 |
 
 Per suite: crucible-core 236 passed / 1 ignored, crucible-ledger 45 / 1, crucible-load 83 / 0,
 crucible-pipeline 464 / 46 plus its SQLCipher-feature suite 1 / 0,
@@ -683,17 +685,50 @@ crucible-engine 229 / 16, crucible-cli 0 / 0, crucible-broker 4 / 1, xtask 16 / 
 An earlier attempt of this same day produced a PQ record with `commit_dirty: true`: the editor's
 formatter rewrote `testdata/gen/crucible_testdata/sets/c_massive/target.py` and
 `tools/guide/build_guide.py` while the run was in progress (AST-identical formatting, committed in
-`326f8da`). The two records above were re-run after that commit on the clean tree and replace it.
+`326f8da`). The records of that commit (byte-for-byte the same tests) were superseded after the
+publication review of §14.6 changed comments and documentation only; they are kept as
+`OQ_2026-12-22_326f8da.json` and `PQ_2026-12-22_326f8da.json` beside the current records.
 
 **Note on commit identifiers.** Later on 2026-12-22 the history of `main` was consolidated into
-fifteen signed commits, one per logical area, the last of which carries this exact tree; the 349
-commits of the development history (14 merges, 2026-12-07 to 2026-12-22) are kept reachable through
-the tag `archive/pre-consolidation-2026-12-22`. Every hash cited in this file and inside the
-validation records (`cdaa53c`, `20a35b5`, `9d53bed`, `de70354`, `f064919`, `326f8da`) still resolves
-with `git cat-file -t <hash>` through that tag and names the tree on which the run was taken; the
-release copy `RELEASE_NOTES.md` and the OQ/PQ records keep the hashes they were executed on.
+fifteen signed commits, one per logical area (`a8daa6d` carries that tree); the 349 commits of the
+development history (14 merges, 2026-12-07 to 2026-12-22) are kept reachable through the tag
+`archive/pre-consolidation-2026-12-22`. Every hash cited in this file and inside the validation
+records (`cdaa53c`, `20a35b5`, `9d53bed`, `de70354`, `f064919`, `326f8da`, `8c38b61`, `3026a86`)
+resolves with `git cat-file -t <hash>` and names the tree on which the run was taken; the release
+copy `RELEASE_NOTES.md` and the OQ/PQ records keep the hashes they were executed on.
 
 What these records still do not cover: an independent reviewer's sign-off (`OQ_PROTOCOL.md` /
 `PQ_PROTOCOL.md`), the clean-room run, the signing of the validation records, the R_rave and
 I_inform PQ runs (no reader) and any run on real clinical data. `TEST_INVENTORY.csv` and
 `TRACEABILITY_MATRIX.csv` keep their static `to be executed` status by design.
+
+### 14.6 Publication review, 2026-12-22
+
+A read of the package as an outside reviewer would open it found no product defect and ten
+presentation defects, all corrected in `8c38b61` (comments, documentation and two removed working
+files; no change to behaviour, confirmed by the OQ and PQ records of §14.5 running on the same
+product code):
+
+- the internal coordination file and the build checkpoint diary named working sessions and machine
+  paths; removed, with every reference to them rewritten (`INSTALL.md`, `delivery/install/wix/`,
+  `docs/20`, `docs/19`, source comments);
+- `FINAL_REPORT.md` still carried 2026-12-15 figures (1,037 cargo tests, "no MSI has been built");
+  rewritten as an accurate pointer to the delivery documents;
+- four statements contradicted the delivered system: "the executables are unsigned" (they are
+  signed with a test certificate), "until the data-root change lands" (the first start creates the
+  data root, qualified by IQ), "there is no installer... no IQ" (`INSTALL.md`, `TRANSPARENCY.md`)
+  and "Rave and InForm are profile names only" (`INSTALL.md` §4; the host reads four profiles);
+- `RESULTS.md` §5 and §13.2 kept interim wording ("to be measured in the final run", "never
+  installed", "unsigned") without saying that §14 supersedes it; both now say so;
+- the presentation deck dated the release 2026-12-21 on two slides; corrected to 2026-12-22 and
+  the video re-exported;
+- `LICENSE` added (copyright notice; no vendor data, no vendor trademarks beyond the product names
+  the public documentation uses);
+- README: status block, thousands separators, and pointers to the executive summary, the
+  interactive guide and the presentation video; version-control text no longer promises a remote;
+- `delivery/README.md` and `docs/README.md` added as entry points;
+- `IMPLEMENTATION_NOTES.md` keeps the engineering record; two lines that named an assistant session
+  were reworded.
+
+The documents outside `docs/` were checked afterwards: 61 markdown files, 48 relative links, none
+broken; `tools/check_document_figures.py` reports 0 discrepancies; `cargo fmt --all --check` clean.
