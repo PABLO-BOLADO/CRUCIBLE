@@ -1,0 +1,34 @@
+[package]
+name = "crucible-pipeline"
+description = "Source adapters and GATE 1 of CRUCIBLE (docs/01 §3.3)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+crucible-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+quick-xml = { workspace = true }
+regex = { workspace = true }
+toml = { workspace = true }
+rusqlite = { workspace = true }
+calamine = { workspace = true }
+odbc-api = { workspace = true }
+
+[features]
+# The materialization writes an SQLCipher database (docs/12 section 5.4). The
+# feature pulls OpenSSL through `libsqlite3-sys`, which `deny.toml` bans in
+# this graph, so it is off by default and a build without it refuses to write
+# the database rather than writing PHI unencrypted (IMPLEMENTATION_NOTES.md
+# D-156).
+sqlcipher = ["rusqlite/bundled-sqlcipher-vendored-openssl"]
+
+[dev-dependencies]
+# Only for the tests that read the real design of V_vault: the pipeline does
+# not depend on the contract adapters (docs/01 section 2), so a test that needs
+# the loaded design reads it through `crucible-load`. A dev-dependency links
+# nothing into a shipped executable (IMPLEMENTATION_NOTES.md D-92).
+crucible-load = { workspace = true }
