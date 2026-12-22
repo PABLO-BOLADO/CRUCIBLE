@@ -29,6 +29,7 @@ delivery documents are what counts.
 | Watch the project presentation | [`delivery/presentations/CRUCIBLE_project_presentation.mp4`](delivery/presentations/CRUCIBLE_project_presentation.mp4) or the deck `.pptx` beside it |
 | See a finished migration in two minutes, with no build | Serve `ui/crucible-ui/ui/` and open it in a browser ([`delivery/guides/USER_GUIDE.md`](delivery/guides/USER_GUIDE.md) §2). The list of studies opens; a recorded run opens read-only, in a guided or a technical view |
 | Know what was measured | [`delivery/RESULTS.md`](delivery/RESULTS.md) |
+| Know what it takes to integrate it in a Veeva Vault environment | [`delivery/INTEGRATION_NOTE.md`](delivery/INTEGRATION_NOTE.md) |
 | Know what it does not do | [`delivery/statements/KNOWN_LIMITATIONS.md`](delivery/statements/KNOWN_LIMITATIONS.md) |
 | Install the portable bundle (or the per-user MSI) | [`delivery/release/QUICKSTART.md`](delivery/release/QUICKSTART.md) and [`delivery/install/INSTALL.md`](delivery/install/INSTALL.md) |
 | Rebuild and re-verify everything | `cargo xtask ci`, then the end-to-end runs described in [`delivery/REBUILD.md`](delivery/REBUILD.md); the final measured figures are in [`delivery/RESULTS.md`](delivery/RESULTS.md) §14 |

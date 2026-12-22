@@ -15,6 +15,7 @@ here describes the **implemented** system; the design plan is in [`../docs/`](..
 | Rebuild and re-verify from source | [`REBUILD.md`](REBUILD.md) |
 | See the validation package (IQ, OQ, PQ) | [`validation/VALIDATION_PACKAGE.md`](validation/VALIDATION_PACKAGE.md) |
 | Know what stands between this delivery and a real study | [`ROADMAP_TO_PRODUCTION.md`](ROADMAP_TO_PRODUCTION.md) |
+| Plan the work of bringing it into a Veeva Vault (or another EDC) environment | [`INTEGRATION_NOTE.md`](INTEGRATION_NOTE.md) |
 | Operate, use or secure it | [`guides/OPERATOR_GUIDE.md`](guides/OPERATOR_GUIDE.md), [`guides/USER_GUIDE.md`](guides/USER_GUIDE.md), [`guides/SECURITY_GUIDE.md`](guides/SECURITY_GUIDE.md) |
 | Read the release notes of the built package | [`release/RELEASE_NOTES.md`](release/RELEASE_NOTES.md) |
 
@@ -22,7 +23,7 @@ here describes the **implemented** system; the design plan is in [`../docs/`](..
 
 | Path | Contents |
 | --- | --- |
-| `EXECUTIVE_SUMMARY.md`, `RESULTS.md`, `ROADMAP_TO_PRODUCTION.md`, `REBUILD.md` | The four narrative documents: what it is, what was measured, what is missing, how to rebuild it |
+| `EXECUTIVE_SUMMARY.md`, `RESULTS.md`, `ROADMAP_TO_PRODUCTION.md`, `INTEGRATION_NOTE.md`, `REBUILD.md` | The narrative documents: what it is, what was measured, what is missing, the work of integrating it in an EDC environment, and how to rebuild it |
 | `statements/` | Known limitations and the transparency / non-interference statement |
 | `guides/` | Operator, user and security guides |
 | `validation/` | IQ, OQ and PQ protocols, their runners, the static test inventory and the traceability matrix |
