@@ -54,10 +54,10 @@ measurement was 14,276–14,331 MB.
 
 ## 5. N_nhanes
 
-Figures measured through the host on 2026-12-14 for the H-265 settlement (the build of that day;
-the final run on the corrected build has not been executed yet, so the figures of that run — its
-build, duration per gate and memory peak — are **to be measured in the final run**). The full
-settlement is in §8; the findings are in `IMPLEMENTATION_NOTES.md`, Block 23.
+Figures measured through the host on 2026-12-14 for the H-265 settlement (the build of that day).
+The final run on the corrected build is recorded in §14.1; the figures below are kept as the record
+of the settlement day. The full settlement is in §8; the findings are in `IMPLEMENTATION_NOTES.md`,
+Block 23.
 
 - **Real package and `variants/seeded_defects`**: both close (`stage CLOSED`), 10 pairs, every
   row with information loaded, `held_rows` 0, `READBACK_MISMATCH` / `missing_in_v` /
@@ -455,8 +455,9 @@ The portable folder was produced by the `6bd54f7` build of §12.1; between `6bd5
 crate, interface or packaging source changed (the diff is the harness, the C_massive fixture, the
 validation runners, the inventory and documentation), so the folder is the HEAD sources.
 
-Not executed: the IQ of the per-user MSI (`-Layout msi`; the MSI was never installed), the clean-room
-run in Windows Sandbox, and the signing row (the binaries are unsigned).
+Not executed on 2026-12-18 (superseded by §14.4, which records the signed MSI, its IQ and the IQ of
+the portable folder): the IQ of the per-user MSI (`-Layout msi`; the MSI was never installed), the
+clean-room run in Windows Sandbox, and the signing row (the binaries were unsigned then).
 
 ### 13.3 OQ and PQ runners: corrections made to get a clean run
 
