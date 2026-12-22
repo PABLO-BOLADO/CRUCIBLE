@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CRUCIBLE MSI (W8, aligned with the portable package): WiX v5 source (built with WiX Toolset 5.0.2).
+
+  Installs the CRUCIBLE-portable folder produced by delivery/release/build-portable.ps1
+  (bin\, runtime\python\, share\verifier-py\, share\vaultsim\, demo\, config\,
+  README-FIRST.txt, SHA256SUMS.txt) per user, with no administrator rights:
+
+    %LOCALAPPDATA%\Programs\CRUCIBLE   the portable folder, same relative paths
+    %APPDATA%\Microsoft\Windows\Start Menu\Programs\CRUCIBLE\CRUCIBLE.lnk
+                                       shortcut to bin\crucible-ui.exe
+
+  No firewall rule, no service, no scheduled task, no local group, no ACL change and
+  no HKLM registry value is written. The data root is NOT created by the MSI: the
+  portable config\crucible.toml carries
+  data_root = '%LOCALAPPDATA%\CRUCIBLE\data', and the engine host creates that folder,
+  its keys and the demo project on first start (portable contract (d) in
+  COORDINATION.md). Until that engine change lands the operator creates the data root
+  and roles file as in delivery/release/QUICKSTART.md.
+
+  Uninstall removes the installed files, the Start Menu folder and shortcut, and the
+  Add/Remove Programs entry. The data root %LOCALAPPDATA%\CRUCIBLE\data is user data
+  and is NOT removed by the MSI; delete it separately if the procedure requires it.
+
+  Build it with the commands of README.md in this folder (or the MSI step of
+  delivery/release/make-release.ps1). It was built with WiX Toolset 5.0.2 and not
+  installed on the authoring machine (see README.md).
+
+  Preprocessor variables:
+    EngineVersion  version of the package (Cargo.toml); passed with -d
+    BundleDir      absolute path of the CRUCIBLE-portable folder; used by BundleFiles.wxs
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <?ifndef EngineVersion ?>
+  <?error EngineVersion must be defined (-d EngineVersion=<version>); see README.md ?>
+  <?endif?>
+  <?ifndef BundleDir ?>
+  <?error BundleDir must be defined (-d BundleDir=<CRUCIBLE-portable folder>); see README.md ?>
+  <?endif?>
+
+  <Package Name="CRUCIBLE"
+           Manufacturer="CRUCIBLE"
+           Version="$(var.EngineVersion)"
+           UpgradeCode="{6B6D1B0E-3C1E-4F2E-9A5D-5E0A7A1C0B01}"
+           Language="1033"
+           Codepage="1252"
+           InstallerVersion="500"
+           Scope="perUser"
+           Compressed="yes">
+
+    <SummaryInformation Description="CRUCIBLE clinical data migration workstation" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CRUCIBLE is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Add/Remove Programs: per-user entry created by the MSI itself. -->
+    <Property Id="ARPCOMMENTS" Value="CRUCIBLE portable package installed per user (no service, no firewall rule, no network listener; see QUICKSTART.md)" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <Feature Id="Main" Title="CRUCIBLE" Description="CRUCIBLE portable package per user and Start Menu shortcut"
+             Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="BundleFiles" />
+      <ComponentRef Id="C_StartMenuShortcut" />
+    </Feature>
+  </Package>
+
+  <!-- Per-user directories: %LOCALAPPDATA%\Programs\CRUCIBLE and the per-user Start Menu.
+       WiX v5 defines the standard directories itself: they are named here with
+       StandardDirectory instead of being re-declared under TARGETDIR. -->
+  <Fragment>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="CRUCIBLE" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ProgramMenuDir" Name="CRUCIBLE" />
+    </StandardDirectory>
+  </Fragment>
+
+  <!-- Start Menu folder with the UI shortcut. bin\crucible-ui.exe is required by
+       harvest-bundle.ps1, so the File Id below always exists. Key path is a per-user
+       registry value, removed with the component on uninstall. -->
+  <Fragment>
+    <DirectoryRef Id="ProgramMenuDir">
+      <Component Id="C_StartMenuShortcut" Guid="{C3000001-0000-4000-8000-000000000001}" Bitness="always64">
+        <Shortcut Id="SC_StartMenuUi" Name="CRUCIBLE"
+                  Description="CRUCIBLE clinical data migration workstation"
+                  Target="[#F_bin_crucible_ui_exe]" WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="RM_ProgramMenuDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\CRUCIBLE\Install" Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

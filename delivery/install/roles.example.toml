@@ -1,0 +1,35 @@
+# CRUCIBLE roles — example.
+#
+# Copy this file to `<data_root>\config\roles.toml` (for example
+# `C:\CRUCIBLE-data\config\roles.toml`) and edit it. The engine host reads it
+# ONLY from under the data root, never from the bundle folder. The file is
+# written by an administrator, never by the engine.
+#
+# The actor of every act is the Windows account of the caller, read by the host
+# from the named pipe. An account that is not listed here can call nothing
+# (every method answers CAPABILITY_DENIED); with no roles file nobody can call
+# anything. The pipe's access list admits only these SIDs, the host's account
+# and the administrators group.
+#
+# Replace the placeholder SID with the real Windows SID of each person; see
+# `whoami /user` on their account (for example S-1-5-21-1234567890-...).
+#
+# The four roles are:
+#   Operator    Run, Extract, Decide, AttachSignoff, ConfigChange ...
+#   Supervisor  adds ApproveGate2, Arbitrate, ApproveClose ...
+#   Auditor     AuditVerify, Arbitrate ...
+#   Release     ApproveGate4, ApproveCutover, Load, ApproveClose ...
+# The role-to-capability matrix is `Capability::roles()` in
+# `crates/crucible-core/src/taxonomy.rs` of the delivery sources.
+
+schema = "crucible.roles.v1"
+
+[[actor]]
+# EDIT: replace with the real SID of the operator account.
+sid = "S-1-5-21-0000000000-0000000000-0000000000-1001"
+roles = ["Operator", "Supervisor"]
+
+[[actor]]
+# EDIT: replace with the real SID of the reviewer account.
+sid = "S-1-5-21-0000000000-0000000000-0000000000-1002"
+roles = ["Auditor", "Release"]

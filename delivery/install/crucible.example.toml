@@ -1,0 +1,133 @@
+# CRUCIBLE configuration — example.
+#
+# Copy this file to `config\crucible.toml` (or `bin\config\crucible.toml`) in
+# the bundle and edit the values marked with EDIT. Unknown keys are refused by
+# the engine host.
+#
+#   [semantics]  everything that can change a result; enters the plan hash
+#   [source]     the source declaration; part of the extract, not of the plan
+#   [runtime]    how it runs; never enters the plan
+#   [project]    what `project create` records for the study
+#   [study]      the gate inputs of a run (commented out below; see the notes)
+#
+# The data root MUST be outside a synchronised folder (OneDrive, Dropbox,
+# Google Drive, iCloud) and on a BitLocker-encrypted volume.
+
+schema = "crucible.config.v1"
+
+[semantics]
+# Rows per block; fixed in the extract.
+rows_per_block = 1000000
+# Limits for manual review and decisions.
+max_manual_review_records = 50
+max_decisions_per_run = 120
+# Mapping thresholds, in basis points.
+tau_auto_bp = 3500
+s_min_assign_bp = 4000
+max_null_rate_required_bp = 500
+# Rows of the read-only sample of V.
+v_sample_rows = 100000
+# Minimum coverage of a proposed operation chain (basis points).
+rule_coverage_min_bp = 9500
+# Maximum NEW_ITEM proposals for one study.
+max_new_items_per_study = 10
+# Only CHECKED against the versions the engine embeds: writing another value
+# here changes nothing and is refused at host start.
+unicode_version = "18.0.0"
+tzdb_version = "2025b"
+
+[source]
+# Declared encoding and time zone of the legacy source; never "auto".
+encoding = "utf-8"
+timezone = "Europe/Madrid"
+# Optional declarations: uncomment and fill what the study needs.
+# connector = "odm-1.3.2"
+# path = "C:\\CRUCIBLE-source\\XP-301"   # EDIT: read-only source package
+# isolation = "SNAPSHOT"                  # required for a SQL source
+
+[runtime]
+project = "prj_xp-301"
+# EDIT: a local path outside any synchronised folder, on a BitLocker volume.
+data_root = "C:\\CRUCIBLE-data"
+# 0 = automatic worker count.
+n_workers = 0
+batch_rows = 65536
+worker_mem_bytes = 2147483648
+coordinator_mem_bytes = 1073741824
+profile_mem_bytes = 1073741824
+oom_max_halvings = 4
+max_bytes_per_block = 268435456
+min_free_disk_bytes = 21474836480
+availability_mode = "hold"
+inactivity_lock_minutes = 10
+
+[runtime.security]
+require_bitlocker = true
+require_firewall_block = true
+disallow_synced_data_root = true
+# The executables in this bundle are NOT code-signed. GATE 0 accepts them only
+# with allow_dev_unsigned = true, and every report is marked NOT VALID FOR
+# PRODUCTION. Set it to false once the executables are code-signed.
+allow_dev_unsigned = true
+
+[project]
+# What `project create` records in project.json.
+idempotency_domain = "XP-301 x target-vault"
+target_application = "vault-edc"
+# One of the declared sinks; sink_edc_migrator_package writes a package in vaultsim's own format,
+# written from public documentation and never validated against the real EDC Migrator:
+# sink_edc_migrator_package, sink_edc_api, sink_edc_internal,
+# sink_vault_objects, sink_file, sink_sql, sink_generic.
+sink = "sink_edc_migrator_package"
+# Source-system profile; only generic_odm has a reader in this build.
+source_profile = "generic_odm"
+source_profile_version = 1
+# <profile>/<name>@<version>; its profile must be the source_profile above.
+mapping_template = "generic_odm/cdash-core@3"
+# `required_external_signoffs` defaults to the sponsor's QA at the close act
+# ([[project.required_external_signoffs]] point = "close_act", role = "sponsor_qa").
+
+[project.identity_prod]
+# Kind is File, Sql or Http. EDIT: identity of the production destination.
+kind = "File"
+dsn = "C:\\CRUCIBLE-target\\XP-301"
+api_version = "26.1"
+hosts = []
+
+[project.identity_test]
+# Optional test destination identity (remove this table if the study has none).
+kind = "File"
+dsn = "C:\\CRUCIBLE-target\\XP-301-test"
+api_version = "26.1"
+hosts = []
+
+# ---------------------------------------------------------------------------
+# [study] — the gate inputs of a run. Uncomment and EDIT for each study.
+# Paths are absolute or relative to this configuration file. CRUCIBLE does not
+# ship a mapping template, a rulepack or a target design: they are study
+# inputs supplied by the operator.
+# ---------------------------------------------------------------------------
+# [study]
+# template = "C:\\CRUCIBLE-work\\XP-301\\mapping_template.json"
+# rulepack = "C:\\CRUCIBLE-work\\XP-301\\rulepack"
+# # Or, instead of a rulepack directory, the seed it is expanded from:
+# # rulepack_seed = "C:\\CRUCIBLE-work\\XP-301\\rulepack_seed.json"
+# bindings = "C:\\CRUCIBLE-work\\XP-301\\study_bindings.json"
+# design = "C:\\CRUCIBLE-work\\XP-301\\cde.json"
+# sites = "C:\\CRUCIBLE-work\\XP-301\\sites.csv"
+# source_system = "CRUCIBLE"
+# source_type = "migration"
+#
+# The only destination this build can exercise is the local test double
+# (`target_kind` must be "simulated"; a real Vault destination is refused).
+# It needs Python and the `share\vaultsim` package included in the bundle:
+# target_kind = "simulated"
+# `target_python` is passed as written to the process launcher (not resolved
+# against this file): use an absolute path or a name on PATH. With the
+# embedded runtime point it at the bundle's interpreter (absolute path):
+# target_python = "C:\\CRUCIBLE\\runtime\\python\\python.exe"   # EDIT: absolute or on PATH
+# target_module = "vaultsim"
+# `target_pythonpath` IS resolved relative to this configuration file, so
+# from config\crucible.toml `..\share\vaultsim` is <bundle>\share\vaultsim:
+# target_pythonpath = "..\\share\\vaultsim"
+# target_db = "C:\\CRUCIBLE-target\\XP-301\\vaultsim.db"

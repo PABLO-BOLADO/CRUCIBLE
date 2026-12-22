@@ -1,0 +1,34 @@
+<Configuration>
+  <!--
+    CRUCIBLE clean-room test in Windows Sandbox (prepared, not run by the project).
+
+    Before double-clicking this file:
+      1. Create two folders on the host, for example C:\CRUCIBLE-sandbox-input and
+         C:\CRUCIBLE-sandbox-output, and replace the two HostFolder paths below.
+      2. Put in the input folder: CRUCIBLE-portable-<version>.zip, CRUCIBLE-<version>-x64.msi,
+         SHA256SUMS.txt (listing both the ZIP and the MSI), sandbox-test.ps1 (this folder) and,
+         to include the offline package check, verify-release.ps1 (delivery\release\).
+      3. The input folder is shared READ-ONLY; the output folder is the only writable share and
+         receives the report and the MSI logs.
+
+    Networking is disabled. Activating the Windows Sandbox feature is a step the user decides
+    and performs on their machine (Windows Features: "Windows Sandbox"); nothing in this
+    repository activates it.
+  -->
+  <Networking>Disable</Networking>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\CRUCIBLE-sandbox-input</HostFolder>
+      <SandboxFolder>C:\Sandbox\input</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\CRUCIBLE-sandbox-output</HostFolder>
+      <SandboxFolder>C:\Sandbox\output</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Sandbox\input\sandbox-test.ps1 -InputDir C:\Sandbox\input -OutputDir C:\Sandbox\output</Command>
+  </LogonCommand>
+</Configuration>

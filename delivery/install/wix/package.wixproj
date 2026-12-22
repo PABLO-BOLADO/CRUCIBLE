@@ -1,0 +1,18 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    WiX v4/v5 SDK-style project for the CRUCIBLE per-user MSI (aligned with the
+    CRUCIBLE-portable folder produced by delivery/release/build-portable.ps1).
+    The SDK version above matches the wix global tool used in README.md; change both
+    together if the build machine has another WiX 4.x/5.x version. `wix build`
+    (README.md) is the supported command; `dotnet build package.wixproj
+    -p:EngineVersion=... -p:BundleDir=...` is the equivalent MSBuild path.
+    No WiX extension is needed: the MSI has no firewall rules, no custom actions and
+    no service (per-user installation, Start Menu shortcut only).
+  -->
+  <PropertyGroup>
+    <OutputName>CRUCIBLE</OutputName>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <DefineConstants>EngineVersion=$(EngineVersion);BundleDir=$(BundleDir)</DefineConstants>
+  </PropertyGroup>
+</Project>

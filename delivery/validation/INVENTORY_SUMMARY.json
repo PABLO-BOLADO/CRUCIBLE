@@ -1,0 +1,45 @@
+{
+  "mapping_version": "W11-1",
+  "execution_status": "to be executed",
+  "requirements": 83,
+  "cargo_tests": 1160,
+  "pytest_tests": 199,
+  "tests_without_requirement": 0,
+  "cargo_by_area": {
+    "crucible-broker": 5,
+    "crucible-core": 237,
+    "crucible-engine": 245,
+    "crucible-ledger": 46,
+    "crucible-load": 83,
+    "crucible-pipeline": 511,
+    "ui": 17,
+    "xtask": 16
+  },
+  "cargo_by_numbered_test_file": 100,
+  "pytest_by_file": {
+    "test_a_control.py": 14,
+    "test_b_poor.py": 20,
+    "test_c_massive.py": 17,
+    "test_core.py": 17,
+    "test_design_change.py": 11,
+    "test_i_inform.py": 8,
+    "test_inject.py": 7,
+    "test_n_nhanes.py": 18,
+    "test_provenance.py": 4,
+    "test_r_ist.py": 13,
+    "test_r_rave.py": 8,
+    "test_resident.py": 3,
+    "test_template_casts.py": 4,
+    "test_v_ist.py": 15,
+    "test_v_vault.py": 10,
+    "test_vaultsim.py": 17,
+    "test_vaultsim_http.py": 9,
+    "test_vaultsim_stream.py": 4
+  },
+  "requirements_with_cargo_tests": 79,
+  "requirements_with_pytest_tests": 47,
+  "requirements_without_any_mapped_test": [
+    "REQ-ENG-3"
+  ],
+  "numbered_tests_mapped": 110
+}
