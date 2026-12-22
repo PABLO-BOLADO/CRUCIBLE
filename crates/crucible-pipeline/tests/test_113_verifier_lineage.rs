@@ -16,6 +16,13 @@ use crucible_pipeline::gate3::transform::{BRow, PairOutcome, Profile, Structural
 use crucible_pipeline::gate4::lineage;
 use crucible_pipeline::gate4::readback::{Outcome as VOutcome, VCell};
 
+/// A row map built from its cells, as the tests write them.
+fn rowmap_of<const N: usize>(
+    cells: [(String, String); N],
+) -> crucible_pipeline::gate3::rowmap::RowMap {
+    cells.into_iter().collect()
+}
+
 fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("..")
@@ -97,13 +104,13 @@ fn b_rows() -> Vec<BRow> {
                 form_seq: 1,
                 ..StructuralKey::default()
             },
-            items: BTreeMap::from([
+            items: rowmap_of([
                 ("STUDYID".to_string(), "XP-301".to_string()),
                 ("USUBJID".to_string(), format!("XP301-001-800{ordinal}")),
             ]),
             profile: Profile::T1,
             multiplexed: false,
-            shadow: BTreeMap::from([
+            shadow: rowmap_of([
                 ("__src_object".to_string(), "DM".to_string()),
                 ("__src_row".to_string(), ordinal.to_string()),
             ]),

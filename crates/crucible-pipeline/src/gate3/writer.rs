@@ -132,7 +132,7 @@ pub fn write_pair(
                     .filter(|key| {
                         key.starts_with("__src_")
                             && !matches!(
-                                key.as_str(),
+                                *key,
                                 "__src_object" | "__src_row" | "__src_idx" | "__src_constant"
                             )
                     })
@@ -249,13 +249,13 @@ fn columns_of(rows: &[&BRow]) -> Vec<Column> {
     let mut shadow_names: Vec<String> = Vec::new();
     for row in rows {
         for name in row.items.keys() {
-            if !item_names.contains(name) {
-                item_names.push(name.clone());
+            if !item_names.iter().any(|known| known == name) {
+                item_names.push(name.to_string());
             }
         }
         for name in row.shadow.keys() {
-            if !shadow_names.contains(name) {
-                shadow_names.push(name.clone());
+            if !shadow_names.iter().any(|known| known == name) {
+                shadow_names.push(name.to_string());
             }
         }
     }
@@ -312,7 +312,7 @@ fn columns_of(rows: &[&BRow]) -> Vec<Column> {
         columns.push(text_column(
             name,
             rows.iter()
-                .map(|row| row.items.get(name).cloned().unwrap_or_default())
+                .map(|row| row.items.get(name).unwrap_or_default().to_string())
                 .collect(),
         ));
     }
@@ -320,7 +320,7 @@ fn columns_of(rows: &[&BRow]) -> Vec<Column> {
         columns.push(text_column(
             name,
             rows.iter()
-                .map(|row| row.shadow.get(name).cloned().unwrap_or_default())
+                .map(|row| row.shadow.get(name).unwrap_or_default().to_string())
                 .collect(),
         ));
     }

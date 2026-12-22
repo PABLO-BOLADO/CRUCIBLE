@@ -96,6 +96,61 @@ pub fn encrypt(recipient: &Recipient, plaintext: &[u8]) -> Result<Vec<u8>> {
     })
 }
 
+/// Encrypts one stream to one recipient **as it is written**: the returned
+/// writer emits the same age v1 stream as [`encrypt`], chunk by chunk, without
+/// holding the plaintext or the whole ciphertext in memory.
+///
+/// The caller writes the plaintext through the [`std::io::Write`] interface
+/// and calls [`EncryptStream::finish`] to complete the stream (the age
+/// footer). Dropping it unfinished leaves a truncated stream that no key opens.
+pub fn encrypt_stream<W: std::io::Write>(
+    recipient: &Recipient,
+    output: W,
+) -> Result<EncryptStream<W>> {
+    let encryptor =
+        age::Encryptor::with_recipients(std::iter::once(&recipient.0 as &dyn age::Recipient))
+            .map_err(|_| {
+                CrucibleError::new(ErrorCode::Io)
+                    .with_address("age: the stream cannot be encrypted")
+            })?;
+    let inner = encryptor.wrap_output(output).map_err(|_| {
+        CrucibleError::new(ErrorCode::Io).with_address("age: the stream cannot be encrypted")
+    })?;
+    Ok(EncryptStream { inner })
+}
+
+/// The writer of [`encrypt_stream`]: an age v1 stream produced as it receives
+/// the plaintext.
+pub struct EncryptStream<W: std::io::Write> {
+    inner: age::stream::StreamWriter<W>,
+}
+
+impl<W: std::io::Write> EncryptStream<W> {
+    /// Writes the end of the stream (the age footer) and flushes the output,
+    /// and hands back the writer it was given.
+    pub fn finish(self) -> Result<W> {
+        self.inner.finish().map_err(|_| {
+            CrucibleError::new(ErrorCode::Io).with_address("age: the stream cannot be completed")
+        })
+    }
+}
+
+impl<W: std::io::Write> std::fmt::Debug for EncryptStream<W> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("EncryptStream(age v1)")
+    }
+}
+
+impl<W: std::io::Write> std::io::Write for EncryptStream<W> {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.inner.write(buf)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.inner.flush()
+    }
+}
+
 /// Decrypts one stream with one identity.
 pub fn decrypt(identity: &Identity, ciphertext: &[u8]) -> Result<Vec<u8>> {
     age::decrypt(&identity.0, ciphertext).map_err(|_| {

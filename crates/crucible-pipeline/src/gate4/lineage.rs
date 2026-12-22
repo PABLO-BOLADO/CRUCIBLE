@@ -356,7 +356,7 @@ fn leaves_ab(
     let mut b_addresses: BTreeMap<(String, String), String> = BTreeMap::new();
     for row in &outcome.rows {
         for (item, value) in &row.items {
-            b_addresses.insert((row.b_id.clone(), item.clone()), digest_of_text(value));
+            b_addresses.insert((row.b_id.clone(), item.to_string()), digest_of_text(value));
         }
     }
     for ((b_id, item), value_digest) in &b_addresses {
@@ -876,13 +876,17 @@ fn push_cells_of_b(
             .get("__src_row")
             .and_then(|text| text.parse::<u64>().ok())
             .unwrap_or(0);
-        let source_object = row.shadow.get("__src_object").cloned().unwrap_or_default();
+        let source_object = row
+            .shadow
+            .get("__src_object")
+            .unwrap_or_default()
+            .to_string();
         for (item, value) in &row.items {
             let target = item.strip_suffix(":unit").unwrap_or(item);
             let Some(sources) = sources_of.get(target) else {
                 return Err(LineageError::BCellWithoutOrigin {
                     b_id: row.b_id.clone(),
-                    item: item.clone(),
+                    item: item.to_string(),
                 });
             };
             let source = sources
@@ -902,7 +906,7 @@ fn push_cells_of_b(
                 if !address_is_a_cell_of_a(&source, object, rows, columns, letters) {
                     return Err(LineageError::DanglingOrigin {
                         b_id: row.b_id.clone(),
-                        item: item.clone(),
+                        item: item.to_string(),
                         source: source.clone(),
                     });
                 }
@@ -1110,7 +1114,11 @@ pub fn origins_of(
             .get("__src_row")
             .and_then(|text| text.parse::<u64>().ok())
             .unwrap_or(0);
-        let object = row.shadow.get("__src_object").cloned().unwrap_or_default();
+        let object = row
+            .shadow
+            .get("__src_object")
+            .unwrap_or_default()
+            .to_string();
         for item in row.items.keys() {
             let target = item.strip_suffix(":unit").unwrap_or(item);
             // A target no mapping writes has **no** origin: the entry is left
@@ -1130,7 +1138,7 @@ pub fn origins_of(
             } else {
                 format!("{target}@{}", sources.join("+"))
             };
-            out.insert((row.b_id.clone(), item.clone()), (source, rule));
+            out.insert((row.b_id.clone(), item.to_string()), (source, rule));
         }
     }
     out
@@ -1277,7 +1285,11 @@ pub fn write_evidence(path: &Path, inputs: &[EvidenceInput]) -> Result<(), Strin
                 .get("__src_row")
                 .and_then(|text| text.parse::<u64>().ok())
                 .unwrap_or(0);
-            let src_object = row.shadow.get("__src_object").cloned().unwrap_or_default();
+            let src_object = row
+                .shadow
+                .get("__src_object")
+                .unwrap_or_default()
+                .to_string();
             let line = json!({
                 "kind": "b",
                 "id": row.b_id,

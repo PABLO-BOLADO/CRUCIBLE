@@ -286,7 +286,7 @@ struct Index<'a> {
 }
 
 fn shadow(row: &crucible_pipeline::gate3::transform::BRow, name: &str) -> String {
-    row.shadow.get(name).cloned().unwrap_or_default()
+    row.shadow.get(name).unwrap_or_default().to_string()
 }
 
 impl<'a> Index<'a> {
@@ -1102,7 +1102,7 @@ mod tests {
                 item_group: form.to_string(),
                 item_group_seq: 1,
             },
-            items: BTreeMap::new(),
+            items: crucible_pipeline::gate3::rowmap::RowMap::new(),
             profile: crucible_pipeline::gate3::transform::Profile::T1,
             multiplexed: false,
             shadow,

@@ -317,7 +317,7 @@ fn main() {
         let mut by_item: BTreeMap<String, u64> = BTreeMap::new();
         for row in &outcome.rows {
             for key in row.items.keys() {
-                *by_item.entry(key.clone()).or_insert(0) += 1;
+                *by_item.entry(key.to_string()).or_insert(0) += 1;
             }
         }
         println!("VS items: {by_item:?}");

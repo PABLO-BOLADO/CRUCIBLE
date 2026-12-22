@@ -577,8 +577,8 @@ pub fn write_package_with_filter(
             // record id — or the accession number of a transfer that carries
             // none — and the audit records of that record.
             let provenance = request.provenance.row(
-                row.shadow.get("__legacy_record_id").map(String::as_str),
-                row.shadow.get("__legacy_accession").map(String::as_str),
+                row.shadow.get("__legacy_record_id"),
+                row.shadow.get("__legacy_accession"),
             );
             for column in &columns {
                 record.push(match column.as_str() {
@@ -601,7 +601,7 @@ pub fn write_package_with_filter(
                             .strip_suffix(UNIT_SUFFIX)
                             .map(|name| format!("{name}:unit"))
                             .unwrap_or_else(|| other.to_string());
-                        let value = row.items.get(&target).cloned().unwrap_or_default();
+                        let value = row.items.get(&target).unwrap_or_default().to_string();
                         if value.chars().any(is_unicode_hyphen) {
                             lint.hyphen_minus_only = false;
                         }

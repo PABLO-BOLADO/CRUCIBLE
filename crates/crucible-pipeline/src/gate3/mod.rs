@@ -8,6 +8,7 @@
 //! | [`audit`] | Auditor 1 in flight, the blind Auditor 2 with the commitment and the reveal, the arbitration and the three-way decision (docs/04 §3.7, §3.2.1–§3.2.5) |
 //! | [`writer`] | `B/blocks/` and `B/held/`, written through a temporary file and an atomic rename so that GATE 3 is resumable (docs/04 §3.2) |
 //! | [`row_outcome`] | the outcome of every source row and the closed proofs of a `SKIP` (docs/03 §2.5, docs/04 §3.5, H-250, test 110) |
+//! | [`rowmap`] | the named cells of a row of B, kept in one allocation per map (W0) |
 //!
 //! **D16 and H-250.** A row that does not reach B is **held**, never dropped:
 //! it goes to `B/held/` with its disposition and its reason, and it waits for
@@ -17,6 +18,7 @@ pub mod audit;
 pub mod coverage;
 pub mod events;
 pub mod row_outcome;
+pub mod rowmap;
 pub mod tranche;
 pub mod transform;
 pub mod writer;

@@ -349,7 +349,7 @@ pub fn coverage_of(
             let Some(origin) = origins.get(item).copied() else {
                 return Err(CoverageError::BCellWithoutOrigin {
                     b_id: row.b_id.clone(),
-                    item: item.clone(),
+                    item: item.to_string(),
                 });
             };
             *b_by_origin.entry(origin_name(origin)).or_insert(0) += 1;

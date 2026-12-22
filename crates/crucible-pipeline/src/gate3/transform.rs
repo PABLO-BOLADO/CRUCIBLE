@@ -150,14 +150,14 @@ pub struct BRow {
     pub key: StructuralKey,
     /// The items, by name, in the wire format of their type; a value that is
     /// not sent is absent.
-    pub items: BTreeMap<String, String>,
+    pub items: super::rowmap::RowMap,
     /// The profile of the row.
     pub profile: Profile,
     /// `true` when the row expands to several rows of B (`explode`).
     pub multiplexed: bool,
     /// The shadow columns: `__src_object`, `__src_row`, `__src_idx` and one
     /// `__src_<letter>` per consumed column (docs/04 §3.3).
-    pub shadow: BTreeMap<String, String>,
+    pub shadow: super::rowmap::RowMap,
     /// The defects that made the row T5.
     pub defects: Vec<Defect>,
 }
@@ -282,18 +282,18 @@ pub struct TransformRequest<'a> {
 const ACCESSION_COLUMN: &str = "ACCSNUM";
 
 /// One row of B before its sequences are assigned.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 struct Draft {
     row_ordinal: u64,
-    items: BTreeMap<String, String>,
-    shadow: BTreeMap<String, String>,
+    items: super::rowmap::RowMap,
+    shadow: super::rowmap::RowMap,
     defects: Vec<Defect>,
     /// Non-fatal defects of a row that still reaches B (soft rulepack ranges,
     /// T4, docs/06 §2): the row is loaded with them, never in silence.
     soft_defects: Vec<Defect>,
     /// Digest of the RAW cells of the row without the row ordinal: two rows
     /// with the same digest are exact duplicates.
-    content_digest: String,
+    content_digest: Hash,
     /// The row carries a signed row decision.
     has_decision: bool,
     /// The RAW text of the sequence `order_by` columns of the pair: two rows
@@ -311,8 +311,8 @@ struct Draft {
     item_group: String,
     key_complete: bool,
     natural_key: Vec<u8>,
-    union_tag: String,
-    raw_digest: String,
+    union_tag: std::sync::Arc<str>,
+    raw_digest: Hash,
     /// The INTERP text of every source column, for `order_by` (docs/21 section
     /// 0.6: "source columns after their operations").
     order_values: BTreeMap<String, String>,
@@ -339,6 +339,45 @@ struct Draft {
     /// The event instance the row was placed into; `None` when the plan has
     /// no event source, so the row creates its own instance.
     event_resolved: bool,
+}
+
+impl Default for Draft {
+    /// A draft with no cells. Both digests are written before the draft is
+    /// read (`collect_drafts`); the default is the digest of no bytes, never a
+    /// digest of a row.
+    fn default() -> Self {
+        Draft {
+            row_ordinal: 0,
+            items: super::rowmap::RowMap::new(),
+            shadow: super::rowmap::RowMap::new(),
+            defects: Vec::new(),
+            soft_defects: Vec::new(),
+            content_digest: Hash::of(&[]),
+            has_decision: false,
+            raw_order_values: Vec::new(),
+            conflict_key: Vec::new(),
+            multiplexed: false,
+            site: String::new(),
+            subject: String::new(),
+            event_group: String::new(),
+            event: String::new(),
+            item_group: String::new(),
+            key_complete: false,
+            natural_key: Vec::new(),
+            union_tag: std::sync::Arc::from(""),
+            raw_digest: Hash::of(&[]),
+            order_values: BTreeMap::new(),
+            order_items: std::sync::Arc::new(BTreeMap::new()),
+            order_floats: BTreeMap::new(),
+            order_numeric: BTreeMap::new(),
+            sequences: std::sync::Arc::new(Vec::new()),
+            pair_index: 0,
+            event_group_seq: 0,
+            form_seq: 0,
+            item_group_seq: 0,
+            event_resolved: false,
+        }
+    }
 }
 
 /// A comparable sort value of `order_by` (docs/21 section 0.6 rule 3): `NULL`
@@ -714,11 +753,17 @@ fn drafts_defect_subject(defects: &mut Vec<Defect>, table: &str) {
 }
 
 pub(crate) fn content_digest_of(row: &crate::extract::blocks::SnapshotRow) -> String {
+    content_digest_hash(row).to_b3()
+}
+
+/// The same digest as a hash: a draft of C_massive is one per row, and the
+/// text of a digest is another allocation per row.
+fn content_digest_hash(row: &crate::extract::blocks::SnapshotRow) -> Hash {
     let mut hasher = PlainHasher::new();
     for cell in &row.cells {
         hasher.update(&crucible_core::canonical::raw_encode(cell));
     }
-    hasher.finish().to_b3()
+    hasher.finish()
 }
 
 /// `true` when `text` is the canonical text of a number: an optional `-`, an
@@ -840,12 +885,12 @@ pub fn transform_object(
     // Exact duplicate rows: the second and later copies of the same RAW content
     // are DUPLICATE_ROW (a repeating container has no other duplicate check).
     for pair_index in 0..pairs.len() {
-        let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+        let mut seen: BTreeMap<Hash, usize> = BTreeMap::new();
         for index in 0..drafts.len() {
             if drafts[index].pair_index != pair_index || !drafts[index].defects.is_empty() {
                 continue;
             }
-            let digest = drafts[index].content_digest.clone();
+            let digest = drafts[index].content_digest;
             // A signed decision on the copy says what it is: a `CORRECT` row is
             // a record of its own.
             if seen.insert(digest, index).is_some() && !drafts[index].has_decision {
@@ -1002,7 +1047,7 @@ pub fn transform_object(
                 row_ordinal: draft.row_ordinal,
                 held: Held::PendingDecision,
                 defects,
-                raw_digest: draft.raw_digest,
+                raw_digest: draft.raw_digest.to_b3(),
             });
             continue;
         }
@@ -1018,13 +1063,17 @@ pub fn transform_object(
             item_group_seq: draft.item_group_seq,
         };
         let cells = draft.items.len() as u64;
+        let mut items = draft.items;
+        let mut shadow = draft.shadow;
+        items.shrink_to_fit();
+        shadow.shrink_to_fit();
         let b_row = BRow {
             b_id: format!("{}#{}:{}.0", pair.target, pair.table, draft.row_ordinal),
             key,
-            items: draft.items,
+            items,
             profile,
             multiplexed: draft.multiplexed,
-            shadow: draft.shadow,
+            shadow,
             defects: draft.soft_defects,
         };
         outcome.totals.b_rows += 1;
@@ -1445,11 +1494,11 @@ fn collect_drafts(
         }
         let mut draft = Draft {
             row_ordinal: row.row_ordinal,
-            union_tag: pair.union_tag.clone(),
+            union_tag: std::sync::Arc::from(pair.union_tag.as_str()),
             sequences: std::sync::Arc::clone(&sequences),
             pair_index,
             order_items: std::sync::Arc::clone(&order_items),
-            content_digest: content_digest_of(row),
+            content_digest: content_digest_hash(row),
             has_decision: decision.is_some(),
             ..Draft::default()
         };
@@ -1697,7 +1746,7 @@ fn collect_drafts(
             .items
             .keys()
             .filter_map(|key| key.strip_suffix(":unit"))
-            .filter(|item| !draft.items.contains_key(*item))
+            .filter(|item| !draft.items.contains_key(item))
             .map(|item| format!("{item}:unit"))
             .collect();
         for key in orphans {
@@ -1736,7 +1785,10 @@ fn collect_drafts(
             if corrected_columns.contains(&bare) {
                 continue;
             }
-            let unit_code = draft.items.get(&format!("{target}:unit")).cloned();
+            let unit_code = draft
+                .items
+                .get(&format!("{target}:unit"))
+                .map(str::to_string);
             if let Some(reason) = range_violation(
                 &request.context.rulepack.ranges,
                 &source,
@@ -2095,7 +2147,7 @@ fn collect_drafts(
                 continue;
             };
             let text = match source_target.get(&column.name) {
-                Some(item) => draft.items.get(item).cloned().unwrap_or_default(),
+                Some(item) => draft.items.get(item).unwrap_or_default().to_string(),
                 None => match crate::transform::initial::initial_value(cell) {
                     crate::transform::initial::Initial::Value(value) => {
                         wire_encode(&value, None, false).unwrap_or_default()
@@ -2388,7 +2440,7 @@ fn assign_sequences(drafts: &mut [Draft], target: &str, request: &TransformReque
 
 /// The sort key of a row of a partition: the declared `order_by`, the position
 /// of the `design_order` code, the natural key of A and the `union_tag`.
-type RowKey = (Vec<SortValue>, usize, Vec<u8>, String, usize);
+type RowKey = (Vec<SortValue>, usize, Vec<u8>, std::sync::Arc<str>, usize);
 
 /// Numbers one level of the structural key.
 #[allow(clippy::too_many_arguments)]
@@ -2540,7 +2592,7 @@ fn number_level<P, L, R, N, C, S>(
                         };
                         let text = match draft.order_values.get(bare) {
                             Some(text) => text.clone(),
-                            None => draft.items.get(bare).cloned().unwrap_or_default(),
+                            None => draft.items.get(bare).unwrap_or_default().to_string(),
                         };
                         base.push(match draft.order_floats.get(bare) {
                             Some(value) => SortValue::of_float(*value),
@@ -2550,7 +2602,7 @@ fn number_level<P, L, R, N, C, S>(
                 }
                 let position = match rule.and_then(|rule| rule.design_order.as_ref()) {
                     Some(item) => {
-                        let text = draft.items.get(item).cloned().unwrap_or_default();
+                        let text = draft.items.get(item).unwrap_or_default().to_string();
                         codelist_position(item, &text)
                     }
                     None => 0,
@@ -2760,13 +2812,13 @@ pub fn b_row_digest(row: &BRow) -> String {
 }
 
 /// The digest of the RAW cells of a row of A.
-fn raw_digest_of(row: &crate::extract::blocks::SnapshotRow) -> String {
+fn raw_digest_of(row: &crate::extract::blocks::SnapshotRow) -> Hash {
     let mut hasher = PlainHasher::new();
     hasher.update(&row.row_ordinal.to_be_bytes());
     for cell in &row.cells {
         hasher.update(&crucible_core::canonical::raw_encode(cell));
     }
-    hasher.finish().to_b3()
+    hasher.finish()
 }
 
 /// The digest of the RAW digests of the **held** rows of a pair, in order.

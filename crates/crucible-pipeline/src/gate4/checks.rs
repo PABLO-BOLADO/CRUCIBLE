@@ -192,7 +192,7 @@ pub fn check(
                         None
                     };
                     if let Some(allowed) = allowed {
-                        if !allowed.contains(text.as_str()) {
+                        if !allowed.contains(text) {
                             out.defects.push(CheckDefect {
                                 check: "codelist_codes",
                                 subject: identity.clone(),
@@ -212,7 +212,7 @@ pub fn check(
                             })
                             .unwrap_or_default();
                         // A codelist with no codes accepts no code.
-                        if !allowed.contains(text.as_str()) {
+                        if !allowed.contains(text) {
                             out.defects.push(CheckDefect {
                                 check: "codelist_codes",
                                 subject: identity.clone(),

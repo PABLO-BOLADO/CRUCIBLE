@@ -284,7 +284,7 @@ mod tests {
         BRow {
             b_id: format!("DM#DM:{ordinal}.0"),
             key: StructuralKey::default(),
-            items: BTreeMap::new(),
+            items: crate::gate3::rowmap::RowMap::new(),
             profile: Profile::T1,
             multiplexed: false,
             shadow: [("__src_row".to_string(), ordinal.to_string())]

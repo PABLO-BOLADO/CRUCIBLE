@@ -177,6 +177,65 @@ pub fn write_atrest_in_place(path: &Path, plaintext: &[u8]) -> Result<()> {
     }
 }
 
+/// Writes a file at rest **as its bytes are produced**: `fill` writes the
+/// plaintext into the stream, which is encrypted to the project data key of
+/// the directory (when one is registered) through an age stream straight into
+/// a sibling temporary file, flushed to the volume and renamed over the target
+/// when `fill` returns `Ok`.
+///
+/// No full copy of the plaintext or of the ciphertext is held in memory: the
+/// sealed B of a study at scale is written this way (W0). The returned path is
+/// the one written, as in [`write_atrest`].
+pub fn write_atrest_streaming<F>(path: &Path, fill: F) -> Result<PathBuf>
+where
+    F: FnOnce(&mut dyn std::io::Write) -> Result<()>,
+{
+    use std::io::Write;
+    let (target, identity) = match key_for(path) {
+        Some(identity) => (
+            PathBuf::from(format!("{}{}", path.to_string_lossy(), AGE_SUFFIX)),
+            Some(identity),
+        ),
+        None => (path.to_path_buf(), None),
+    };
+    if let Some(parent) = target.parent() {
+        std::fs::create_dir_all(parent).map_err(|_| io("at rest: directory"))?;
+    }
+    crate::atomic::write_atomic_with(&target, |file| {
+        let mut buffered = std::io::BufWriter::with_capacity(1 << 20, file);
+        let result = match &identity {
+            Some(identity) => {
+                match crucible_core::age::encrypt_stream(&identity.recipient(), &mut buffered) {
+                    Ok(mut stream) => {
+                        let written = fill(&mut stream);
+                        written.and_then(|()| stream.finish().map(|_| ()))
+                    }
+                    Err(error) => Err(error),
+                }
+            }
+            None => fill(&mut buffered),
+        };
+        result.and_then(|()| {
+            buffered
+                .flush()
+                .map_err(|_| io("at rest: the stream cannot be flushed"))
+        })
+    })?;
+    if identity.is_some() {
+        // A plaintext file left at the unencrypted path by an earlier writer
+        // must not survive beside the sealed one.
+        if path.exists() {
+            let _ = std::fs::remove_file(path);
+        }
+    } else {
+        let stale = PathBuf::from(format!("{}{}", path.to_string_lossy(), AGE_SUFFIX));
+        if stale.exists() {
+            let _ = std::fs::remove_file(stale);
+        }
+    }
+    Ok(target)
+}
+
 /// Every regular file under `directory`, in path order.
 fn files_under(directory: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
     let entries = match std::fs::read_dir(directory) {

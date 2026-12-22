@@ -566,6 +566,28 @@ struct SealedEvents {
     records: Vec<((String, u64), String)>,
 }
 
+/// A writer that feeds every byte to a BLAKE3 hasher as it passes through
+/// (`PlainHasher` | `Hash::of`): the digest of a file written as a stream is
+/// the digest of its plaintext, taken while it is written (W0).
+struct HashingWriter<'a, W: std::io::Write + ?Sized> {
+    inner: &'a mut W,
+    hasher: &'a mut crucible_core::hash::PlainHasher,
+}
+
+impl<W: std::io::Write + ?Sized> std::io::Write for HashingWriter<'_, W> {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        // The bytes are written whole before they count: a short write must
+        // not hash a byte that never reached the file.
+        self.inner.write_all(buf)?;
+        self.hasher.update(buf);
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.inner.flush()
+    }
+}
+
 fn seal_events(table: &events::EventTable) -> Result<Vec<u8>> {
     let sealed = SealedEvents {
         by_subject: table
@@ -1650,9 +1672,30 @@ fn gate3_state_with(study: &Study, from_b: bool) -> Result<Gate3State> {
         events: Some(&table),
         decisions: Some(&decisions),
     };
-    let mut outcomes = Vec::new();
+    // The sequences are assigned over the partitions of the structural key of
+    // the **object** (docs/21 section 0.6), so an object with several pairs is
+    // transformed once and its outcomes are handed out in the order of the
+    // compiled plan: a pair never transforms its object a second time (two
+    // pairs of one object would otherwise draft the whole object twice, in
+    // memory).
+    let mut pending: BTreeMap<String, transform::PairOutcome> = BTreeMap::new();
+    let mut transformed: BTreeSet<String> = BTreeSet::new();
+    let mut outcomes: Vec<transform::PairOutcome> = Vec::with_capacity(compiled.order.len());
     for pair_name in &compiled.order {
-        outcomes.push(transform::transform_pair(&request, pair_name)?);
+        let target = compiled
+            .pair(pair_name)
+            .ok_or_else(|| invalid("gate3: a pair of the plan is not compiled"))?
+            .target
+            .clone();
+        if transformed.insert(target.clone()) {
+            for outcome in transform::transform_object(&request, &target)? {
+                pending.insert(outcome.pair.clone(), outcome);
+            }
+        }
+        outcomes.push(pending.remove(pair_name).ok_or_else(|| {
+            CrucibleError::new(ErrorCode::NotFound)
+                .with_address(format!("gate3: the pair {pair_name} produced no outcome"))
+        })?);
     }
     Ok(Gate3State {
         design: loaded.design,
@@ -2499,17 +2542,25 @@ pub fn transform_and_audit(study: &Study, inputs: &auditor2::AuditorInputs) -> R
     // later gate reads these files and never A again (docs/04 §1.1).
     let b_dir = study.run_dir.join("b");
     std::fs::create_dir_all(&b_dir).map_err(|_| io("gate3: the B directory"))?;
-    let outcomes_bytes = serde_json::to_vec(&state.outcomes)
-        .map_err(|_| invalid("gate3: the outcomes do not serialise"))?;
-    let events_bytes = seal_events(&state.events)?;
     // B carries cell values: it is encrypted at rest with the project data key
     // (docs/14 §4.1, §4.2, W6). The artifact hashes are over the plaintext
-    // (docs/20 §0).
-    crucible_pipeline::atrest::write_atrest(&b_dir.join("outcomes.json"), &outcomes_bytes)
-        .map_err(|_| io("gate3: the outcomes cannot be written"))?;
+    // (docs/20 §0). The outcomes are serialised straight into the age stream
+    // of the file and hashed as they pass (W0): the JSON of B on C_massive is
+    // about 1 GB and is never held whole in memory beside the outcomes.
+    let mut outcomes_hash = crucible_core::hash::PlainHasher::new();
+    crucible_pipeline::atrest::write_atrest_streaming(&b_dir.join("outcomes.json"), |out| {
+        let mut hashing = HashingWriter {
+            inner: out,
+            hasher: &mut outcomes_hash,
+        };
+        serde_json::to_writer(&mut hashing, &state.outcomes)
+            .map_err(|_| invalid("gate3: the outcomes do not serialise"))
+    })
+    .map_err(|_| io("gate3: the outcomes cannot be written"))?;
+    let events_bytes = seal_events(&state.events)?;
     crucible_pipeline::atrest::write_atrest(&b_dir.join("events.json"), &events_bytes)
         .map_err(|_| io("gate3: the event table cannot be written"))?;
-    artifacts.file("b/outcomes.json", Hash::of(&outcomes_bytes).to_b3());
+    artifacts.file("b/outcomes.json", outcomes_hash.finish().to_b3());
     artifacts.file("b/events.json", Hash::of(&events_bytes).to_b3());
     // What waits for a person, by the address a decision uses.
     let worklist = crate::worklist::build(
@@ -5184,7 +5235,7 @@ pub fn close_evidence(
     let mut joined_rows = 0u64;
     let mut unjoined = 0u64;
     for row in state.outcomes.iter().flat_map(|outcome| &outcome.rows) {
-        let legacy = |name: &str| csv_cell(row.shadow.get(name).map_or("", String::as_str));
+        let legacy = |name: &str| csv_cell(row.shadow.get(name).unwrap_or(""));
         let record_id = legacy("__legacy_record_id");
         unjoined += u64::from(record_id.is_empty());
         joined_rows += 1;
@@ -5837,10 +5888,10 @@ mod tests {
                 form: form.to_string(),
                 ..transform::StructuralKey::default()
             },
-            items: BTreeMap::new(),
+            items: Default::default(),
             profile: transform::Profile::T1,
             multiplexed: false,
-            shadow: BTreeMap::new(),
+            shadow: Default::default(),
             defects: Vec::new(),
         }
     }
