@@ -1,0 +1,41 @@
+# The dependency policy of the interface (docs/14 §10, docs/10 §22).
+#
+# The interface is a separate crate graph because Tauri 2 pulls `tokio`, which
+# the engine's deny.toml bans (no crate of the audited graph may open a
+# socket). The interface talks to a **local named pipe** and never to the
+# network; the installer gives it a firewall rule like any other executable
+# (docs/14 §7).
+#
+# This file is not read by `cargo xtask deny`, which audits the engine's graph
+# only. It is the declaration of what the interface's graph may contain, and it
+# is checked by inspection (`cargo tree --manifest-path ui/Cargo.toml`).
+
+[bans]
+# The same bans as the engine, minus the runtimes Tauri needs.
+deny = [
+    "openssl-sys",
+    "native-tls",
+    "reqwest",
+    "hyper",
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",
+    "MIT-0",
+    "BSD-1-Clause",
+]
+
+[wildcards]
+# No requirement of the graph may be a wildcard.
+allow = "deny"

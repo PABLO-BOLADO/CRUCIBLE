@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crucible-ui-core", "crucible-ui"]
+
+# ---------------------------------------------------------------------------
+# The interface (docs/10 §22) is a **separate crate graph** on purpose.
+#
+# Tauri 2 pulls `tokio`, which `deny.toml` of the engine bans: no crate of the
+# engine's graph may open a socket. The interface is a client of the local
+# named pipe `\\.\pipe\crucible` and never talks to the network (docs/14 §7
+# gives it a firewall rule like any other executable), but its dependency
+# graph is not the audited one, so it is audited apart: `ui/deny.toml`.
+#
+# IMPLEMENTATION_NOTES.md D-152.
+# ---------------------------------------------------------------------------
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+crucible-core = { path = "../crates/crucible-core", version = "0.1.0" }
+crucible-engine = { path = "../crates/crucible-engine", version = "0.1.0" }
+crucible-ui-core = { path = "crucible-ui-core", version = "0.1.0" }

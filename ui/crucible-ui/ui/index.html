@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRUCIBLE</title>
+    <link rel="stylesheet" href="app.css" />
+</head>
+
+<body data-mode="guided">
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header id="bar">
+        <a class="product" href="#/">CRUCIBLE</a>
+        <span id="source" class="badge" data-tone="neutral">Starting…</span>
+        <span class="spacer"></span>
+        <span id="actor"></span>
+        <div id="mode" role="group" aria-label="How to read the screens">
+            <button type="button" data-mode="guided" aria-pressed="true" title="Plain words and the next thing to do (key: t)">Guided</button>
+            <button type="button" data-mode="technical" aria-pressed="false" title="Every id, hash and raw document (key: t)">Technical</button>
+        </div>
+    </header>
+
+    <div id="work-band" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="work-label"></span>
+        <span id="work-timer" class="work-timer">00:00</span>
+        <span class="work-note">You can close this window; the engine host keeps going.</span>
+    </div>
+
+    <div id="frame">
+        <nav id="side" aria-label="Sections"></nav>
+        <main id="main" tabindex="-1">
+            <div class="state-box" data-state="loading" role="status"><span class="state-icon" aria-hidden="true">…</span>
+                <div><strong>Loading</strong></div>
+            </div>
+        </main>
+    </div>
+
+    <footer id="foot">
+        <span id="foot-hashes"></span>
+        <span class="spacer"></span>
+        <span id="engine"></span>
+        <span class="tech">keys: t mode · h studies · / filter</span>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="confirm" aria-label="Confirm"></dialog>
+
+    <script src="recording/recording.js"></script>
+    <script src="js/transport.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/errors.js"></script>
+    <script src="js/labels.js"></script>
+    <script src="js/files.js"></script>
+    <script src="js/wizard.js"></script>
+    <script src="js/journey.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/acts.js"></script>
+    <script src="js/setup.js"></script>
+    <script src="js/decide.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+[package]
+name = "crucible-ui"
+description = "The CRUCIBLE interface: a Tauri 2 client of the engine host (docs/10 §22)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+crucible-ui-core = { workspace = true }
+crucible-core = { workspace = true }
+crucible-engine = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
