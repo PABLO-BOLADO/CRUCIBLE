@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="CRUCIBLE interactive product guide: twelve steps of a clinical study migration, with the evidence each one leaves.">
+<title>CRUCIBLE · Interactive product guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="progress-top" id="progressTop" aria-hidden="true"></div>
+<main id="guide" aria-label="CRUCIBLE interactive product guide">
+<div class="stage" id="stage">
+<section class="slide dark" id="slide-cover" data-slug="cover" role="group" aria-roledescription="slide" aria-label="1 of 27: Every value, accounted for." tabindex="-1">
+<header class="slide-head"><div class="slide-label">CRUCIBLE · Interactive product guide</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev" disabled>← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="cover-deco" aria-hidden="true"></div>
+<div class="cover-body">
+  <div class="cover-left">
+    <h1 class="title cover-title">Every value,
+accounted for.</h1>
+    <p class="lead cover-lead">CRUCIBLE migrates a clinical study out of a legacy EDC and proves, value by value, that nothing was lost, changed or invented on the way.</p>
+    <div class="cover-cta">
+      <a class="btn primary" href="#/setup">Start the walkthrough →</a>
+      <a class="btn" href="#/route">See the whole route</a>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="card proof-card">
+      <h2 class="proof-title">Proof of one migration</h2>
+      <ul class="proof-rows">
+        <li><span class="k">Values read back equal</span><span class="v">1,079,604</span></li>
+        <li><span class="k">Values that differ</span><span class="v ok">0</span></li>
+        <li><span class="k">Unexplained between source and target</span><span class="v ok">0</span></li>
+        <li><span class="k">Casebooks written</span><span class="v">306</span></li>
+        <li><span class="k">Audit chain</span><span class="v ok">OK</span></li>
+      </ul>
+    </div>
+    <div class="cover-foot">
+      <p class="proof-foot">Study A_control · synthetic data · figures from the end-to-end run</p>
+      <p class="proof-foot">Non-commercial demonstration · synthetic and public survey data only · the target is a simulated vault</p>
+    </div>
+  </div>
+</div>
+<div class="slide-notes" hidden>This guide walks through the migration of the synthetic study A_control, end to end. Start with the proof card on the right: values read back equal, values that differ, unexplained difference, casebooks written and the audit chain. Use Start the walkthrough, or the arrow keys, to move through the slides.</div>
+</section>
+<section class="slide light" id="slide-promise" data-slug="promise" role="group" aria-roledescription="slide" aria-label="2 of 27: What a migration has to be able to prove" tabindex="-1">
+<header class="slide-head"><div class="slide-label">THE PROMISE</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+<h1 class="title">What a migration has to be able to prove</h1>
+<div class="promise-grid">
+<article class="card promise-card"><div class="figure-72 num">1,079,604</div><h2>Nothing is lost</h2><p>The simulated vault (vaultsim) is read back and compared with the transformed data (B), value by value. In this run, every one came back equal.</p></article>
+<article class="card promise-card"><div class="figure-72 num">0</div><h2>Nothing is unexplained</h2><p>Every cell is either equal, changed by a signed rule, or listed in the loss register with its reason. No fourth outcome exists.</p></article>
+<article class="card promise-card"><div class="figure-72 num">2</div><h2>Nobody acts alone</h2><p>Two auditors written independently in different languages must agree, and the plan, the load and the close are signed by people in different roles.</p></article>
+</div>
+<div class="slide-notes" hidden>These three figures are the promise of the whole product. The simulated vault (vaultsim) is read back value by value against the transformed data (B), every cell has exactly one of three outcomes, and no role acts alone. Keep these numbers in mind: every later slide supports them.</div>
+</section>
+<section class="slide dark" id="slide-route" data-slug="route" role="group" aria-roledescription="slide" aria-label="3 of 27: Twelve steps. Each one leaves evidence." tabindex="-1">
+<header class="slide-head"><div class="slide-label">THE ROUTE</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Twelve steps. Each one leaves evidence.</h1>
+<p class="lead route-lead">Select a step to open it. The source copy is frozen at step 1 and never changes; the simulated vault (vaultsim) is written only at step 9.</p>
+<div class="route-grid">
+<a class="route-card" href="#/step/1"><div class="rc-top">01 · GATE 1</div><h3>Read the legacy study</h3><div class="rc-who">Operator or Supervisor</div></a><a class="route-card" href="#/step/2"><div class="rc-top">02 · GATE 2</div><h3>Propose the mapping</h3><div class="rc-who">Operator or Supervisor</div></a><a class="route-card" href="#/step/3"><div class="rc-top">03 · Sign-off 1</div><h3>Approve the mapping</h3><div class="rc-who">Supervisor</div></a><a class="route-card" href="#/step/4"><div class="rc-top">04 · GATE 3 · GATE 3.2</div><h3>Transform and audit twice</h3><div class="rc-who">Operator or Supervisor</div></a><a class="route-card" href="#/step/5"><div class="rc-top">05 · GATE 4</div><h3>Check against the target design</h3><div class="rc-who">Operator or Supervisor</div></a><a class="route-card" href="#/step/6"><div class="rc-top">06 · GATE 4.5</div><h3>Rehearse in the test environment</h3><div class="rc-who">Operator or Supervisor</div></a><a class="route-card" href="#/step/7"><div class="rc-top">07 · Sign-off 2</div><h3>Approve the load</h3><div class="rc-who">Release</div></a><a class="route-card" href="#/step/8"><div class="rc-top">08 · Cutover</div><h3>Record the go / no-go</h3><div class="rc-who">Release</div></a><a class="route-card" href="#/step/9"><div class="rc-top">09 · GATE 5</div><h3>Write the load package</h3><div class="rc-who">Release</div></a><a class="route-card" href="#/step/10"><div class="rc-top">10 · GATE 5.5</div><h3>Write to and read back the simulated vault (vaultsim)</h3><div class="rc-who">Release</div></a><a class="route-card" href="#/step/11"><div class="rc-top">11 · Report</div><h3>Sign the final report</h3><div class="rc-who">Any role</div></a><a class="route-card" href="#/step/12"><div class="rc-top">12 · Close</div><h3>Close the run</h3><div class="rc-who">Supervisor and Release</div></a>
+</div>
+<div class="slide-notes" hidden>There are twelve steps, and each one leaves evidence on disk. Use the grid to open any step, or walk them in order with the arrow keys. The source copy is frozen at step 1 and never changes; the simulated vault (vaultsim) is written only at step 9.</div>
+</section>
+<section class="slide light" id="slide-install" data-slug="install" role="group" aria-roledescription="slide" aria-label="4 of 27: Download, verify, open, start with the demo" tabindex="-1">
+<header class="slide-head"><div class="slide-label">INSTALL &amp; FIRST START</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Download, verify, open, start with the demo</h1>
+<p class="lead" style="margin-top:10px;">CRUCIBLE portable is one folder in a ZIP: no installer, no administrator rights, no registry key, no service and no firewall rule. A per-user MSI installs the same folder.</p>
+<div class="split" style="margin-top:14px;">
+  <div class="split-left">
+    <ol class="point-list install-list"><li><span class="pt-num" aria-hidden="true">1</span><p>Download CRUCIBLE-portable-&lt;version&gt;.zip and SHA256SUMS.txt. Compare the ZIP digest (Get-FileHash .\CRUCIBLE-portable-&lt;version&gt;.zip -Algorithm SHA256) with the first column of SHA256SUMS.txt, or run delivery\release\verify-release.ps1 -ReleaseDir &lt;folder&gt; once to check sums, layout, data_root marker and leaks offline.</p></li><li><span class="pt-num" aria-hidden="true">2</span><p>Unzip into a local folder that is not synchronised (OneDrive, Desktop, Documents, network share): GATE 0 refuses a data root inside a synchronised folder.</p></li><li><span class="pt-num" aria-hidden="true">3</span><p>Open bin\crucible-ui.exe. The interface starts the engine host hidden from bin\ if none answers (waiting up to 15 s); on first start the host expands %VAR% and resolves relative paths from config\crucible.toml, creates %LOCALAPPDATA%\CRUCIBLE\data and its keys, writes config\roles.toml for your account and registers the demo project prj_demo. When the host reports no studies yet, the welcome screen offers Open the demo study (prj_demo, the generated A_control example) and New study.</p></li><li><span class="pt-num" aria-hidden="true">4</span><p>Closing the window never stops a run: the engine host stays in the background and a new window reuses it. To stop it, open Task Manager (Ctrl+Shift+Esc), select crucible-engine.exe and choose End task.</p></li><li><span class="pt-num" aria-hidden="true">5</span><p>Alternative: per-user MSI CRUCIBLE-&lt;version&gt;-x64.msi installs the same folder under %LOCALAPPDATA%\Programs\CRUCIBLE with a Start Menu shortcut and a clean uninstall, without administrator rights and without firewall, service or HKLM changes. It keeps %LOCALAPPDATA%\CRUCIBLE\data on uninstall.</p></li></ol>
+    <p class="body-text install-alt">The portable config\crucible.toml carries data_root = &#x27;%LOCALAPPDATA%\CRUCIBLE\data&#x27;, relative demo paths and first_start_project = true (registers the declared project on an empty data root); %VAR% references and relative paths resolve against the folder of the config file. The data root is outside the bundle and outside OneDrive on a normal profile.</p>
+    <div class="pending-box"><strong>Still pending</strong><ul><li>File chooser: the New study wizard and the signed-document field use the in-app file browser (fs.list). The backup and restore fields show a Browse button only when the shell provides window.__TAURI__.dialog.open; the Tauri dialog plugin is pending in the Rust shell.</li></ul></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Welcome screen" aria-label="Open screenshot full screen: CRUCIBLE welcome screen when the engine host reports no projects yet, with Open the demo study and New study — capture pending (welcome.png)."><img src="assets/welcome.webp" alt="CRUCIBLE welcome screen when the engine host reports no projects yet, with Open the demo study and New study — capture pending (welcome.png)." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>Start with how a person gets the product running. The ZIP and its SHA256SUMS.txt are checked before anything is opened; verify-release.ps1 does the whole offline check at once. The folder must be local, not synchronised. Opening bin\crucible-ui.exe is the whole first start: the interface starts the engine host hidden from bin\ if none answers (waiting up to 15 s), and the host creates the data root and keys, writes config\roles.toml for the starting account and registers the demo study prj_demo (first_start_project = true) when the data root has no project. Closing the window leaves the host in the background (U9); stop it in Task Manager (crucible-engine.exe). The optional per-user MSI installs the same folder under the local programs folder. Only the Tauri dialog plugin for the file chooser is still pending in the engine.</div>
+</section>
+<section class="slide light" id="slide-setup" data-slug="setup" role="group" aria-roledescription="slide" aria-label="5 of 27: Four acts make a study ready" tabindex="-1">
+<header class="slide-head"><div class="slide-label">SET-UP</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Four acts make a study ready</h1>
+<p class="lead setup-lead">The five acts that make a study ready to migrate: register the study from the answers of the new-study wizard (where the legacy export is, its profile, the mapping template, the rulepack, the target design, the sites and the target database; every file is picked with the in-app file browser, each answer is checked by project.draft and the study&#x27;s configuration file is written; a hand-written configuration file is still accepted), take the frozen copy after GATE 0, start a run, freeze the target&#x27;s design for the run (contract.snapshot) and register the sites in the target.</p>
+<div class="split" style="margin-top:16px;">
+  <div class="split-left">
+    <div class="act-list"><article class="act-card"><div class="act-head"><h3>Register the study</h3><span class="act-gate">Project</span></div><p>Answer where the legacy study is, which mapping applies and which target it goes to; every file is picked from this computer. The engine checks each answer, writes the study&#x27;s configuration file and registers the study. Nothing is read from the legacy study yet.</p><div class="act-meta">project.create · Operator or Supervisor</div></article><article class="act-card"><div class="act-head"><h3>Take the frozen copy of the legacy study</h3><span class="act-gate">GATE 0 · GATE 1</span></div><p>The workstation is checked first; if a blocking precondition fails, nothing is read. Then the legacy study is read once, fingerprinted and indexed cell by cell. The legacy system is only read, never written.</p><div class="act-meta">extract.start · Operator or Supervisor</div></article><article class="act-card"><div class="act-head"><h3>Start a run</h3><span class="act-gate">Run</span></div><p>A run is one attempt to migrate the study from one frozen copy. Every later step, signature and figure belongs to this run.</p><div class="act-meta">run.create · Operator or Supervisor</div></article><article class="act-card"><div class="act-head"><h3>Freeze the target&#x27;s design for this run</h3><span class="act-gate">GATE 0 #6</span></div><p>The design of the target (its forms, items, codelists and casebook version) is read and frozen for this run, for production and for test. If the target&#x27;s design changes afterwards, the run stops before it loads instead of writing into a design it was not planned against.</p><div class="act-meta">contract.snapshot · Operator or Supervisor</div></article><article class="act-card"><div class="act-head"><h3>Register the sites in the target</h3><span class="act-gate">Target</span></div><p>The sites named by the study&#x27;s configuration are made known to the target. Sites that are already there are left as they are, so this act can be repeated safely.</p><div class="act-meta">site.register · Operator or Supervisor</div></article></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Set-up screen" aria-label="Open screenshot full screen: CRUCIBLE interface, Set-up screen: the four set-up acts that make a study ready to migrate."><img src="assets/setup.webp" alt="CRUCIBLE interface, Set-up screen: the four set-up acts that make a study ready to migrate." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>Before the twelve steps, four set-up acts make the study ready to migrate. Point out that the study is registered from its configuration file before anything is read from it, then frozen and indexed once. The legacy system is only read, never written.</div>
+</section>
+<section class="slide light" id="slide-step-1" data-slug="step/1" role="group" aria-roledescription="slide" aria-label="6 of 27: Read the legacy study" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 1 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Created · GATE 1</div>
+    <h1 class="title">Read the legacy study</h1>
+    <p class="body-text" style="margin-top:14px;">A frozen, hashed copy of the legacy study is taken. Everything after this step is checked against that copy, cell by cell.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Operator or Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">run.create</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Created</span> <span class="gate-chip">· GATE 1</span></dd></div>
+    </dl>
+    
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 1: Read the legacy study" aria-label="Open screenshot full screen: CRUCIBLE interface, step 1 of 12: Read the legacy study (Created)."><img src="assets/CREATED.webp" alt="CRUCIBLE interface, step 1 of 12: Read the legacy study (Created)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:275.95px;top:136.75px;width:51.60px;height:30.35px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:231.7px;top:96.7px;max-width:824px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot current" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study" aria-current="step">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>Step 1 reads the legacy study once and takes a frozen, hashed copy. Every later check is made against this copy, cell by cell. The operator or a supervisor starts the run.</div>
+</section>
+<section class="slide light" id="slide-step-2" data-slug="step/2" role="group" aria-roledescription="slide" aria-label="7 of 27: Propose the mapping" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 2 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Plan proposed · GATE 2</div>
+    <h1 class="title">Propose the mapping</h1>
+    <p class="body-text" style="margin-top:14px;">The engine proposes where every legacy column goes in the target study design, and which ones need a person to look at them.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Operator or Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.plan</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Plan proposed</span> <span class="gate-chip">· GATE 2</span></dd></div>
+    </dl>
+    
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 2: Propose the mapping" aria-label="Open screenshot full screen: CRUCIBLE interface, step 2 of 12: Propose the mapping (Plan proposed)."><img src="assets/PLANNED.webp" alt="CRUCIBLE interface, step 2 of 12: Propose the mapping (Plan proposed)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:574.48px;width:165.69px;height:90.52px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:534.5px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot current" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping" aria-current="step">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The engine proposes where every legacy column goes in the target study design and flags the mappings that need a person to look at them. No data is changed yet: the step produces the mapping plan and its hash. The operator or a supervisor runs it.</div>
+</section>
+<section class="slide light" id="slide-step-3" data-slug="step/3" role="group" aria-roledescription="slide" aria-label="8 of 27: Approve the mapping" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 3 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Mapping signed · Sign-off 1</div>
+    <h1 class="title">Approve the mapping</h1>
+    <p class="body-text" style="margin-top:14px;">A supervisor reviews and acknowledges the required evidence (the date columns and the required items), reads the plan and signs it. The signature is over the plan&#x27;s hash: if the plan changes by one character, the signature and its acknowledgements no longer apply.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.signoff1</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Mapping signed</span> <span class="gate-chip">· Sign-off 1</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">1</span><span class="pc-cap">signature over the plan hash</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 3: Approve the mapping" aria-label="Open screenshot full screen: CRUCIBLE interface, step 3 of 12: Approve the mapping (Mapping signed)."><img src="assets/SIGNED_OFF_1.webp" alt="CRUCIBLE interface, step 3 of 12: Approve the mapping (Mapping signed)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:288.40px;top:172.21px;width:51.60px;height:30.35px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:244.2px;top:132.2px;max-width:812px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot current" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping" aria-current="step">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>A supervisor reads the plan and signs it. The signature is over the plan&#x27;s hash, so a change of one character invalidates it. Nothing moves forward without this approval.</div>
+</section>
+<section class="slide light" id="slide-step-4" data-slug="step/4" role="group" aria-roledescription="slide" aria-label="9 of 27: Transform and audit twice" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 4 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Transformed · GATE 3 · GATE 3.2</div>
+    <h1 class="title">Transform and audit twice</h1>
+    <p class="body-text" style="margin-top:14px;">The data is transformed following the signed plan. Two auditors, written independently and in different languages, each recompute the result. They must agree.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Operator or Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.transform</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Transformed</span> <span class="gate-chip">· GATE 3 · GATE 3.2</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">2</span><span class="pc-cap">independent auditors that must agree</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 4: Transform and audit twice" aria-label="Open screenshot full screen: CRUCIBLE interface, step 4 of 12: Transform and audit twice (Transformed)."><img src="assets/TRANSFORMED.webp" alt="CRUCIBLE interface, step 4 of 12: Transform and audit twice (Transformed)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:202.09px;width:165.69px;height:77.08px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:162.1px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot current" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice" aria-current="step">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The transformation follows the signed plan. Two auditors, written independently in different languages, each recompute the result and must agree. If they disagree, the run stops.</div>
+</section>
+<section class="slide light" id="slide-step-5" data-slug="step/5" role="group" aria-roledescription="slide" aria-label="10 of 27: Check against the target design" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 5 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Checked · GATE 4</div>
+    <h1 class="title">Check against the target design</h1>
+    <p class="body-text" style="margin-top:14px;">Every transformed value is checked against the rules of the target study design, and the load package is built for the simulated vault (vaultsim).</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Operator or Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.check</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Checked</span> <span class="gate-chip">· GATE 4</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">201,552</span><span class="pc-cap">item groups in the package</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 5: Check against the target design" aria-label="Open screenshot full screen: CRUCIBLE interface, step 5 of 12: Check against the target design (Checked)."><img src="assets/CHECKED.webp" alt="CRUCIBLE interface, step 5 of 12: Check against the target design (Checked)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:202.09px;width:165.69px;height:90.52px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:162.1px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot current" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design" aria-current="step">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>Every transformed value is checked against the rules of the target study design. The load package is built for the simulated vault (vaultsim), with final reconciliation against the contract. For A_control the package holds 201,552 item groups.</div>
+</section>
+<section class="slide light" id="slide-step-6" data-slug="step/6" role="group" aria-roledescription="slide" aria-label="11 of 27: Rehearse in the test environment" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 6 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Rehearsed · GATE 4.5</div>
+    <h1 class="title">Rehearse in the test environment</h1>
+    <p class="body-text" style="margin-top:14px;">The package is written to a test copy of the simulated vault (vaultsim) and read back. What comes back must equal what was sent.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Operator or Supervisor</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.rehearse</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Rehearsed</span> <span class="gate-chip">· GATE 4.5</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">1,079,604</span><span class="pc-cap">values read back equal · 0 differ</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 6: Rehearse in the test environment" aria-label="Open screenshot full screen: CRUCIBLE interface, step 6 of 12: Rehearse in the test environment (Rehearsed)."><img src="assets/REHEARSED.webp" alt="CRUCIBLE interface, step 6 of 12: Rehearse in the test environment (Rehearsed)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:202.09px;width:165.69px;height:77.08px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:162.1px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot current" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment" aria-current="step">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The package is written to a test copy of the simulated vault (vaultsim) and read back. What comes back must equal what was sent: 1,079,604 values equal and 0 differ. This rehearsal is the evidence the release owner will sign.</div>
+</section>
+<section class="slide light" id="slide-step-7" data-slug="step/7" role="group" aria-roledescription="slide" aria-label="12 of 27: Approve the load" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 7 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Load approved · Sign-off 2</div>
+    <h1 class="title">Approve the load</h1>
+    <p class="body-text" style="margin-top:14px;">The release owner reads the evidence of the rehearsal and signs it. Nothing is written to the simulated vault (vaultsim) without this signature.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Release</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.signoff2</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Load approved</span> <span class="gate-chip">· Sign-off 2</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">1</span><span class="pc-cap">signature over the rehearsal evidence</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 7: Approve the load" aria-label="Open screenshot full screen: CRUCIBLE interface, step 7 of 12: Approve the load (Load approved)."><img src="assets/SIGNED_OFF_2.webp" alt="CRUCIBLE interface, step 7 of 12: Approve the load (Load approved)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:202.09px;width:165.69px;height:77.08px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:162.1px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot current" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load" aria-current="step">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The release owner reviews the evidence of the rehearsal and signs it. Nothing is written to the simulated vault (vaultsim) without this signature. The signature covers the rehearsal evidence.</div>
+</section>
+<section class="slide light" id="slide-step-8" data-slug="step/8" role="group" aria-roledescription="slide" aria-label="13 of 27: Record the go / no-go" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 8 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Go / no-go recorded · Cutover</div>
+    <h1 class="title">Record the go / no-go</h1>
+    <p class="body-text" style="margin-top:14px;">The cutover record is written: who froze the source, the load window, the rollback criteria and the go decision.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Release</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.cutover</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Go / no-go recorded</span> <span class="gate-chip">· Cutover</span></dd></div>
+    </dl>
+    
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 8: Record the go / no-go" aria-label="Open screenshot full screen: CRUCIBLE interface, step 8 of 12: Record the go / no-go (Go / no-go recorded)."><img src="assets/CUTOVER.webp" alt="CRUCIBLE interface, step 8 of 12: Record the go / no-go (Go / no-go recorded)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:280.89px;top:136.75px;width:51.60px;height:30.35px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:236.7px;top:96.7px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot current" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go" aria-current="step">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The release owner records the go or no-go decision. The cutover record names who froze the source, the load window, the rollback criteria and the decision. A load into the simulated vault (vaultsim) does not start without a GO decision for this run.</div>
+</section>
+<section class="slide light" id="slide-step-9" data-slug="step/9" role="group" aria-roledescription="slide" aria-label="14 of 27: Write the load package" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 9 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Loaded · GATE 5</div>
+    <h1 class="title">Write the load package</h1>
+    <p class="body-text" style="margin-top:14px;">The load package is written for the simulated vault (vaultsim). It is the same content that was rehearsed.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Release</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.load</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Loaded</span> <span class="gate-chip">· GATE 5</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">306</span><span class="pc-cap">casebooks written</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 9: Write the load package" aria-label="Open screenshot full screen: CRUCIBLE interface, step 9 of 12: Write the load package (Loaded)."><img src="assets/LOADED.webp" alt="CRUCIBLE interface, step 9 of 12: Write the load package (Loaded)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:202.09px;width:165.69px;height:90.52px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:162.1px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot current" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package" aria-current="step">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The load package is written and handed to the loader; it is the same content that was rehearsed. GATE 5 writes the package; GATE 5.5 writes it to the simulated vault (vaultsim) and reads it back. For A_control, 306 casebooks are written.</div>
+</section>
+<section class="slide light" id="slide-step-10" data-slug="step/10" role="group" aria-roledescription="slide" aria-label="15 of 27: Write to and read back the simulated vault (vaultsim)" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 10 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Verified · GATE 5.5</div>
+    <h1 class="title">Write to and read back the simulated vault (vaultsim)</h1>
+    <p class="body-text" style="margin-top:14px;">The load package is written to the simulated vault (vaultsim) and read back. What comes back (V) is compared with the transformed data (B). Every cell is either equal, changed by a signed rule, or listed in the loss register with its reason.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Release</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.verify</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Verified</span> <span class="gate-chip">· GATE 5.5</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">1,079,604</span><span class="pc-cap">values equal · 0 differ · 0 unexplained</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 10: Write to and read back the simulated vault (vaultsim)" aria-label="Open screenshot full screen: CRUCIBLE interface, step 10 of 12: Write to and read back the simulated vault (vaultsim) (Verified)."><img src="assets/VERIFIED.webp" alt="CRUCIBLE interface, step 10 of 12: Write to and read back the simulated vault (vaultsim) (Verified)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:224.53px;top:219.83px;width:165.69px;height:77.08px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:237.4px;top:179.8px;max-width:819px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot current" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)" aria-current="step">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The load package is written to the simulated vault (vaultsim) and read back. What comes back (V) is compared with the transformed data (B), value by value. Every cell is equal, changed by a signed rule, or listed in the loss register with its reason. The figures are 1,079,604 equal, 0 differ and 0 unexplained. Only the Release role holds both permissions this step needs: reading the simulated vault (vaultsim) back (AUDIT_VERIFY) and loading (LOAD).</div>
+</section>
+<section class="slide light" id="slide-step-11" data-slug="step/11" role="group" aria-roledescription="slide" aria-label="16 of 27: Sign the final report" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 11 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Reported · Report</div>
+    <h1 class="title">Sign the final report</h1>
+    <p class="body-text" style="margin-top:14px;">The report gathers the figures and hashes of every step, so a reviewer can recompute them.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Any role</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.report</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Reported</span> <span class="gate-chip">· Report</span></dd></div>
+    </dl>
+    
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 11: Sign the final report" aria-label="Open screenshot full screen: CRUCIBLE interface, step 11 of 12: Sign the final report (Reported)."><img src="assets/REPORTED.webp" alt="CRUCIBLE interface, step 11 of 12: Sign the final report (Reported)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:276.36px;top:136.75px;width:51.60px;height:30.35px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:232.2px;top:96.7px;max-width:824px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot current" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report" aria-current="step">11</a><a class="step-dot" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run">12</a>
+</nav>
+<div class="slide-notes" hidden>The final report gathers the figures and hashes of every step, so a reviewer can recompute them. It is signed and belongs to the run. Any role can write and sign it.</div>
+</section>
+<section class="slide light" id="slide-step-12" data-slug="step/12" role="group" aria-roledescription="slide" aria-label="17 of 27: Close the run" tabindex="-1">
+<header class="slide-head"><div class="slide-label">STEP 12 OF 12</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<div class="split">
+  <div class="split-left">
+    <div class="kicker">Closed · Close</div>
+    <h1 class="title">Close the run</h1>
+    <p class="body-text" style="margin-top:14px;">The run is closed. The project&#x27;s close act then names every run, the loss register and the archive, and needs two signatures.</p>
+    <dl class="fact-table">
+      <div class="fact-row"><dt>Who acts</dt><dd>Supervisor and Release</dd></div>
+      <div class="fact-row"><dt>Engine method</dt><dd><span class="mono">gate.close</span></dd></div>
+      <div class="fact-row"><dt>Run state after</dt><dd><span class="mono">Closed</span> <span class="gate-chip">· Close</span></dd></div>
+    </dl>
+    <div class="proof-card-small"><div class="pc-label">THE TEST</div><div class="pc-value"><span class="pc-fig">2</span><span class="pc-cap">signatures from two different roles</span></div></div>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Step 12: Close the run" aria-label="Open screenshot full screen: CRUCIBLE interface, step 12 of 12: Close the run (Closed)."><img src="assets/CLOSED.webp" alt="CRUCIBLE interface, step 12 of 12: Close the run (Closed)." width="1064" height="665"></button><div class="focus-ring ring-result" style="left:270.16px;top:136.75px;width:51.60px;height:30.35px;" aria-hidden="true"></div><div class="ring-label ring-label-result" style="left:226.0px;top:96.7px;max-width:830px;" aria-hidden="true">The result</div></div>
+  </div>
+</div>
+<nav class="step-dots" aria-label="Steps of the run">
+<a class="step-dot" href="#/step/1" aria-label="Step 1: Read the legacy study" title="Step 1: Read the legacy study">1</a><a class="step-dot" href="#/step/2" aria-label="Step 2: Propose the mapping" title="Step 2: Propose the mapping">2</a><a class="step-dot" href="#/step/3" aria-label="Step 3: Approve the mapping" title="Step 3: Approve the mapping">3</a><a class="step-dot" href="#/step/4" aria-label="Step 4: Transform and audit twice" title="Step 4: Transform and audit twice">4</a><a class="step-dot" href="#/step/5" aria-label="Step 5: Check against the target design" title="Step 5: Check against the target design">5</a><a class="step-dot" href="#/step/6" aria-label="Step 6: Rehearse in the test environment" title="Step 6: Rehearse in the test environment">6</a><a class="step-dot" href="#/step/7" aria-label="Step 7: Approve the load" title="Step 7: Approve the load">7</a><a class="step-dot" href="#/step/8" aria-label="Step 8: Record the go / no-go" title="Step 8: Record the go / no-go">8</a><a class="step-dot" href="#/step/9" aria-label="Step 9: Write the load package" title="Step 9: Write the load package">9</a><a class="step-dot" href="#/step/10" aria-label="Step 10: Write to and read back the simulated vault (vaultsim)" title="Step 10: Write to and read back the simulated vault (vaultsim)">10</a><a class="step-dot" href="#/step/11" aria-label="Step 11: Sign the final report" title="Step 11: Sign the final report">11</a><a class="step-dot current" href="#/step/12" aria-label="Step 12: Close the run" title="Step 12: Close the run" aria-current="step">12</a>
+</nav>
+<div class="slide-notes" hidden>The run is closed; the project&#x27;s close act then names every run, the loss register and the archive. Closing needs two signatures from two different roles, a Supervisor and a Release.</div>
+</section>
+<section class="slide light" id="slide-working" data-slug="working" role="group" aria-roledescription="slide" aria-label="18 of 27: A long step shows that it is working" tabindex="-1">
+<header class="slide-head"><div class="slide-label">WORKING</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">A long step shows that it is working</h1>
+<div class="split" style="margin-top:24px;">
+  <div class="split-left">
+    <ol class="point-list">
+      <li><span class="pt-num" aria-hidden="true">1</span><p>A band at the top shows the step in progress and its elapsed time.</p></li><li><span class="pt-num" aria-hidden="true">2</span><p>The action buttons are disabled while the engine works.</p></li><li><span class="pt-num" aria-hidden="true">3</span><p>You can close this window; the engine host keeps going.</p></li>
+    </ol>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Working band" aria-label="Open screenshot full screen: CRUCIBLE interface during a long step: a working band names the step and the elapsed time, and the action buttons are disabled."><img src="assets/working-band.webp" alt="CRUCIBLE interface during a long step: a working band names the step and the elapsed time, and the action buttons are disabled." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>Long steps show a working band with the step name and the time elapsed. The action buttons are disabled while the engine works. The window can be closed safely: the engine host keeps going.</div>
+</section>
+<section class="slide light" id="slide-close" data-slug="close" role="group" aria-roledescription="slide" aria-label="19 of 27: Two signatures close a project" tabindex="-1">
+<header class="slide-head"><div class="slide-label">PROJECT CLOSE</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Two signatures close a project</h1>
+<div class="split" style="margin-top:24px;">
+  <div class="split-left">
+    <ol class="point-list">
+      <li><span class="pt-num" aria-hidden="true">1</span><p>The act is built by the first signature and sealed by the second.</p></li><li><span class="pt-num" aria-hidden="true">2</span><p>An externally signed document is attached by its digest, never by its content.</p></li><li><span class="pt-num" aria-hidden="true">3</span><p>If one account holds both roles, the act records it in plain sight.</p></li>
+    </ol>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Close act screen" aria-label="Open screenshot full screen: CRUCIBLE interface, Close act screen: the signed document that closes the migration and its two-signature panel."><img src="assets/close-act.webp" alt="CRUCIBLE interface, Close act screen: the signed document that closes the migration and its two-signature panel." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>The first signature builds the close act and the second, from the other role, seals it. An external sign-off is attached by its digest, never by its content. If one account holds both roles, the act records that in plain sight.</div>
+</section>
+<section class="slide light" id="slide-decisions" data-slug="decisions" role="group" aria-roledescription="slide" aria-label="20 of 27: A decision is the act of a person" tabindex="-1">
+<header class="slide-head"><div class="slide-label">DECISIONS</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">A decision is the act of a person</h1>
+<div class="split" style="margin-top:24px;">
+  <div class="split-left">
+    <ol class="point-list">
+      <li><span class="pt-num" aria-hidden="true">1</span><p>Six kinds: a row, a visit that did not occur, a column, a policy, a pattern, the sponsor’s word.</p></li><li><span class="pt-num" aria-hidden="true">2</span><p>The role is checked before anything is written.</p></li><li><span class="pt-num" aria-hidden="true">3</span><p>Every decision is an event in the audit trail.</p></li>
+    </ol>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Decisions screen" aria-label="Open screenshot full screen: CRUCIBLE interface, Decisions screen: everything a person decided on the run and the panel to record a decision."><img src="assets/decisions.webp" alt="CRUCIBLE interface, Decisions screen: everything a person decided on the run and the panel to record a decision." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>A decision is the act of a person, in six kinds: a row, a visit that did not occur, a column, a policy, a pattern, or the sponsor’s word. The role is checked before anything is written, and every decision is an event in the audit trail.</div>
+</section>
+<section class="slide light" id="slide-audit" data-slug="audit" role="group" aria-roledescription="slide" aria-label="21 of 27: A chain anyone can recompute" tabindex="-1">
+<header class="slide-head"><div class="slide-label">AUDIT TRAIL</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">A chain anyone can recompute</h1>
+<div class="split" style="margin-top:24px;">
+  <div class="split-left">
+    <ol class="point-list">
+      <li><span class="pt-num" aria-hidden="true">1</span><p>Who, when, which capability, which artefact.</p></li><li><span class="pt-num" aria-hidden="true">2</span><p>Verification can be run by any role at any time.</p></li><li><span class="pt-num" aria-hidden="true">3</span><p>No clinical value is ever written to a log.</p></li>
+    </ol>
+  </div>
+  <div class="split-right">
+    <div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Audit trail screen" aria-label="Open screenshot full screen: CRUCIBLE interface, Audit trail screen: every act on the study in order, each entry chained to the one before."><img src="assets/audit.webp" alt="CRUCIBLE interface, Audit trail screen: every act on the study in order, each entry chained to the one before." width="1064" height="665"></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>The audit trail records who, when, which capability and which artefact for every act. Each entry is chained to the one before, so anyone can recompute the chain. Any role can verify it at any time, and no clinical value is ever written to a log.</div>
+</section>
+<section class="slide light" id="slide-modes" data-slug="modes" role="group" aria-roledescription="slide" aria-label="22 of 27: The same facts, folded or open" tabindex="-1" data-current-mode="guided" data-mode-guided="assets/guided.webp" data-mode-technical="assets/technical.webp" data-mode-guided-alt="CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded." data-mode-technical-alt="CRUCIBLE interface in Technical mode: the same screens with ids, hashes and raw documents open." data-mode-guided-caption="Guided: plain words, the next thing to do, the technical detail folded." data-mode-technical-caption="Technical: the same screens with every id, hash and raw document open.">
+<header class="slide-head"><div class="slide-label">TWO MODES</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">The same facts, folded or open</h1>
+<div class="modes-body">
+  <div class="modes-left">
+    <div class="card mode-card"><h3>Guided</h3><p>Plain words. Digests are shortened. Identifiers, methods and raw documents are folded under Technical detail blocks, one click away. (app.js header: &#x27;Guided plain words, the next thing to do, the technical detail folded.&#x27;; index.html button title: &#x27;Plain words and the next thing to do (key: t)&#x27;). Both modes show the same facts. Guided never removes a fact; it folds it.</p></div>
+    <div class="card mode-card"><h3>Technical</h3><p>The same screens with every Technical detail block open, full digests, engine names next to the plain ones, and the technical columns of each table. (app.js header: &#x27;Technical the same screens with every id, hash and raw document open.&#x27;; index.html button title: &#x27;Every id, hash and raw document (key: t)&#x27;).</p></div>
+    <div class="mode-thumbs">
+      <div class="mode-thumb"><div class="thumb-cap">Guided</div><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Guided mode" aria-label="Open screenshot full screen: CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded."><img src="assets/guided.webp" alt="CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded." width="1064" height="665"></button></div></div>
+      <div class="mode-thumb"><div class="thumb-cap">Technical</div><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Technical mode" aria-label="Open screenshot full screen: CRUCIBLE interface in Technical mode: the same screens with ids, hashes and raw documents open."><img src="assets/technical.webp" alt="CRUCIBLE interface in Technical mode: the same screens with ids, hashes and raw documents open." width="1064" height="665"></button></div></div>
+    </div>
+  </div>
+  <div class="modes-right">
+    <div class="mode-switch" role="group" aria-label="Reading mode">
+      <button type="button" data-mode-btn="guided" aria-pressed="true">Guided</button>
+      <button type="button" data-mode-btn="technical" aria-pressed="false">Technical</button>
+    </div>
+    <div class="mode-big"><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded." aria-label="Open screenshot full screen: CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded."><img id="modeBigImg" src="assets/guided.webp" alt="CRUCIBLE interface in Guided mode: the same screens in plain words with technical detail folded." width="1064" height="665"></button></div></div>
+    <p class="mode-caption" id="modeCaption">Guided: plain words, the next thing to do, the technical detail folded.</p>
+  </div>
+</div>
+<div class="slide-notes" hidden>Guided and Technical are two ways of reading the same facts, never two sets of facts. Guided uses plain words and folds the technical detail away; Technical opens every identifier, hash and raw document. Use the Guided and Technical switch to compare them on the same screen.</div>
+</section>
+<section class="slide light" id="slide-new-ui" data-slug="new-ui" role="group" aria-roledescription="slide" aria-label="23 of 27: Board, plan steps and data grid" tabindex="-1">
+<header class="slide-head"><div class="slide-label">THE INTERFACE, W10</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Board, plan steps and data grid</h1>
+<p class="lead" style="margin-top:10px;">Views built from the methods the host answers (grid.page, decisions.list, plan.edit_steps, plan.preview_column, portfolio.status). The portfolio board still draws from the board methods and names the exception dashboard as not implemented instead of inventing it.</p>
+<div class="new-ui-grid">
+<article class="card new-ui-card"><h3>Portfolio board (Kanban)</h3><p>One column per run stage (CREATED to CLOSED) plus ENDED for abandoned or superseded runs, and a card per study/run: state, last act, blockers and pending decisions, with search and filters. The list view stays one click away.</p><div class="new-ui-pending"><span class="pending-chip">pending in the engine</span> Reads project.list, run.list, run.state, audit.events and decisions.list. The host answers portfolio.status, but the exception-first dashboard that would show the full queue and capacity view is not drawn yet.</div><div class="new-ui-shot"><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Portfolio board (Kanban)" aria-label="Open screenshot full screen: CRUCIBLE portfolio board (Kanban) with cards placed by run stage — capture pending (portfolio-board.png)."><img src="assets/portfolio-board.webp" alt="CRUCIBLE portfolio board (Kanban) with cards placed by run stage — capture pending (portfolio-board.png)." width="1064" height="665"></button></div></div></article><article class="card new-ui-card"><h3>Plan steps (U5)</h3><p>The ordered operations of the mapping plan for each mapping, with its status and proofs, paginated so it works on a phone as well; the step editor changes the ordered steps only while the plan is unsigned (PLANNED), then the column returns to review, sign-off 1 asks for its evidence again and a re-plan keeps the edit.</p><div class="new-ui-shot"><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Plan steps (U5)" aria-label="Open screenshot full screen: CRUCIBLE plan steps view with ordered operations, status and proofs — capture pending (plan-steps.png)."><img src="assets/plan-steps.webp" alt="CRUCIBLE plan steps view with ordered operations, status and proofs — capture pending (plan-steps.png)." width="1064" height="665"></button></div></div></article><article class="card new-ui-card"><h3>Data grid (U6)</h3><p>The rows of one pair served by grid.page: outcome, reason codes, address, RAW value and loaded value per legacy row, filters by pair, outcome and reason code; a held row shows its defects and the digest of its RAW values, not the values. Needs BOARD and READ_PHI and coalesces one CELL_VALUE_VIEWED event per range; before GATE 3 the view says that no transformed rows exist yet.</p><div class="new-ui-shot"><div class="shot-frame"><button class="shot-btn" type="button" data-shot-title="Data grid (U6)" aria-label="Open screenshot full screen: CRUCIBLE data grid view with outcome and reason-code filters — capture pending (data-grid.png)."><img src="assets/data-grid.webp" alt="CRUCIBLE data grid view with outcome and reason-code filters — capture pending (data-grid.png)." width="1064" height="665"></button></div></div></article>
+</div>
+<div class="pending-box new-ui-note"><strong>Pending in the engine</strong><ul><li>The exception-first portfolio dashboard (drawn from portfolio.status) remains pending: the host answers portfolio.status and the other portfolio methods. The New study wizard and the signed-document field open an in-app file browser answered by the host (fs.list)</li><li>the Windows file dialog of the backup and restore fields needs the Tauri dialog plugin, still pending in the Rust shell.</li></ul></div>
+<div class="slide-notes" hidden>These views cover the W10 interface without inventing any host answer. The board, the plan steps, the step editor and the data grid call the methods the host answers (decisions.list, grid.page, plan.edit_steps, plan.preview_column); the host also answers portfolio.status, and only the exception dashboard and the Tauri file dialog plugin remain pending. The screenshots come from the e2e walk (tools/e2e/walk.mjs); until that run produces them the frames show the placeholder.</div>
+</section>
+<section class="slide light" id="slide-results" data-slug="results" role="group" aria-roledescription="slide" aria-label="24 of 27: Clean, poor and massive: the same proof" tabindex="-1">
+<header class="slide-head"><div class="slide-label">RESULTS</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Clean, poor and massive: the same proof</h1>
+<div class="results-grid">
+<article class="card result-col"><div class="result-head"><span class="result-name">A_control</span><span class="result-kind">Clean</span></div><p class="result-desc">An open CDISC pilot study (CDISCPILOT01) in a legacy shape. Nothing may be lost.</p><div class="result-main"><div class="rm-label">Values read back equal</div><div class="rm-fig">1,079,604</div></div><ul class="result-rows"><li><span class="rk">Values that differ</span><span class="rv ok">0</span></li><li><span class="rk">Changed by a signed rule</span><span class="rv">0</span></li><li><span class="rk">Held or rejected at close</span><span class="rv ok">0</span></li><li><span class="rk">Subjects</span><span class="rv">306</span></li></ul></article><article class="card result-col"><div class="result-head"><span class="result-name">B_poor</span><span class="result-kind">Poor</span></div><p class="result-desc">A small study seeded with 35 catalogued defects. Every one must be caught with its reason.</p><div class="result-main"><div class="rm-label">Values read back equal</div><div class="rm-fig">99,335</div></div><ul class="result-rows"><li><span class="rk">Values that differ</span><span class="rv ok">0</span></li><li><span class="rk">Changed by a signed rule</span><span class="rv">515</span></li><li><span class="rk">Held or rejected at close</span><span class="rv ok">0</span></li><li><span class="rk">Subjects</span><span class="rv">50 of 50 loaded</span></li></ul></article><article class="card result-col"><div class="result-head"><span class="result-name">C_massive</span><span class="result-kind">Massive</span></div><p class="result-desc">A 6,000-subject, 48-site study with a 1–3 % defect rate, for capacity and time.</p><div class="result-main"><div class="rm-label">Values read back equal</div><div class="rm-fig">10,818,150</div></div><ul class="result-rows"><li><span class="rk">Values that differ</span><span class="rv ok">0</span></li><li><span class="rk">Changed by a signed rule</span><span class="rv">67,212</span></li><li><span class="rk">Held or rejected at close</span><span class="rv ok">0</span></li><li><span class="rk">Subjects</span><span class="rv">6,000</span></li></ul></article>
+</div>
+<p class="results-band">Every value that differs from the transformed data (B) is explained by a signed rule; every row not loaded is in the loss register with its reason.</p>
+<p class="results-foot">Expected figures each study must match at close (testdata/*/EXPECTED.json). A_control: measured through the interface end to end. Synthetic data.</p>
+<div class="slide-notes" hidden>Three studies exercise the same proof at three scales: clean control, poor with injected defects, and massive. Each column shows the figures that study must match at close, read from its EXPECTED.json. A_control was measured through the interface end to end, and all data is synthetic.</div>
+</section>
+<section class="slide light" id="slide-video" data-slug="video" role="group" aria-roledescription="slide" aria-label="25 of 27: Watch the walkthrough" tabindex="-1">
+<header class="slide-head"><div class="slide-label">VIDEO</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+
+<h1 class="title">Watch the walkthrough</h1>
+<p class="lead" style="margin-top:12px;">The walk from set-up to close, chapter by chapter.</p>
+<div class="video-body">
+  <div class="video-left">
+    <div class="video-frame">
+      <video id="guideVideo" controls preload="metadata" playsinline src="assets/guide-video.mp4">
+        <track kind="subtitles" src="data:text/vtt;base64,V0VCVlRUCgowMDowMDoxNi4zMzMgLS0+IDAwOjAwOjMwLjU3OQpTdGVwIDE6IFJlYWQgdGhlIGxlZ2FjeSBzdHVkeQpBIGZyb3plbiwgaGFzaGVkIGNvcHkgb2YgdGhlIGxlZ2FjeSBzdHVkeSBpcyB0YWtlbi4gRXZlcnl0aGluZyBhZnRlciB0aGlzIHN0ZXAgaXMgY2hlY2tlZCBhZ2FpbnN0IHRoYXQgY29weSwgY2VsbCBieSBjZWxsLgoKMDA6MDA6MzAuNTc5IC0tPiAwMDowMDo0Ny4xNjgKU3RlcCAyOiBQcm9wb3NlIHRoZSBtYXBwaW5nClRoZSBlbmdpbmUgcHJvcG9zZXMgd2hlcmUgZXZlcnkgbGVnYWN5IGNvbHVtbiBnb2VzIGluIHRoZSB0YXJnZXQgc3R1ZHkgZGVzaWduLCBhbmQgd2hpY2ggb25lcyBuZWVkIGEgcGVyc29uIHRvIGxvb2sgYXQgdGhlbS4KCjAwOjAwOjQ3LjE2OCAtLT4gMDA6MDA6NTQuMDA5ClN0ZXAgMzogQXBwcm92ZSB0aGUgbWFwcGluZwpBIHN1cGVydmlzb3IgcmV2aWV3cyBhbmQgYWNrbm93bGVkZ2VzIHRoZSByZXF1aXJlZCBldmlkZW5jZSAodGhlIGRhdGUgY29sdW1ucyBhbmQgdGhlIHJlcXVpcmVkIGl0ZW1zKSwgcmVhZHMgdGhlIHBsYW4gYW5kIHNpZ25zIGl0LiBUaGUgc2lnbmF0dXJlIGlzIG92ZXIgdGhlIHBsYW4ncyBoYXNoOiBpZiB0aGUgcGxhbiBjaGFuZ2VzIGJ5IG9uZSBjaGFyYWN0ZXIsIHRoZSBzaWduYXR1cmUgYW5kIGl0cyBhY2tub3dsZWRnZW1lbnRzIG5vIGxvbmdlciBhcHBseS4gVGhlIHN0ZXAgYWxzbyByZWNvcmRzIHRoZSByZXF1aXJlZCBldmlkZW5jZSBhY2tub3dsZWRnZW1lbnRzICh0aGUgZGF0ZSBjb2x1bW5zIGFuZCB0aGUgcmVxdWlyZWQgaXRlbXMpLgoKMDA6MDA6NTQuMDA5IC0tPiAwMDowMToxMy4yMzkKU3RlcCA0OiBUcmFuc2Zvcm0gYW5kIGF1ZGl0IHR3aWNlClRoZSBkYXRhIGlzIHRyYW5zZm9ybWVkIGZvbGxvd2luZyB0aGUgc2lnbmVkIHBsYW4uIFR3byBhdWRpdG9ycywgd3JpdHRlbiBpbmRlcGVuZGVudGx5IGFuZCBpbiBkaWZmZXJlbnQgbGFuZ3VhZ2VzLCBlYWNoIHJlY29tcHV0ZSB0aGUgcmVzdWx0LiBUaGV5IG11c3QgYWdyZWUuCgowMDowMToxMy4yMzkgLS0+IDAwOjAxOjI0LjM1MApTdGVwIDU6IENoZWNrIGFnYWluc3QgdGhlIHRhcmdldCBkZXNpZ24KRXZlcnkgdHJhbnNmb3JtZWQgdmFsdWUgaXMgY2hlY2tlZCBhZ2FpbnN0IHRoZSBydWxlcyBvZiB0aGUgdGFyZ2V0IHN0dWR5IGRlc2lnbiwgYW5kIHRoZSBsb2FkIHBhY2thZ2UgaXMgYnVpbHQgZm9yIHRoZSBzaW11bGF0ZWQgdmF1bHQgKHZhdWx0c2ltKS4gRm9yIEFfY29udHJvbCB0aGUgcGFja2FnZSBob2xkcyAyMDEsNTUyIGl0ZW0gZ3JvdXBzLgoKMDA6MDE6MjQuMzUwIC0tPiAwMDowMTozNi41MDUKU3RlcCA2OiBSZWhlYXJzZSBpbiB0aGUgdGVzdCBlbnZpcm9ubWVudApUaGUgcGFja2FnZSBpcyB3cml0dGVuIHRvIGEgdGVzdCBjb3B5IG9mIHRoZSBzaW11bGF0ZWQgdmF1bHQgKHZhdWx0c2ltKSBhbmQgcmVhZCBiYWNrLiBXaGF0IGNvbWVzIGJhY2sgbXVzdCBlcXVhbCB3aGF0IHdhcyBzZW50LiBJbiB0aGlzIHJ1biwgMSwwNzksNjA0IHZhbHVlcyBjYW1lIGJhY2sgZXF1YWwgYW5kIDAgZGlmZmVyLgoKMDA6MDE6MzYuNTA1IC0tPiAwMDowMTo0My40MTUKU3RlcCA3OiBBcHByb3ZlIHRoZSBsb2FkClRoZSByZWxlYXNlIG93bmVyIHJlYWRzIHRoZSBldmlkZW5jZSBvZiB0aGUgcmVoZWFyc2FsIGFuZCBzaWducyBpdC4gTm90aGluZyBpcyB3cml0dGVuIHRvIHRoZSBzaW11bGF0ZWQgdmF1bHQgKHZhdWx0c2ltKSB3aXRob3V0IHRoaXMgc2lnbmF0dXJlLgoKMDA6MDE6NDMuNDE1IC0tPiAwMDowMTo1MC40MDMKU3RlcCA4OiBSZWNvcmQgdGhlIGdvIC8gbm8tZ28KVGhlIGN1dG92ZXIgcmVjb3JkIGlzIHdyaXR0ZW46IHdobyBmcm96ZSB0aGUgc291cmNlLCB0aGUgbG9hZCB3aW5kb3csIHRoZSByb2xsYmFjayBjcml0ZXJpYSBhbmQgdGhlIGdvIGRlY2lzaW9uLgoKMDA6MDE6NTAuNDAzIC0tPiAwMDowMTo1OC40MDIKU3RlcCA5OiBXcml0ZSB0aGUgbG9hZCBwYWNrYWdlClRoZSBsb2FkIHBhY2thZ2UgaXMgd3JpdHRlbiBhbmQgaGFuZGVkIHRvIHRoZSBsb2FkZXIuIEl0IGlzIHRoZSBzYW1lIGNvbnRlbnQgdGhhdCB3YXMgcmVoZWFyc2VkLgoKMDA6MDE6NTguNDAyIC0tPiAwMDowMjoxMy4zOTQKU3RlcCAxMDogV3JpdGUgdG8gYW5kIHJlYWQgYmFjayB0aGUgc2ltdWxhdGVkIHZhdWx0ICh2YXVsdHNpbSkKVGhlIGxvYWQgcGFja2FnZSBpcyB3cml0dGVuIHRvIHRoZSBzaW11bGF0ZWQgdmF1bHQgKHZhdWx0c2ltKSBhbmQgcmVhZCBiYWNrLiBXaGF0IGNvbWVzIGJhY2sgKFYpIGlzIGNvbXBhcmVkIHdpdGggdGhlIHRyYW5zZm9ybWVkIGRhdGEgKEIpLiBFdmVyeSBjZWxsIGlzIGVpdGhlciBlcXVhbCwgY2hhbmdlZCBieSBhIHNpZ25lZCBydWxlLCBvciBsaXN0ZWQgaW4gdGhlIGxvc3MgcmVnaXN0ZXIgd2l0aCBpdHMgcmVhc29uLiBJbiB0aGlzIHJ1biwgMSwwNzksNjA0IHZhbHVlcyByZWFkIGJhY2sgZXF1YWwgYW5kIDAgZGlmZmVyLgoKMDA6MDI6MTMuMzk0IC0tPiAwMDowMjoyMC4yODMKU3RlcCAxMTogU2lnbiB0aGUgZmluYWwgcmVwb3J0ClRoZSByZXBvcnQgZ2F0aGVycyB0aGUgZmlndXJlcyBhbmQgaGFzaGVzIG9mIGV2ZXJ5IHN0ZXAsIHNvIGEgcmV2aWV3ZXIgY2FuIHJlY29tcHV0ZSB0aGVtLgoKMDA6MDI6MjAuMjgzIC0tPiAwMDowMzowMC4wMDUKU3RlcCAxMjogQ2xvc2UgdGhlIHJ1bgpUaGUgcnVuIGlzIGNsb3NlZC4gVGhlIHByb2plY3QncyBjbG9zZSBhY3QgdGhlbiBuYW1lcyBldmVyeSBydW4sIHRoZSBsb3NzIHJlZ2lzdGVyIGFuZCB0aGUgYXJjaGl2ZSwgYW5kIG5lZWRzIHR3byBzaWduYXR1cmVzLiBJbiB0aGlzIGRlbGl2ZXJ5IHRoZSBjbG9zZSBhY3QgcmVxdWlyZXMgdHdvIGRpZmZlcmVudCBhY2NvdW50cy4K" srclang="en" label="English" default>
+        Your browser does not support the video element.
+      </video>
+    </div>
+  </div>
+  <div class="video-right">
+    <div class="chapters" aria-label="Video chapters"><button type="button" class="chapter-btn" data-start="0.12"><span class="ch-t">0:00</span><span class="ch-title">Open the interface and connect</span></button><button type="button" class="chapter-btn" data-start="0.98"><span class="ch-t">0:01</span><span class="ch-title">Register the study</span></button><button type="button" class="chapter-btn" data-start="7.38"><span class="ch-t">0:07</span><span class="ch-title">Take the frozen copy</span></button><button type="button" class="chapter-btn" data-start="16.33"><span class="ch-t">0:16</span><span class="ch-title">Start a run</span></button><button type="button" class="chapter-btn" data-start="23.05"><span class="ch-t">0:23</span><span class="ch-title">Register the sites</span></button><button type="button" class="chapter-btn" data-start="30.58"><span class="ch-t">0:31</span><span class="ch-title">Step 2 — Propose the mapping</span></button><button type="button" class="chapter-btn" data-start="38.00"><span class="ch-t">0:38</span><span class="ch-title">Apply design change DC-A-01 (Method console)</span></button><button type="button" class="chapter-btn" data-start="38.48"><span class="ch-t">0:38</span><span class="ch-title">Propose the mapping again after DC-A-01 (Method console)</span></button><button type="button" class="chapter-btn" data-start="47.17"><span class="ch-t">0:47</span><span class="ch-title">Step 3 — Approve the mapping (sign-off 1)</span></button><button type="button" class="chapter-btn" data-start="54.01"><span class="ch-t">0:54</span><span class="ch-title">Step 4 — Transform and audit twice</span></button><button type="button" class="chapter-btn" data-start="73.24"><span class="ch-t">1:13</span><span class="ch-title">Step 5 — Check against the target design</span></button><button type="button" class="chapter-btn" data-start="84.35"><span class="ch-t">1:24</span><span class="ch-title">Step 6 — Rehearse in the test environment</span></button><button type="button" class="chapter-btn" data-start="96.51"><span class="ch-t">1:37</span><span class="ch-title">Step 7 — Approve the load (sign-off 2)</span></button><button type="button" class="chapter-btn" data-start="103.42"><span class="ch-t">1:43</span><span class="ch-title">Step 8 — Record the go / no-go (cutover)</span></button><button type="button" class="chapter-btn" data-start="110.40"><span class="ch-t">1:50</span><span class="ch-title">Step 9 — Load into the simulated vault (vaultsim)</span></button><button type="button" class="chapter-btn" data-start="118.40"><span class="ch-t">1:58</span><span class="ch-title">Step 10 — Read the simulated vault (vaultsim) back</span></button><button type="button" class="chapter-btn" data-start="133.39"><span class="ch-t">2:13</span><span class="ch-title">Step 11 — Sign the final report</span></button><button type="button" class="chapter-btn" data-start="140.28"><span class="ch-t">2:20</span><span class="ch-title">Step 12 — Close the run</span></button><button type="button" class="chapter-btn" data-start="147.65"><span class="ch-t">2:28</span><span class="ch-title">Attach an external sign-off</span></button><button type="button" class="chapter-btn" data-start="153.91"><span class="ch-t">2:34</span><span class="ch-title">Close act — first signature</span></button><button type="button" class="chapter-btn" data-start="166.69"><span class="ch-t">2:47</span><span class="ch-title">Close act — second signature</span></button></div>
+  </div>
+</div>
+<div class="slide-notes" hidden>The video shows the walkthrough from set-up to close in one take. Use the chapters to jump to the part you want to discuss. Each chapter matches a section of this guide.</div>
+</section>
+<section class="slide dark" id="slide-limits" data-slug="limits" role="group" aria-roledescription="slide" aria-label="26 of 27: What this is not" tabindex="-1">
+<header class="slide-head"><div class="slide-label">LIMITS</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next">Next →</button></nav></header>
+<h1 class="title">What this is not</h1>
+<div class="limits-grid"><article class="card limit-card"><div class="lc-num">01</div><h3>The simulated vault (vaultsim) is a test double</h3><p>Every load, rehearsal and readback runs against the simulated vault (vaultsim), a local Python double built from public documentation. CRUCIBLE has never connected to a real Vault, by design (non-interference); the package written is in vaultsim&#x27;s own format, built from public documentation and never validated against the real EDC Migrator.</p></article><article class="card limit-card"><div class="lc-num">02</div><h3>Four source profiles, from public documentation</h3><p>The engine host reads generic ODM (ODM 1.3.2 metadata plus SAS XPT datasets), Rave, InForm and generic CSV, never checked against a customer export. sas7bdat is not implemented; the Excel, SQLite, Parquet and ODBC readers are library only.</p></article><article class="card limit-card"><div class="lc-num">03</div><h3>Synthetic and public data only</h3><p>Three synthetic studies, a public survey set (CDC NHANES 2017–2018) and a real stroke-trial set (IST-1 v2, ODC-By) in the Rave shape; the IST-1 set ran through the host to the close act (R_ist, 759 casebooks, 70,656 cells equal). No run on production-like clinical data has been made.</p></article><article class="card limit-card"><div class="lc-num">04</div><h3>Identity is the Windows account</h3><p>The actor is the caller’s Windows account. A person can enrol a personal ECDSA P-256 key in the Windows software key store (not the TPM) and the acts of the reauth list need a Windows re-authentication through SSPI; signatures without an enrolled key still use the installation key.</p></article><article class="card limit-card"><div class="lc-num">05</div><h3>Test certificate, no clean-room run yet</h3><p>The binaries and the MSI are signed with a self-signed test certificate only (untrusted on this machine); the portable folder and the per-user MSI install, first start and uninstall passed the IQ checks here, but Windows Sandbox is not available on this machine and the clean-room test is prepared, not run.</p></article><article class="card limit-card"><div class="lc-num">06</div><h3>Pending in the engine</h3><p>The Tauri file dialog plugin (paths are still typed in text fields) and the exception-first portfolio dashboard (drawn from portfolio.status) are not in this build. The portfolio methods, the step editor (plan.preview_column, plan.edit_steps), the data grid (grid.page) and the decisions list (decisions.list) are answered by the host.</p></article><article class="card limit-card"><div class="lc-num">07</div><h3>Memory at the largest scale</h3><p>On the largest test set (C_massive) the GATE 3 peak memory misses the 6 GB target of the plan: 11,243.1 MiB peak working set and 14,046.0 MB peak private commit in the resident run of 2026-12-21/22. delivery/RESULTS.md §7 and §14.2.</p></article></div>
+<div class="slide-notes" hidden>Be straight about what this is not: the target is a local test double, never a real Vault. There are four source profiles from public documentation, synthetic and public survey data only, and identity is the Windows account. The release is signed with a test certificate and its installer passed the IQ checks here, but no clean-room run was made; and the GATE 3 peak memory at the largest scale misses the plan’s 6 GB target.</div>
+</section>
+<section class="slide light" id="slide-package" data-slug="package" role="group" aria-roledescription="slide" aria-label="27 of 27: Everything needed to check it yourself" tabindex="-1">
+<header class="slide-head"><div class="slide-label">PACKAGE</div><nav class="slide-nav" aria-label="Guide navigation"><button class="btn" type="button" data-nav="route">Route</button><button class="btn" type="button" data-nav="prev">← Back</button><button class="btn primary" type="button" data-nav="next" disabled>Next →</button></nav></header>
+
+<h1 class="title">Everything needed to check it yourself</h1>
+<div class="package-grid"><article class="card pkg-card"><div class="pkg-path">CRUCIBLE-portable-&lt;version&gt;.zip</div><p>bin\crucible-ui.exe, crucible-engine.exe, crucible-cli.exe; runtime\python\ (embedded CPython 3.12); share\verifier-py\; share\vaultsim\; demo\ (generated A_control, target design and vault.db); config\crucible.toml with data_root &#x27;%LOCALAPPDATA%\CRUCIBLE\data&#x27;; config\roles.example.toml; README-FIRST.txt; SHA256SUMS.txt.</p><div class="pkg-kind">Portable package</div></article><article class="card pkg-card"><div class="pkg-path">CRUCIBLE-&lt;version&gt;-x64.msi</div><p>Built from the same portable folder by delivery\install\wix\: installs under %LOCALAPPDATA%\Programs\CRUCIBLE without administrator rights, Start Menu shortcut to bin\crucible-ui.exe, clean uninstall; no firewall rule, service, ACL change or HKLM value.</p><div class="pkg-kind">Per-user MSI (optional)</div></article><article class="card pkg-card"><div class="pkg-path">delivery\release\verify-release.ps1</div><p>Verifies the outer and inner SHA256SUMS.txt, the complete portable layout, the data_root marker and scans every text file for user-profile paths, the current account name, SIDs, e-mail addresses and .env/.pfx/.key files. Used by the user and by sandbox-test.ps1.</p><div class="pkg-kind">Offline release check</div></article><article class="card pkg-card"><div class="pkg-path">delivery\release\sandbox</div><p>CRUCIBLE-test.wsb and sandbox-test.ps1 for a disposable Windows Sandbox with networking disabled. Enabling Windows Sandbox is a step the user decides; nothing here enables it or installs anything.</p><div class="pkg-kind">Clean-room test</div></article><article class="card pkg-card"><div class="pkg-path">delivery\release\RELEASE_NOTES.md</div><p>Version, highlights H-265, H-266, W0, W2, W6/W7 and W10, hashes to be filled by the build, and the known limitations (KNOWN_LIMITATIONS.md, TRANSPARENCY.md).</p><div class="pkg-kind">Release notes and limitations</div></article><article class="card pkg-card"><div class="pkg-path">delivery\guides</div><p>Operator, user and security guides written from the implemented system, including this install flow. delivery\validation and delivery\REBUILD.md document validation and rebuilding.</p><div class="pkg-kind">Guides</div></article></div>
+<div class="package-cta"><a class="btn primary" href="#/cover">Back to the start</a></div>
+<div class="slide-notes" hidden>The package carries everything needed to check the work yourself. The engine host, the CLI and the interface are in bin; Auditor 2, the guides, validation and statements sit beside them. REBUILD.md gives the order to reproduce the delivery on a Windows machine, and Back to the start returns to the cover.</div>
+</section>
+</div>
+</main>
+<div class="utility" aria-label="Guide tools">
+  <button type="button" id="btnNotes" aria-pressed="false" aria-label="Toggle speaker notes (key P)">Notes (P)</button>
+  <button type="button" id="btnPrint" aria-label="Print or export to PDF">Print / PDF</button>
+</div>
+<div class="notes-panel" id="notesPanel" role="region" aria-label="Speaker notes" hidden>
+  <div class="notes-head">
+    <span class="nh-label" id="notesLabel">Speaker notes</span>
+    <button type="button" class="notes-close" id="notesClose">Close (Esc)</button>
+  </div>
+  <p class="notes-text" id="notesText"></p>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+  <div class="lightbox-bar">
+    <div class="lightbox-title" id="lightboxTitle">Screenshot</div>
+    <div class="lightbox-tools">
+      <button type="button" id="btnZoomOut" aria-label="Zoom out (minus)">−</button>
+      <span class="lightbox-zoom" id="lightboxZoom" aria-live="polite">100%</span>
+      <button type="button" id="btnZoomIn" aria-label="Zoom in (plus)">+</button>
+      <button type="button" id="btnZoomReset" aria-label="Reset zoom (0)">Reset</button>
+      <button type="button" id="btnLightboxClose" aria-label="Close screenshot preview (Escape)">Close (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lightboxStage"><img id="lightboxImg" alt=""></div>
+</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script src="guide.js"></script>
+</body>
+</html>

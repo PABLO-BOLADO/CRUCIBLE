@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:16.333 --> 00:00:30.579
+Step 1: Read the legacy study
+A frozen, hashed copy of the legacy study is taken. Everything after this step is checked against that copy, cell by cell.
+
+00:00:30.579 --> 00:00:47.168
+Step 2: Propose the mapping
+The engine proposes where every legacy column goes in the target study design, and which ones need a person to look at them.
+
+00:00:47.168 --> 00:00:54.009
+Step 3: Approve the mapping
+A supervisor reviews and acknowledges the required evidence (the date columns and the required items), reads the plan and signs it. The signature is over the plan's hash: if the plan changes by one character, the signature and its acknowledgements no longer apply. The step also records the required evidence acknowledgements (the date columns and the required items).
+
+00:00:54.009 --> 00:01:13.239
+Step 4: Transform and audit twice
+The data is transformed following the signed plan. Two auditors, written independently and in different languages, each recompute the result. They must agree.
+
+00:01:13.239 --> 00:01:24.350
+Step 5: Check against the target design
+Every transformed value is checked against the rules of the target study design, and the load package is built for the simulated vault (vaultsim). For A_control the package holds 201,552 item groups.
+
+00:01:24.350 --> 00:01:36.505
+Step 6: Rehearse in the test environment
+The package is written to a test copy of the simulated vault (vaultsim) and read back. What comes back must equal what was sent. In this run, 1,079,604 values came back equal and 0 differ.
+
+00:01:36.505 --> 00:01:43.415
+Step 7: Approve the load
+The release owner reads the evidence of the rehearsal and signs it. Nothing is written to the simulated vault (vaultsim) without this signature.
+
+00:01:43.415 --> 00:01:50.403
+Step 8: Record the go / no-go
+The cutover record is written: who froze the source, the load window, the rollback criteria and the go decision.
+
+00:01:50.403 --> 00:01:58.402
+Step 9: Write the load package
+The load package is written and handed to the loader. It is the same content that was rehearsed.
+
+00:01:58.402 --> 00:02:13.394
+Step 10: Write to and read back the simulated vault (vaultsim)
+The load package is written to the simulated vault (vaultsim) and read back. What comes back (V) is compared with the transformed data (B). Every cell is either equal, changed by a signed rule, or listed in the loss register with its reason. In this run, 1,079,604 values read back equal and 0 differ.
+
+00:02:13.394 --> 00:02:20.283
+Step 11: Sign the final report
+The report gathers the figures and hashes of every step, so a reviewer can recompute them.
+
+00:02:20.283 --> 00:03:00.005
+Step 12: Close the run
+The run is closed. The project's close act then names every run, the loss register and the archive, and needs two signatures. In this delivery the close act requires two different accounts.
