@@ -1,0 +1,20 @@
+[package]
+name = "crucible-load"
+description = "Contract adapters and sinks of CRUCIBLE (docs/01 §3.5)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+crucible-core = { workspace = true }
+crucible-ledger = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rusqlite = { workspace = true }
+
+[dev-dependencies]
+# The generator records the SHA-256 of the canonical design; the reader's
+# canonical form must reproduce it byte for byte (docs/25 §2.8).
+sha2 = { workspace = true }
