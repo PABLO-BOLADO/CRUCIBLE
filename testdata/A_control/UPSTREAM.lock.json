@@ -1,0 +1,81 @@
+{
+  "format": "crucible-upstream-lock",
+  "format_version": 1,
+  "set": "A_control",
+  "description": "CDISC SDTM/ADaM Pilot Project, study CDISCPILOT01, SDTM datasets (c) CDISC, as published in the PHUSE phuse-scripts repository. Fetched at generation time, used unmodified, never committed (docs/25 §3.1, §9).",
+  "repository": "https://github.com/phuse-org/phuse-scripts",
+  "commit": "8a2c15d843a88f01299904b8aae0a7cbd5cf3239",
+  "folder": "data/sdtm/cdiscpilot01",
+  "files": [
+    {
+      "dataset": "DM",
+      "name": "dm.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/dm.xpt",
+      "bytes": 110800,
+      "sha256": "7327baea97fd532d02385248da0c7240402e770099507e2c3a88e2ac706c02a6"
+    },
+    {
+      "dataset": "SV",
+      "name": "sv.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/sv.xpt",
+      "bytes": 286560,
+      "sha256": "ea831a4aceede71d26b6cc2d2a5bb04378dc91fcfeafae2aee6edc4fcb40fb52"
+    },
+    {
+      "dataset": "VS",
+      "name": "vs.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/vs.xpt",
+      "bytes": 24014960,
+      "sha256": "eb54bb58944c1d725e74c7c0f91a9902212b072e8622c29976505283a8e64cd9"
+    },
+    {
+      "dataset": "LB",
+      "name": "lb.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/lb.xpt",
+      "bytes": 34262560,
+      "sha256": "47394de7c6484bdf3d5b15c5fe580ca49125707475e6352d30afd5d75c2d7830"
+    },
+    {
+      "dataset": "AE",
+      "name": "ae.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/ae.xpt",
+      "bytes": 1495680,
+      "sha256": "05cf23dadadf1b6a11f4474c76724f870de389ba6a4312c825b30e299cb1e4d9"
+    },
+    {
+      "dataset": "CM",
+      "name": "cm.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/cm.xpt",
+      "bytes": 3758720,
+      "sha256": "bb31e91b93a8e4854bd66270cb4d1677a4ab59add30ec8cdbebb3491c18f1582"
+    },
+    {
+      "dataset": "EX",
+      "name": "ex.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/ex.xpt",
+      "bytes": 87120,
+      "sha256": "37daacb3fdafba7b7ac7e254b51c43c4576f9ee45c87264da6b85e589ad7b8dc"
+    },
+    {
+      "dataset": "MH",
+      "name": "mh.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/mh.xpt",
+      "bytes": 1586960,
+      "sha256": "d4c3539c2e9e14614b3261cea9564e004ef09ffc211e70320e2a1880aba18d90"
+    },
+    {
+      "dataset": "DS",
+      "name": "ds.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/ds.xpt",
+      "bytes": 146800,
+      "sha256": "0dea6d298cf248c953c556ff61d0ade5bb133044761a37709a136e2d9ef580e8"
+    },
+    {
+      "dataset": "QS",
+      "name": "qs.xpt",
+      "url": "https://raw.githubusercontent.com/phuse-org/phuse-scripts/8a2c15d843a88f01299904b8aae0a7cbd5cf3239/data/sdtm/cdiscpilot01/qs.xpt",
+      "bytes": 33849760,
+      "sha256": "a1a68fbebbceb6237a8fba0f96b6b9ab8d476817200cde5a0b625966ac23cd6e"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "set": "I_inform",
+  "profile": "inform",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "design_sha256": null,
+  "note": "Synthetic source set in the shape of an Oracle InForm data export: ODM 1.3.2 plus CSV datasets with a data dictionary and codelists. No real patient data and no real InForm export. EXPECTED.json states only the facts of the generated package; the set has no target mapping and no oracle load.",
+  "source": {
+    "package": "source/package.json",
+    "format": "Oracle InForm-style export (ODM 1.3.2 + CSV datasets + data dictionary)",
+    "odm": "source/odm.xml",
+    "study_oid": "XP-INFORM-SYN-01",
+    "mdv_oid": "MDV.1",
+    "file_oid": "ODM.I_INFORM.SYNTHETIC",
+    "sites": 2,
+    "subjects": 10,
+    "subjects_by_site": {
+      "201": 5,
+      "202": 5
+    },
+    "events": 40,
+    "event_oids": [
+      "SCR",
+      "BL",
+      "WK4",
+      "EOT"
+    ],
+    "forms": 40,
+    "forms_by_name": {
+      "AE": 10,
+      "DM": 10,
+      "VS": 20
+    },
+    "item_groups": 40,
+    "item_data": 240,
+    "item_values": 240,
+    "audit_records": 240,
+    "datasets": {
+      "AE": {
+        "rows": 10,
+        "columns": 13
+      },
+      "DM": {
+        "rows": 10,
+        "columns": 15
+      },
+      "VS": {
+        "rows": 20,
+        "columns": 16
+      }
+    },
+    "dataset_rows": {
+      "AE": 10,
+      "DM": 10,
+      "VS": 20
+    },
+    "dictionary_variables": 44,
+    "codelists": [
+      "AESEV",
+      "COUNTRY",
+      "ETHNIC",
+      "NY",
+      "RACE",
+      "SEX"
+    ],
+    "codelist_codes": 21,
+    "xml_counts": {
+      "subjects": 10,
+      "study_events": 38,
+      "forms": 40,
+      "item_groups": 40,
+      "item_data": 240,
+      "audit_records": 240,
+      "lines": 2223
+    },
+    "codelists_map": {
+      "AESEV": [
+        {
+          "code": "MILD",
+          "decode": "Mild"
+        },
+        {
+          "code": "MOD",
+          "decode": "Moderate"
+        },
+        {
+          "code": "SEV",
+          "decode": "Severe"
+        }
+      ],
+      "COUNTRY": [
+        {
+          "code": "USA",
+          "decode": "United States"
+        },
+        {
+          "code": "CAN",
+          "decode": "Canada"
+        },
+        {
+          "code": "GBR",
+          "decode": "United Kingdom"
+        },
+        {
+          "code": "DEU",
+          "decode": "Germany"
+        },
+        {
+          "code": "ESP",
+          "decode": "Spain"
+        },
+        {
+          "code": "POL",
+          "decode": "Poland"
+        }
+      ],
+      "ETHNIC": [
+        {
+          "code": "HISP",
+          "decode": "Hispanic or Latino"
+        },
+        {
+          "code": "NOTHISP",
+          "decode": "Not Hispanic or Latino"
+        },
+        {
+          "code": "UNK",
+          "decode": "Unknown"
+        }
+      ],
+      "NY": [
+        {
+          "code": "Y",
+          "decode": "Yes"
+        },
+        {
+          "code": "N",
+          "decode": "No"
+        }
+      ],
+      "RACE": [
+        {
+          "code": "WHITE",
+          "decode": "White"
+        },
+        {
+          "code": "BLACK",
+          "decode": "Black or African American"
+        },
+        {
+          "code": "ASIAN",
+          "decode": "Asian"
+        },
+        {
+          "code": "OTHER",
+          "decode": "Other"
+        },
+        {
+          "code": "UNK",
+          "decode": "Unknown"
+        }
+      ],
+      "SEX": [
+        {
+          "code": "M",
+          "decode": "Male"
+        },
+        {
+          "code": "F",
+          "decode": "Female"
+        }
+      ]
+    }
+  },
+  "citations": {
+    "file": "source/CITATIONS.json",
+    "elements": 6,
+    "status": "unverified against a real export"
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 0
+  },
+  "pairs": [],
+  "exclusion_register": {
+    "entries": 0,
+    "by_reason": {}
+  },
+  "package": {
+    "per_level": {
+      "subjects": 0,
+      "events_occurred": 0,
+      "events_dno": 0,
+      "forms": 0,
+      "item_groups": 0,
+      "item_values": 0
+    }
+  },
+  "readback": {
+    "equal": 0,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 0,
+    "DEST_REJECTED": 0,
+    "HELD": 0,
+    "only_in_v": 0,
+    "system_queries": 0
+  },
+  "variants": {},
+  "profile_status": "synthetic source only: no reader in crates/ and no host run yet; the run in the InForm profile is W3 work in crates/ (marked to be executed in delivery/validation/PQ_PROTOCOL.md)"
+}

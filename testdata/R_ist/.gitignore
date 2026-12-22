@@ -1,0 +1,2 @@
+# the committed subset is part of this set (the root rule ignores every testdata/**/source/)
+!source/

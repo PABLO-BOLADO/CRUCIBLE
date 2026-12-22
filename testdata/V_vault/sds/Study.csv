@@ -1,0 +1,7 @@
+key,value
+format,crucible-sds-like
+format_version,1
+study,XP-301
+casebook_version,1
+label,Synthetic phase III study (test data)
+note,CRUCIBLE's own SDS-like layout (test data); not the vendor's workbook

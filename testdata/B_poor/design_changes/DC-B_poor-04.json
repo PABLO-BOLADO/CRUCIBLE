@@ -1,0 +1,93 @@
+{
+  "base_casebook_version": 4,
+  "change_id": "DC-B_poor-04",
+  "codelist_extensions": [],
+  "items": [
+    {
+      "new_codelist": null,
+      "observed": {
+        "closed_set": false,
+        "distinct": 6,
+        "legacy_item_oid": "ETHNIC_OTHER_TEXT",
+        "max_length": 32,
+        "non_empty": 6,
+        "raw_exact": true,
+        "rows": 50,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "ETHOTH",
+        "item_group": "DMSUPP",
+        "label": "Ethnicity, other, specify",
+        "length": 200,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-04"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHNIC",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "DM.RACE",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "MH.MHTERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "AE.AETERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "CM.CMINDC",
+          "rejected_because": "form"
+        }
+      ],
+      "source": {
+        "column": "ETHOTH",
+        "dataset": "DM"
+      },
+      "triage_class": "CLINICAL"
+    }
+  ],
+  "new_forms": [
+    {
+      "event_groups": [
+        "SCR"
+      ],
+      "form": "DMSUPP",
+      "item_group": "DMSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "DMSUPP",
+          "item": "ETHOTH",
+          "item_group": "DMSUPP",
+          "label": "Ethnicity, other, specify",
+          "length": 200,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+      "repeating": true
+    }
+  ],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "DM",
+  "study": "XP-301"
+}

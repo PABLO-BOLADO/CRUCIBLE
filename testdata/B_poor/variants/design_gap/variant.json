@@ -1,0 +1,111 @@
+{
+  "variant": "design_gap",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "source/CM.xpt",
+      "sha256": "2bd31b36bde1da51d3a356f635b27f4418cca5fdd67bd98176c9f9c78bc23e4f",
+      "bytes": 47600,
+      "base_sha256": "55813680de59e51ffcfa0bf9875d6cf6a6f8318ca7292e23244cc29a8c913562"
+    },
+    {
+      "path": "source/odm.xml",
+      "sha256": "621125875dd38fff729b1531b8676a86ea4305de8e35fafaac577118e96b7351",
+      "bytes": 6389330,
+      "base_sha256": "1f37a8c21e7c78d501c24151459eaaaa923dca1a99de5a94a1c300ad4c98b67b"
+    },
+    {
+      "path": "source/package.json",
+      "sha256": "dbcd04f5461af23637896ad9475f639fd99f4489ab68d535f5b8fb3c87ca5376",
+      "bytes": 24335,
+      "base_sha256": "b6e5a63e7a1e2f8f925a7db8184e2ec1cb8e950bdcd20a369e4502f727075b01"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-42",
+  "change": "source/CM.xpt (and odm.xml, package.json) with 8 more clinical columns CMX01-CMX08",
+  "detail": {
+    "columns": [
+      {
+        "column": "CMX01",
+        "label": "Taken with food",
+        "values": [
+          "Y",
+          "N"
+        ]
+      },
+      {
+        "column": "CMX02",
+        "label": "Prescriber type",
+        "values": [
+          "GP",
+          "SPECIALIST",
+          "SELF"
+        ]
+      },
+      {
+        "column": "CMX03",
+        "label": "Adherence",
+        "values": [
+          "FULL",
+          "PARTIAL",
+          "POOR"
+        ]
+      },
+      {
+        "column": "CMX04",
+        "label": "Source of supply",
+        "values": [
+          "PHARMACY",
+          "HOSPITAL",
+          "OTC"
+        ]
+      },
+      {
+        "column": "CMX05",
+        "label": "Dose changed during study",
+        "values": [
+          "Y",
+          "N"
+        ]
+      },
+      {
+        "column": "CMX06",
+        "label": "Reason stopped",
+        "values": [
+          "COMPLETED",
+          "AE",
+          "INEFFECTIVE",
+          "OTHER"
+        ]
+      },
+      {
+        "column": "CMX07",
+        "label": "Patient-reported benefit",
+        "values": [
+          "NONE",
+          "SOME",
+          "MARKED"
+        ]
+      },
+      {
+        "column": "CMX08",
+        "label": "Generic product",
+        "values": [
+          "Y",
+          "N"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "proposed_items": 12,
+    "proposed_items_main": 4,
+    "proposed_items_added": 8,
+    "max_new_items_per_study": 10,
+    "study_state": "BLOCKED",
+    "reason_code": "DESIGN_GAP_TOO_LARGE",
+    "proposals_submitted": 0,
+    "design_changes_applied": 0
+  }
+}

@@ -1,0 +1,7 @@
+unit_codelist,order,code,label,default
+UNIT_BP,1,MMHG,mmHg,Y
+UNIT_PULSE,1,BPM,beats/min,Y
+UNIT_TEMP,1,C,°C,N
+UNIT_TEMP,2,F,°F,N
+UNIT_WEIGHT,1,KG,kg,Y
+UNIT_HEIGHT,1,CM,cm,Y

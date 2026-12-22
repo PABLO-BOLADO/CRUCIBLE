@@ -1,0 +1,21 @@
+{
+  "description": "BP-33: the target changes 2 values and loses 1 item group without reporting them",
+  "reject": [
+    "002|XP301-002-8004|WK08|1|WK08|VS|1"
+  ],
+  "mutate": [
+    {
+      "key": "001|XP301-001-8004|WK08|1|WK08|VS|1|VS|1|VSORRES_PULSE",
+      "value": "68",
+      "unit": "BPM"
+    },
+    {
+      "key": "002|XP301-002-8008|EOT|1|EOT|VS|1|VS|1|VSORRES_SYSBP",
+      "value": "112",
+      "unit": "MMHG"
+    }
+  ],
+  "drop_unlisted": [
+    "001|XP301-001-8007|WK02|1|WK02|LB|1|LB|7"
+  ]
+}

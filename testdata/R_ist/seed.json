@@ -1,0 +1,6 @@
+{
+  "set": "R_ist",
+  "master_seed": 19911,
+  "derivation": "first 8 bytes (big-endian) of SHA-256('<master>:<set>:<stream>')",
+  "generator_version": "1.0.0"
+}

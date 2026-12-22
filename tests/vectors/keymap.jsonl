@@ -1,0 +1,13 @@
+{"key":[{"kind":"text","v":"4471"}],"composite_key":"000000010000000434343731","key_hash":"b3:9pFM9iB8CKjSxWVqLglvhaTcJN25qNiWTTwV5htH4cI"}
+{"key":[{"kind":"int","v":4471}],"composite_key":"000000010000000434343731","key_hash":"b3:9pFM9iB8CKjSxWVqLglvhaTcJN25qNiWTTwV5htH4cI"}
+{"key":[{"kind":"text","v":"04471"}],"composite_key":"00000001000000053034343731","key_hash":"b3:gnyjlzX-Hi1285QIWywtKklwni7QXNB2KGacRN0rfxw"}
+{"key":[{"kind":"text","v":"4471"},{"kind":"int","v":1}],"composite_key":"0000000200000004343437310000000131","key_hash":"b3:3iPgxjX2HvlFDUW1a5sewsxfVajBt69pmljwBXAqeBA"}
+{"key":[{"kind":"text","v":"XP301-014-4471"},{"kind":"text","v":"W4"}],"composite_key":"000000020000000e58503330312d3031342d34343731000000025734","key_hash":"b3:qqq6KiOpxF0z4DZUZxzxFhT_w1C8Zw4FlVsNQ0oih6o"}
+{"key":[{"kind":"date","v":"1987-03-14"}],"composite_key":"000000010000000a313938372d30332d3134","key_hash":"b3:Qa_yvaGDO_fNDwT4vkPNaAv4GkPqmMxbbi24xGEAs0c"}
+{"key":[{"kind":"bool","v":true}],"composite_key":"000000010000000474727565","key_hash":"b3:VpOPcgXteRpj5zMxlDOf-40uron6HnQg6Vn7jhhqbL4"}
+{"key":[{"kind":"text","v":"7.20"}],"composite_key":"0000000100000004372e3230","key_hash":"b3:uYWcoEOtYA8Rw9OXt3JzUZx5n3hXpk0TrV23YKenMO0"}
+{"key":[{"kind":"text","v":" 4471"}],"composite_key":"00000001000000052034343731","key_hash":"b3:MwWVRX9i9W8Ig5xNo9A2SvVtsxknYcJFM-fPdHUi2uE"}
+{"key":[{"kind":"float","v":4471.0}],"composite_key":"000000010000000434343731","key_hash":"b3:9pFM9iB8CKjSxWVqLglvhaTcJN25qNiWTTwV5htH4cI"}
+{"key":[{"kind":"float","v":3.0}],"composite_key":"000000010000000133","key_hash":"b3:K_QOkQKMQyFgViueD8456bHzredhx-RHbWkHLKFcIss"}
+{"key":[{"kind":"float","v":-0.0}],"composite_key":"000000010000000130","key_hash":"b3:ZW7sW0iMB3sIcdaVQhuAAl-qVrxV0b1zRPzu0an3McQ"}
+{"key":[{"kind":"text","v":"XP301-014-4471"},{"kind":"float","v":4.0}],"composite_key":"000000020000000e58503330312d3031342d343437310000000134","key_hash":"b3:o1qxHJl-8y_le3t25pNFGyf2M_2QhNyrxF3TRH5MpiY"}

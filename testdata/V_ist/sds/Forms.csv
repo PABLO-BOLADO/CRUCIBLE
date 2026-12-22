@@ -1,0 +1,10 @@
+order,form,label,repeating,item_groups
+1,DM,Demographics and site,N,DM
+2,RAND,Randomisation: clinical data,N,RAND
+3,ALLOC,Randomisation: date and treatment allocation,N,ALLOC
+4,TRT14,Day 14 / discharge: treatment in hospital,N,TRT14
+5,EVT14,Day 14 / discharge: events within 14 days,N,EVT14
+6,DX14,Day 14 / discharge: final diagnosis of the initial event,N,DX14
+7,DISCH,Day 14 / discharge: discharge status,N,DISCH
+8,FU6,Six-month follow-up,N,FU6
+9,DERIV,Derived and analysis-only variables,N,DERIV

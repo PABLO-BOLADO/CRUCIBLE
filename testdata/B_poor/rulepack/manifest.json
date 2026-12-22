@@ -1,0 +1,51 @@
+{
+  "name": "b_poor",
+  "version": 1,
+  "digest_note": "sha256 stands in for the BLAKE3 digest of docs/13 §2.2 (no BLAKE3 in the pinned environment)",
+  "rules": [
+    {
+      "id": "date-dd-mon-yyyy",
+      "file": "rules/001-date-dd-mon-yyyy.toml",
+      "sha256": "b2a0cd701c995e5c92236c5d2782ea3497e273e17c64cc794dbf5f0f24e57a63"
+    },
+    {
+      "id": "date-dd-mon-yyyy-un",
+      "file": "rules/002-date-dd-mon-yyyy-un.toml",
+      "sha256": "f14e188ade419c70d3354653bb92588fe77eb6f437021208a226fa5ba92174ea"
+    },
+    {
+      "id": "date-dmy",
+      "file": "rules/010-date-dmy.toml",
+      "sha256": "a81d01922b3eecbce4d092d1e09c727afcae75fb790cc5093f7ec9c90a126ee9"
+    },
+    {
+      "id": "date-mdy",
+      "file": "rules/011-date-mdy.toml",
+      "sha256": "3334ad37150ee90441c3b548b79af90dc2a017855c8d2f093ebdfc08496c7235"
+    },
+    {
+      "id": "sas_datetime_1960",
+      "file": "rules/020-sas-datetime-1960.toml",
+      "sha256": "0f72b4f3838bd93c7af766b776cfeacbad9cf542cc2478217fd43ab5278c6e63"
+    },
+    {
+      "id": "ascii-hyphen",
+      "file": "rules/030-ascii-hyphen.toml",
+      "sha256": "a852abe20452bbf01c6584eefb3790e3dd590d0ef0e5ecd7218169cac2d8d78e"
+    }
+  ],
+  "order": [
+    "date-dd-mon-yyyy",
+    "date-dd-mon-yyyy-un",
+    "date-dmy",
+    "date-mdy",
+    "sas_datetime_1960",
+    "ascii-hyphen"
+  ],
+  "files": {
+    "units.toml": "2a6fdd5ec04a43c1e85cbe93d6803b3836ef954ee0d83d38352a6d364acf83a4",
+    "sentinels.toml": "9f77a863ce400938c2b054f54f6bec500a798f818e558817d00bd61175a94013",
+    "ranges.toml": "346825eac2bb4dc0f865c8ac6269fa2b786746d31bdbcd9ff110ef4e15388302",
+    "enums.toml": "83d1510a4328d6e349e8c2e4427fa99d416a75efbe967df164ec67885b6a1d76"
+  }
+}

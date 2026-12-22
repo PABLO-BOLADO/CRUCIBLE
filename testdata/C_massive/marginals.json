@@ -1,0 +1,569 @@
+{
+  "format": "crucible-c-massive-marginals",
+  "format_version": 1,
+  "source": "learned:A_control inspect.db (aggregates only)",
+  "note": "Aggregates only, no row-level data. Hand-set plausible values for an adult phase III study until learn-marginals is run on A_control (docs/25 §5.2). Weights are integers, parameters decimal strings.",
+  "provenance": {
+    "dm": "learned:A_control",
+    "attendance": "learned:A_control",
+    "vitals": "learned:A_control",
+    "labs_central": "learned:A_control (log sigma only)",
+    "labs_local": "learned:A_control (log sigma only)",
+    "ae": "learned:A_control",
+    "cm": "learned:A_control",
+    "partial_dates": "learned:A_control"
+  },
+  "dm": {
+    "age_years": {
+      "50": 1,
+      "51": 1,
+      "52": 1,
+      "54": 2,
+      "56": 6,
+      "57": 5,
+      "59": 4,
+      "60": 3,
+      "61": 6,
+      "62": 4,
+      "63": 4,
+      "64": 5,
+      "65": 4,
+      "66": 1,
+      "67": 8,
+      "68": 7,
+      "69": 8,
+      "70": 7,
+      "71": 10,
+      "72": 11,
+      "73": 13,
+      "74": 16,
+      "75": 11,
+      "76": 14,
+      "77": 16,
+      "78": 15,
+      "79": 16,
+      "80": 15,
+      "81": 21,
+      "82": 12,
+      "83": 8,
+      "84": 18,
+      "85": 7,
+      "86": 8,
+      "87": 8,
+      "88": 7,
+      "89": 3
+    },
+    "sex": {
+      "F": 179,
+      "M": 127
+    },
+    "race": {
+      "AIAN": 2,
+      "ASIAN": 2,
+      "BLACK": 29,
+      "WHITE": 273
+    },
+    "ethnic": {
+      "HISP": 17,
+      "NOTHISP": 289
+    },
+    "arm": {
+      "PBO": 86,
+      "XANH": 84,
+      "XANL": 84
+    }
+  },
+  "attendance": {
+    "note": "per-mille of subjects still attending each post-Baseline visit (survival), and the per-mille rate of sporadic missed visits among attenders; SCR and BL always occur",
+    "survival_per_mille": {
+      "WK02": 1000,
+      "WK04": 937,
+      "WK08": 858,
+      "WK12": 831,
+      "WK16": 795,
+      "WK20": 780,
+      "WK24": 748,
+      "EOT": 720,
+      "FU": 291
+    },
+    "missed_per_mille": 192
+  },
+  "vitals": {
+    "note": "mean and sd per sex, in the design units (mmHg, beats/min, C, kg, cm)",
+    "M": {
+      "SYSBP": [
+        "130.34",
+        "16.31"
+      ],
+      "DIABP": [
+        "75.83",
+        "9.57"
+      ],
+      "PULSE": [
+        "71.10",
+        "10.77"
+      ],
+      "TEMP": [
+        "36.52",
+        "0.46"
+      ],
+      "WEIGHT": [
+        "75.84",
+        "10.67"
+      ],
+      "HEIGHT": [
+        "172.54",
+        "7.95"
+      ]
+    },
+    "F": {
+      "SYSBP": [
+        "137.50",
+        "18.11"
+      ],
+      "DIABP": [
+        "75.74",
+        "10.86"
+      ],
+      "PULSE": [
+        "74.54",
+        "10.00"
+      ],
+      "TEMP": [
+        "36.64",
+        "0.40"
+      ],
+      "WEIGHT": [
+        "59.44",
+        "11.80"
+      ],
+      "HEIGHT": [
+        "157.24",
+        "7.37"
+      ]
+    }
+  },
+  "labs_central": {
+    "ALB": {
+      "category": "CHEM",
+      "unit": "G_DL",
+      "normal_low": "3.5",
+      "normal_high": "5.5",
+      "log_mu": "1.43225",
+      "log_sigma": "0.07526",
+      "decimals": 1
+    },
+    "ALP": {
+      "category": "CHEM",
+      "unit": "U_L",
+      "normal_low": "40",
+      "normal_high": "130",
+      "log_mu": "4.25247",
+      "log_sigma": "0.36062",
+      "decimals": 0
+    },
+    "ALT": {
+      "category": "CHEM",
+      "unit": "U_L",
+      "normal_low": "7",
+      "normal_high": "56",
+      "log_mu": "2.99958",
+      "log_sigma": "0.42769",
+      "decimals": 0
+    },
+    "AST": {
+      "category": "CHEM",
+      "unit": "U_L",
+      "normal_low": "10",
+      "normal_high": "40",
+      "log_mu": "3.09187",
+      "log_sigma": "0.29536",
+      "decimals": 0
+    },
+    "BILI": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "0.1",
+      "normal_high": "1.2",
+      "log_mu": "-0.59673",
+      "log_sigma": "0.41449",
+      "decimals": 1
+    },
+    "BUN": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "7",
+      "normal_high": "20",
+      "log_mu": "2.66368",
+      "log_sigma": "0.29789",
+      "decimals": 0
+    },
+    "CA": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "8.5",
+      "normal_high": "10.5",
+      "log_mu": "2.23977",
+      "log_sigma": "0.04345",
+      "decimals": 1
+    },
+    "CHOL": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "125",
+      "normal_high": "200",
+      "log_mu": "5.23177",
+      "log_sigma": "0.17467",
+      "decimals": 0
+    },
+    "CREAT": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "0.6",
+      "normal_high": "1.3",
+      "log_mu": "-0.06819",
+      "log_sigma": "0.18381",
+      "decimals": 2
+    },
+    "GLUC": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "70",
+      "normal_high": "99",
+      "log_mu": "4.52256",
+      "log_sigma": "0.25024",
+      "decimals": 0
+    },
+    "HCT": {
+      "category": "HEMA",
+      "unit": "PCT",
+      "normal_low": "36",
+      "normal_high": "50",
+      "log_mu": "3.70951",
+      "log_sigma": "0.09022",
+      "decimals": 1
+    },
+    "HGB": {
+      "category": "HEMA",
+      "unit": "G_DL",
+      "normal_low": "12.0",
+      "normal_high": "17.5",
+      "log_mu": "2.62033",
+      "log_sigma": "0.09318",
+      "decimals": 1
+    },
+    "K": {
+      "category": "CHEM",
+      "unit": "MEQ_L",
+      "normal_low": "3.5",
+      "normal_high": "5.1",
+      "log_mu": "1.45452",
+      "log_sigma": "0.09051",
+      "decimals": 1
+    },
+    "PLAT": {
+      "category": "HEMA",
+      "unit": "E3_UL",
+      "normal_low": "150",
+      "normal_high": "400",
+      "log_mu": "5.49190",
+      "log_sigma": "0.24317",
+      "decimals": 0
+    },
+    "RBC": {
+      "category": "HEMA",
+      "unit": "E6_UL",
+      "normal_low": "4.20",
+      "normal_high": "5.90",
+      "log_mu": "1.54273",
+      "log_sigma": "0.09831",
+      "decimals": 2
+    },
+    "SODIUM": {
+      "category": "CHEM",
+      "unit": "MEQ_L",
+      "normal_low": "135",
+      "normal_high": "145",
+      "log_mu": "4.94144",
+      "log_sigma": "0.01974",
+      "decimals": 0
+    },
+    "URATE": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "3.5",
+      "normal_high": "7.2",
+      "log_mu": "1.61583",
+      "log_sigma": "0.25623",
+      "decimals": 1
+    },
+    "WBC": {
+      "category": "HEMA",
+      "unit": "E3_UL",
+      "normal_low": "4.5",
+      "normal_high": "11.0",
+      "log_mu": "1.88399",
+      "log_sigma": "0.25663",
+      "decimals": 1
+    }
+  },
+  "labs_local": {
+    "GLUC": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "70",
+      "normal_high": "99",
+      "log_mu": "4.55366",
+      "log_sigma": "0.25024",
+      "decimals": 0
+    },
+    "HBA1C": {
+      "category": "CHEM",
+      "unit": "PCT",
+      "normal_low": "4.0",
+      "normal_high": "5.6",
+      "log_mu": "1.71706",
+      "log_sigma": "0.10684",
+      "decimals": 1
+    },
+    "CK": {
+      "category": "CHEM",
+      "unit": "U_L",
+      "normal_low": "30",
+      "normal_high": "200",
+      "log_mu": "4.55922",
+      "log_sigma": "0.53152",
+      "decimals": 0
+    },
+    "TSH": {
+      "category": "CHEM",
+      "unit": "UIU_ML",
+      "normal_low": "0.40",
+      "normal_high": "4.00",
+      "log_mu": "0.35265",
+      "log_sigma": "0.76054",
+      "decimals": 2
+    },
+    "VITB12": {
+      "category": "CHEM",
+      "unit": "PG_ML",
+      "normal_low": "200",
+      "normal_high": "900",
+      "log_mu": "6.07881",
+      "log_sigma": "0.43583",
+      "decimals": 0
+    },
+    "PHOS": {
+      "category": "CHEM",
+      "unit": "MG_DL",
+      "normal_low": "2.5",
+      "normal_high": "4.5",
+      "log_mu": "1.24343",
+      "log_sigma": "0.13665",
+      "decimals": 1
+    },
+    "MCV": {
+      "category": "HEMA",
+      "unit": "FL",
+      "normal_low": "80",
+      "normal_high": "100",
+      "log_mu": "4.49811",
+      "log_sigma": "0.05831",
+      "decimals": 0
+    },
+    "MCH": {
+      "category": "HEMA",
+      "unit": "PG",
+      "normal_low": "27",
+      "normal_high": "33",
+      "log_mu": "3.39948",
+      "log_sigma": "0.05867",
+      "decimals": 1
+    }
+  },
+  "ae": {
+    "per_subject": {
+      "0": 81,
+      "1": 27,
+      "2": 39,
+      "3": 20,
+      "4": 34,
+      "5": 13,
+      "6": 23,
+      "7": 13,
+      "8": 15,
+      "9": 14,
+      "10": 8,
+      "11": 4,
+      "12": 3,
+      "13": 2,
+      "14": 1,
+      "15": 4,
+      "16": 3,
+      "19": 1,
+      "23": 1
+    },
+    "severity": {
+      "MILD": 770,
+      "MOD": 378,
+      "SEV": 43
+    },
+    "serious": {
+      "N": 1188,
+      "Y": 3
+    },
+    "relatedness": {
+      "NONE": 322,
+      "POSS": 343,
+      "PROB": 361,
+      "REM": 161
+    },
+    "action": {
+      "DNC": 80,
+      "RED": 5,
+      "INT": 7,
+      "WD": 4,
+      "NA": 3,
+      "UNK": 1
+    },
+    "outcome": {
+      "NREC": 723,
+      "REC": 465
+    },
+    "ongoing_per_mille": 140
+  },
+  "cm": {
+    "per_subject": {
+      "0": 77,
+      "1": 4,
+      "2": 2,
+      "3": 3,
+      "4": 6,
+      "5": 6,
+      "6": 3,
+      "7": 1,
+      "8": 2,
+      "9": 3,
+      "10": 8,
+      "11": 2,
+      "12": 5,
+      "13": 8,
+      "14": 8,
+      "15": 3,
+      "16": 3,
+      "17": 5,
+      "18": 4,
+      "19": 7,
+      "20": 4,
+      "21": 2,
+      "22": 2,
+      "23": 2,
+      "24": 6,
+      "25": 6,
+      "26": 8,
+      "27": 3,
+      "28": 3,
+      "29": 7,
+      "30": 1,
+      "31": 2,
+      "32": 3,
+      "33": 1,
+      "34": 6,
+      "35": 3,
+      "36": 8,
+      "37": 4,
+      "38": 1,
+      "39": 3,
+      "40": 3,
+      "42": 3,
+      "43": 2,
+      "44": 3,
+      "45": 4,
+      "46": 3,
+      "47": 2,
+      "48": 2,
+      "49": 1,
+      "50": 2,
+      "51": 1,
+      "52": 4,
+      "53": 2,
+      "54": 1,
+      "55": 2,
+      "56": 2,
+      "57": 2,
+      "58": 1,
+      "59": 2,
+      "60": 2,
+      "61": 2,
+      "63": 1,
+      "66": 2,
+      "68": 2,
+      "69": 2,
+      "70": 2,
+      "73": 3,
+      "79": 2,
+      "80": 1,
+      "83": 1,
+      "85": 1,
+      "86": 2,
+      "96": 1,
+      "101": 1,
+      "105": 1,
+      "111": 1,
+      "128": 1,
+      "166": 1
+    },
+    "route": {
+      "IM": 79,
+      "INHAL": 93,
+      "IV": 4,
+      "NASAL": 23,
+      "OPHTHALMIC": 320,
+      "ORAL": 6213,
+      "OTIC": 1,
+      "RECTAL": 1,
+      "SC": 31,
+      "SL": 6,
+      "TD": 42,
+      "TOPICAL": 685,
+      "VAGINAL": 8
+    },
+    "frequency": {
+      "BID": 561,
+      "EVERY MORNING": 60,
+      "EVERY NIGHT": 37,
+      "ONCE": 34,
+      "OTHER": 46,
+      "PRN": 1690,
+      "Q3H": 2,
+      "Q4H": 7,
+      "Q4S": 18,
+      "Q6H": 12,
+      "QD": 4651,
+      "QID": 96,
+      "QM": 43,
+      "QOD": 42,
+      "QS": 13,
+      "TID": 163,
+      "TIS": 13,
+      "TWICE": 5
+    },
+    "ongoing_per_mille": 450,
+    "prior_per_mille": 300
+  },
+  "partial_dates": {
+    "note": "which date item carries the unknown part (weights); the rate itself is docs/25 §5.3 (3 %)",
+    "AE": {
+      "AESTDAT": 26,
+      "AEENDAT": 0
+    },
+    "CM": {
+      "CMSTDAT": 5454,
+      "CMENDAT": 4
+    },
+    "unknown_parts": {
+      "day": 85,
+      "day_month": 15
+    }
+  }
+}

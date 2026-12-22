@@ -1,0 +1,45 @@
+{
+  "name": "n_nhanes",
+  "version": 1,
+  "digest_note": "sha256 stands in for the BLAKE3 digest of docs/13 \u00a72.2 (no BLAKE3 in the pinned environment)",
+  "rules": [
+    {
+      "id": "date-dd-mon-yyyy",
+      "file": "rules/001-date-dd-mon-yyyy.toml",
+      "sha256": "b2a0cd701c995e5c92236c5d2782ea3497e273e17c64cc794dbf5f0f24e57a63"
+    },
+    {
+      "id": "date-dmy",
+      "file": "rules/010-date-dmy.toml",
+      "sha256": "a81d01922b3eecbce4d092d1e09c727afcae75fb790cc5093f7ec9c90a126ee9"
+    },
+    {
+      "id": "date-mdy",
+      "file": "rules/011-date-mdy.toml",
+      "sha256": "3334ad37150ee90441c3b548b79af90dc2a017855c8d2f093ebdfc08496c7235"
+    },
+    {
+      "id": "sas_datetime_1960",
+      "file": "rules/020-sas-datetime-1960.toml",
+      "sha256": "0f72b4f3838bd93c7af766b776cfeacbad9cf542cc2478217fd43ab5278c6e63"
+    },
+    {
+      "id": "text-trim",
+      "file": "rules/030-text-trim.toml",
+      "sha256": "b04c56add0129cad3ac756aada8dc6c2b899db2d046d63080a9df95a6e47ab5e"
+    }
+  ],
+  "order": [
+    "date-dd-mon-yyyy",
+    "date-dmy",
+    "date-mdy",
+    "sas_datetime_1960",
+    "text-trim"
+  ],
+  "files": {
+    "units.toml": "a5046a1c6f75ad8981eaffeead3d25fe149af05fe66e53162f0ae10cd39866ca",
+    "sentinels.toml": "9f76847a7a2f5d2a4837379bfc7f71aa49c277472565f734223acd222631cc44",
+    "ranges.toml": "37a55b430495adce9807cb9d6a2f704163ea2fb725cdc1cafccdbad68b069dcf",
+    "enums.toml": "31ee5554d46de6ae2f5fa50fc5e83180307092e046413e5799790b629dc852e8"
+  }
+}

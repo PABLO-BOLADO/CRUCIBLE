@@ -1,0 +1,7 @@
+# Ranges declared by the human (docs/13 §5). XP-301 pattern P-025.
+[[range]]
+column = "VS.WEIGHT"
+min    = "20"
+max    = "300"
+unit   = "kg"
+on_violation = "PATTERN"

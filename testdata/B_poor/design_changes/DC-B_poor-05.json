@@ -1,0 +1,6982 @@
+{
+  "base_casebook_version": 5,
+  "change_id": "DC-B_poor-05",
+  "codelist_extensions": [],
+  "items": [
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "STUDYID",
+        "item_group": "DMSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "SITEID",
+        "item_group": "DMSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "SUBJID",
+        "item_group": "DMSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "EVENTOID",
+        "item_group": "DMSUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "EVENTSEQ",
+        "item_group": "DMSUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "FORMOID",
+        "item_group": "DMSUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "FORMSEQ",
+        "item_group": "DMSUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "IGOID",
+        "item_group": "DMSUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "IGSEQ",
+        "item_group": "DMSUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "RECORDID",
+        "item_group": "DMSUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "RFICDAT",
+        "item_group": "DMSUPP",
+        "label": "Informed consent date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RFICDAT",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "BRTHDAT",
+        "item_group": "DMSUPP",
+        "label": "Birth date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "BRTHDAT",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "AGE",
+        "item_group": "DMSUPP",
+        "label": "Age",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AGE",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "AGEU",
+        "item_group": "DMSUPP",
+        "label": "Age unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AGEU",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "SEX",
+        "item_group": "DMSUPP",
+        "label": "Sex",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SEX",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "RACE",
+        "item_group": "DMSUPP",
+        "label": "Race",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RACE",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "ETHNIC",
+        "item_group": "DMSUPP",
+        "label": "Ethnicity",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "ETHNIC",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "COUNTRY",
+        "item_group": "DMSUPP",
+        "label": "Country",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "COUNTRY",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "ARMCD",
+        "item_group": "DMSUPP",
+        "label": "Planned arm code",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "ARMCD",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "SUPPREASON",
+        "item_group": "DMSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "DMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "DMSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "DMSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "DM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "STUDYID",
+        "item_group": "SVSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "SITEID",
+        "item_group": "SVSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "SUBJID",
+        "item_group": "SVSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "EVENTOID",
+        "item_group": "SVSUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "EVENTSEQ",
+        "item_group": "SVSUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "FORMOID",
+        "item_group": "SVSUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "FORMSEQ",
+        "item_group": "SVSUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "IGOID",
+        "item_group": "SVSUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "IGSEQ",
+        "item_group": "SVSUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "RECORDID",
+        "item_group": "SVSUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "SVSTDAT",
+        "item_group": "SVSUPP",
+        "label": "Visit date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SVSTDAT",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "SUPPREASON",
+        "item_group": "SVSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SVSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SVSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "SVSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "SV"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "STUDYID",
+        "item_group": "VSSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SITEID",
+        "item_group": "VSSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SUBJID",
+        "item_group": "VSSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "EVENTOID",
+        "item_group": "VSSUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "EVENTSEQ",
+        "item_group": "VSSUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "FORMOID",
+        "item_group": "VSSUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "FORMSEQ",
+        "item_group": "VSSUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "IGOID",
+        "item_group": "VSSUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "IGSEQ",
+        "item_group": "VSSUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "RECORDID",
+        "item_group": "VSSUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "VSPERF",
+        "item_group": "VSSUPP",
+        "label": "Vital signs performed",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "VSPERF",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "VSTIM",
+        "item_group": "VSSUPP",
+        "label": "Time of measurements",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "VSTIM",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "VSPOS",
+        "item_group": "VSSUPP",
+        "label": "Position",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "VSPOS",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "VSTPT",
+        "item_group": "VSSUPP",
+        "label": "Planned time point",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "VSTPT",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SYSBP",
+        "item_group": "VSSUPP",
+        "label": "Systolic blood pressure",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SYSBP",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SYSBPU",
+        "item_group": "VSSUPP",
+        "label": "Systolic BP unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SYSBPU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "DIABP",
+        "item_group": "VSSUPP",
+        "label": "Diastolic blood pressure",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "DIABP",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "DIABPU",
+        "item_group": "VSSUPP",
+        "label": "Diastolic BP unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "DIABPU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "PULSE",
+        "item_group": "VSSUPP",
+        "label": "Pulse rate",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "PULSE",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "PULSEU",
+        "item_group": "VSSUPP",
+        "label": "Pulse rate unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "PULSEU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "TEMP",
+        "item_group": "VSSUPP",
+        "label": "Temperature",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "TEMP",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "TEMPU",
+        "item_group": "VSSUPP",
+        "label": "Temperature unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "TEMPU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "WEIGHT",
+        "item_group": "VSSUPP",
+        "label": "Weight",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "WEIGHT",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "WEIGHTU",
+        "item_group": "VSSUPP",
+        "label": "Weight unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "WEIGHTU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "HEIGHT",
+        "item_group": "VSSUPP",
+        "label": "Height",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "HEIGHT",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "HEIGHTU",
+        "item_group": "VSSUPP",
+        "label": "Height unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "HEIGHTU",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "LSTCHGDT",
+        "item_group": "VSSUPP",
+        "label": "Last change date-time (system)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LSTCHGDT",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SUPPREASON",
+        "item_group": "VSSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "VSSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "VSSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "VSSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "VS"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "STUDYID",
+        "item_group": "LBSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "SITEID",
+        "item_group": "LBSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "SUBJID",
+        "item_group": "LBSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "VISIT",
+        "item_group": "LBSUPP",
+        "label": "Visit (lab text)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "VISIT",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBDTM",
+        "item_group": "LBSUPP",
+        "label": "Collection date-time (SAS datetime)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBDTM",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBTESTCD",
+        "item_group": "LBSUPP",
+        "label": "Test code",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBTESTCD",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBORRES",
+        "item_group": "LBSUPP",
+        "label": "Result",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBORRES",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBORRESU",
+        "item_group": "LBSUPP",
+        "label": "Unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBORRESU",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBORNRLO",
+        "item_group": "LBSUPP",
+        "label": "Normal range lower",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBORNRLO",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBORNRHI",
+        "item_group": "LBSUPP",
+        "label": "Normal range upper",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBORNRHI",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "LBNRIND",
+        "item_group": "LBSUPP",
+        "label": "Reference range indicator",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "LBNRIND",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "ACCSNUM",
+        "item_group": "LBSUPP",
+        "label": "Accession number",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "ACCSNUM",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "SUPPREASON",
+        "item_group": "LBSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "LBSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "LBSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "LBSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "LB"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "STUDYID",
+        "item_group": "AESUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "SITEID",
+        "item_group": "AESUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "SUBJID",
+        "item_group": "AESUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "EVENTOID",
+        "item_group": "AESUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "EVENTSEQ",
+        "item_group": "AESUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "FORMOID",
+        "item_group": "AESUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "FORMSEQ",
+        "item_group": "AESUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "IGOID",
+        "item_group": "AESUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "IGSEQ",
+        "item_group": "AESUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "RECORDID",
+        "item_group": "AESUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AETERM",
+        "item_group": "AESUPP",
+        "label": "Adverse event term",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AETERM",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AETERM2",
+        "item_group": "AESUPP",
+        "label": "AETERM continuation (characters 201-400)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AETERM2",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESTDAT",
+        "item_group": "AESUPP",
+        "label": "Start date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESTDAT",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AEENDAT",
+        "item_group": "AESUPP",
+        "label": "End date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AEENDAT",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AEONGO",
+        "item_group": "AESUPP",
+        "label": "Ongoing",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AEONGO",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESEV",
+        "item_group": "AESUPP",
+        "label": "Severity",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESEV",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESER",
+        "item_group": "AESUPP",
+        "label": "Serious",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESER",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESDTH",
+        "item_group": "AESUPP",
+        "label": "Results in death",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESDTH",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESHOSP",
+        "item_group": "AESUPP",
+        "label": "Hospitalization",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESHOSP",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESLIFE",
+        "item_group": "AESUPP",
+        "label": "Life threatening",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESLIFE",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESDISAB",
+        "item_group": "AESUPP",
+        "label": "Disability",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESDISAB",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESCONG",
+        "item_group": "AESUPP",
+        "label": "Congenital anomaly",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESCONG",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESMIE",
+        "item_group": "AESUPP",
+        "label": "Other medically important event",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESMIE",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AEREL",
+        "item_group": "AESUPP",
+        "label": "Relationship to study treatment",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AEREL",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AEACN",
+        "item_group": "AESUPP",
+        "label": "Action taken",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AEACN",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AEOUT",
+        "item_group": "AESUPP",
+        "label": "Outcome",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AEOUT",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESPID",
+        "item_group": "AESUPP",
+        "label": "Sponsor-defined identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESPID",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AESERDEC",
+        "item_group": "AESUPP",
+        "label": "Serious (decode)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AESERDEC",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "AECONTRT",
+        "item_group": "AESUPP",
+        "label": "Treatment given for the event",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "AECONTRT",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "SUPPREASON",
+        "item_group": "AESUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "AESUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "AESUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "AESUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "AE"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "STUDYID",
+        "item_group": "CMSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "SITEID",
+        "item_group": "CMSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "SUBJID",
+        "item_group": "CMSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "EVENTOID",
+        "item_group": "CMSUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "EVENTSEQ",
+        "item_group": "CMSUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "FORMOID",
+        "item_group": "CMSUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "FORMSEQ",
+        "item_group": "CMSUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "IGOID",
+        "item_group": "CMSUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "IGSEQ",
+        "item_group": "CMSUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "RECORDID",
+        "item_group": "CMSUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMTRT",
+        "item_group": "CMSUPP",
+        "label": "Medication name",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMTRT",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMINDC",
+        "item_group": "CMSUPP",
+        "label": "Indication",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMINDC",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMDOSE",
+        "item_group": "CMSUPP",
+        "label": "Dose",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMDOSE",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMDOSU",
+        "item_group": "CMSUPP",
+        "label": "Dose unit",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMDOSU",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMDOSFRQ",
+        "item_group": "CMSUPP",
+        "label": "Frequency",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMDOSFRQ",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMROUTE",
+        "item_group": "CMSUPP",
+        "label": "Route",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMROUTE",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMSTDAT",
+        "item_group": "CMSUPP",
+        "label": "Start date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMSTDAT",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMENDAT",
+        "item_group": "CMSUPP",
+        "label": "End date",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMENDAT",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMONGO",
+        "item_group": "CMSUPP",
+        "label": "Ongoing",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMONGO",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMPRIOR",
+        "item_group": "CMSUPP",
+        "label": "Taken before the study",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMPRIOR",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "CMDOSTXT",
+        "item_group": "CMSUPP",
+        "label": "Dose (free text)",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "CMDOSTXT",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "SUPPREASON",
+        "item_group": "CMSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "CMSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "CMSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "CMSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "CM"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "STUDYID",
+        "item_group": "SCSUPP",
+        "label": "Study identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "STUDYID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SITEID",
+        "item_group": "SCSUPP",
+        "label": "Site identifier",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SITEID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SUBJID",
+        "item_group": "SCSUPP",
+        "label": "Subject key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUBJID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "EVENTOID",
+        "item_group": "SCSUPP",
+        "label": "Legacy event OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTOID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "EVENTSEQ",
+        "item_group": "SCSUPP",
+        "label": "Legacy event repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "EVENTSEQ",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "FORMOID",
+        "item_group": "SCSUPP",
+        "label": "Legacy form OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMOID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "FORMSEQ",
+        "item_group": "SCSUPP",
+        "label": "Legacy form repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "FORMSEQ",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "IGOID",
+        "item_group": "SCSUPP",
+        "label": "Legacy item group OID",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGOID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "IGSEQ",
+        "item_group": "SCSUPP",
+        "label": "Legacy item group repeat key",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "IGSEQ",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "RECORDID",
+        "item_group": "SCSUPP",
+        "label": "Legacy record id",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "RECORDID",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SCEDU",
+        "item_group": "SCSUPP",
+        "label": "Education level",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SCEDU",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SCHAND",
+        "item_group": "SCSUPP",
+        "label": "Handedness",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SCHAND",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SUPPREASON",
+        "item_group": "SCSUPP",
+        "label": "Reason and reference of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPREASON",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "observed": {
+        "raw_exact": true,
+        "supplemental_form": "SCSUPP"
+      },
+      "proposal": {
+        "codelist": null,
+        "form": "SCSUPP",
+        "item": "SUPPSRCKEY",
+        "item_group": "SCSUPP",
+        "label": "Source key of the supplemental row",
+        "length": 250,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-05"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHOTH",
+          "rejected_because": "supplemental_form"
+        }
+      ],
+      "source": {
+        "column": "SUPPSRCKEY",
+        "dataset": "SC"
+      },
+      "supplemental": true,
+      "triage_class": "CLINICAL"
+    }
+  ],
+  "new_forms": [
+    {
+      "event_groups": [
+        "SCR",
+        "BL",
+        "WK02",
+        "WK04",
+        "WK08",
+        "WK12",
+        "WK16",
+        "WK20",
+        "WK24",
+        "EOT",
+        "FU"
+      ],
+      "form": "SVSUPP",
+      "item_group": "SVSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "STUDYID",
+          "item_group": "SVSUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "SITEID",
+          "item_group": "SVSUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "SUBJID",
+          "item_group": "SVSUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "EVENTOID",
+          "item_group": "SVSUPP",
+          "label": "Legacy event OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "EVENTSEQ",
+          "item_group": "SVSUPP",
+          "label": "Legacy event repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "FORMOID",
+          "item_group": "SVSUPP",
+          "label": "Legacy form OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "FORMSEQ",
+          "item_group": "SVSUPP",
+          "label": "Legacy form repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "IGOID",
+          "item_group": "SVSUPP",
+          "label": "Legacy item group OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "IGSEQ",
+          "item_group": "SVSUPP",
+          "label": "Legacy item group repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "RECORDID",
+          "item_group": "SVSUPP",
+          "label": "Legacy record id",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "SVSTDAT",
+          "item_group": "SVSUPP",
+          "label": "Visit date",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "SUPPREASON",
+          "item_group": "SVSUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SVSUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "SVSUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    },
+    {
+      "event_groups": [
+        "SCR",
+        "BL",
+        "WK02",
+        "WK04",
+        "WK08",
+        "WK12",
+        "WK16",
+        "WK20",
+        "WK24",
+        "EOT",
+        "FU"
+      ],
+      "form": "VSSUPP",
+      "item_group": "VSSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "STUDYID",
+          "item_group": "VSSUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SITEID",
+          "item_group": "VSSUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SUBJID",
+          "item_group": "VSSUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "EVENTOID",
+          "item_group": "VSSUPP",
+          "label": "Legacy event OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "EVENTSEQ",
+          "item_group": "VSSUPP",
+          "label": "Legacy event repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "FORMOID",
+          "item_group": "VSSUPP",
+          "label": "Legacy form OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "FORMSEQ",
+          "item_group": "VSSUPP",
+          "label": "Legacy form repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "IGOID",
+          "item_group": "VSSUPP",
+          "label": "Legacy item group OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "IGSEQ",
+          "item_group": "VSSUPP",
+          "label": "Legacy item group repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "RECORDID",
+          "item_group": "VSSUPP",
+          "label": "Legacy record id",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "VSPERF",
+          "item_group": "VSSUPP",
+          "label": "Vital signs performed",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "VSTIM",
+          "item_group": "VSSUPP",
+          "label": "Time of measurements",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "VSPOS",
+          "item_group": "VSSUPP",
+          "label": "Position",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "VSTPT",
+          "item_group": "VSSUPP",
+          "label": "Planned time point",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SYSBP",
+          "item_group": "VSSUPP",
+          "label": "Systolic blood pressure",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SYSBPU",
+          "item_group": "VSSUPP",
+          "label": "Systolic BP unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "DIABP",
+          "item_group": "VSSUPP",
+          "label": "Diastolic blood pressure",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "DIABPU",
+          "item_group": "VSSUPP",
+          "label": "Diastolic BP unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "PULSE",
+          "item_group": "VSSUPP",
+          "label": "Pulse rate",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "PULSEU",
+          "item_group": "VSSUPP",
+          "label": "Pulse rate unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "TEMP",
+          "item_group": "VSSUPP",
+          "label": "Temperature",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "TEMPU",
+          "item_group": "VSSUPP",
+          "label": "Temperature unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "WEIGHT",
+          "item_group": "VSSUPP",
+          "label": "Weight",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "WEIGHTU",
+          "item_group": "VSSUPP",
+          "label": "Weight unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "HEIGHT",
+          "item_group": "VSSUPP",
+          "label": "Height",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "HEIGHTU",
+          "item_group": "VSSUPP",
+          "label": "Height unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "LSTCHGDT",
+          "item_group": "VSSUPP",
+          "label": "Last change date-time (system)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SUPPREASON",
+          "item_group": "VSSUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "VSSUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "VSSUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    },
+    {
+      "event_groups": [
+        "SCR",
+        "BL",
+        "WK02",
+        "WK04",
+        "WK08",
+        "WK12",
+        "WK16",
+        "WK20",
+        "WK24",
+        "EOT",
+        "FU"
+      ],
+      "form": "LBSUPP",
+      "item_group": "LBSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "STUDYID",
+          "item_group": "LBSUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "SITEID",
+          "item_group": "LBSUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "SUBJID",
+          "item_group": "LBSUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "VISIT",
+          "item_group": "LBSUPP",
+          "label": "Visit (lab text)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBDTM",
+          "item_group": "LBSUPP",
+          "label": "Collection date-time (SAS datetime)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBTESTCD",
+          "item_group": "LBSUPP",
+          "label": "Test code",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBORRES",
+          "item_group": "LBSUPP",
+          "label": "Result",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBORRESU",
+          "item_group": "LBSUPP",
+          "label": "Unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBORNRLO",
+          "item_group": "LBSUPP",
+          "label": "Normal range lower",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBORNRHI",
+          "item_group": "LBSUPP",
+          "label": "Normal range upper",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "LBNRIND",
+          "item_group": "LBSUPP",
+          "label": "Reference range indicator",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "ACCSNUM",
+          "item_group": "LBSUPP",
+          "label": "Accession number",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "SUPPREASON",
+          "item_group": "LBSUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "LBSUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "LBSUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    },
+    {
+      "event_groups": [
+        "LOGS"
+      ],
+      "form": "AESUPP",
+      "item_group": "AESUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "STUDYID",
+          "item_group": "AESUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "SITEID",
+          "item_group": "AESUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "SUBJID",
+          "item_group": "AESUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "EVENTOID",
+          "item_group": "AESUPP",
+          "label": "Legacy event OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "EVENTSEQ",
+          "item_group": "AESUPP",
+          "label": "Legacy event repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "FORMOID",
+          "item_group": "AESUPP",
+          "label": "Legacy form OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "FORMSEQ",
+          "item_group": "AESUPP",
+          "label": "Legacy form repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "IGOID",
+          "item_group": "AESUPP",
+          "label": "Legacy item group OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "IGSEQ",
+          "item_group": "AESUPP",
+          "label": "Legacy item group repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "RECORDID",
+          "item_group": "AESUPP",
+          "label": "Legacy record id",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AETERM",
+          "item_group": "AESUPP",
+          "label": "Adverse event term",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AETERM2",
+          "item_group": "AESUPP",
+          "label": "AETERM continuation (characters 201-400)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESTDAT",
+          "item_group": "AESUPP",
+          "label": "Start date",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AEENDAT",
+          "item_group": "AESUPP",
+          "label": "End date",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AEONGO",
+          "item_group": "AESUPP",
+          "label": "Ongoing",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESEV",
+          "item_group": "AESUPP",
+          "label": "Severity",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESER",
+          "item_group": "AESUPP",
+          "label": "Serious",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESDTH",
+          "item_group": "AESUPP",
+          "label": "Results in death",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESHOSP",
+          "item_group": "AESUPP",
+          "label": "Hospitalization",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESLIFE",
+          "item_group": "AESUPP",
+          "label": "Life threatening",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESDISAB",
+          "item_group": "AESUPP",
+          "label": "Disability",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESCONG",
+          "item_group": "AESUPP",
+          "label": "Congenital anomaly",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESMIE",
+          "item_group": "AESUPP",
+          "label": "Other medically important event",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AEREL",
+          "item_group": "AESUPP",
+          "label": "Relationship to study treatment",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AEACN",
+          "item_group": "AESUPP",
+          "label": "Action taken",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AEOUT",
+          "item_group": "AESUPP",
+          "label": "Outcome",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESPID",
+          "item_group": "AESUPP",
+          "label": "Sponsor-defined identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AESERDEC",
+          "item_group": "AESUPP",
+          "label": "Serious (decode)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "AECONTRT",
+          "item_group": "AESUPP",
+          "label": "Treatment given for the event",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "SUPPREASON",
+          "item_group": "AESUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "AESUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "AESUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    },
+    {
+      "event_groups": [
+        "LOGS"
+      ],
+      "form": "CMSUPP",
+      "item_group": "CMSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "STUDYID",
+          "item_group": "CMSUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "SITEID",
+          "item_group": "CMSUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "SUBJID",
+          "item_group": "CMSUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "EVENTOID",
+          "item_group": "CMSUPP",
+          "label": "Legacy event OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "EVENTSEQ",
+          "item_group": "CMSUPP",
+          "label": "Legacy event repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "FORMOID",
+          "item_group": "CMSUPP",
+          "label": "Legacy form OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "FORMSEQ",
+          "item_group": "CMSUPP",
+          "label": "Legacy form repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "IGOID",
+          "item_group": "CMSUPP",
+          "label": "Legacy item group OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "IGSEQ",
+          "item_group": "CMSUPP",
+          "label": "Legacy item group repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "RECORDID",
+          "item_group": "CMSUPP",
+          "label": "Legacy record id",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMTRT",
+          "item_group": "CMSUPP",
+          "label": "Medication name",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMINDC",
+          "item_group": "CMSUPP",
+          "label": "Indication",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMDOSE",
+          "item_group": "CMSUPP",
+          "label": "Dose",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMDOSU",
+          "item_group": "CMSUPP",
+          "label": "Dose unit",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMDOSFRQ",
+          "item_group": "CMSUPP",
+          "label": "Frequency",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMROUTE",
+          "item_group": "CMSUPP",
+          "label": "Route",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMSTDAT",
+          "item_group": "CMSUPP",
+          "label": "Start date",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMENDAT",
+          "item_group": "CMSUPP",
+          "label": "End date",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMONGO",
+          "item_group": "CMSUPP",
+          "label": "Ongoing",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMPRIOR",
+          "item_group": "CMSUPP",
+          "label": "Taken before the study",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "CMDOSTXT",
+          "item_group": "CMSUPP",
+          "label": "Dose (free text)",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "SUPPREASON",
+          "item_group": "CMSUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "CMSUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "CMSUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    },
+    {
+      "event_groups": [
+        "SCR"
+      ],
+      "form": "SCSUPP",
+      "item_group": "SCSUPP",
+      "items": [
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "STUDYID",
+          "item_group": "SCSUPP",
+          "label": "Study identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SITEID",
+          "item_group": "SCSUPP",
+          "label": "Site identifier",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SUBJID",
+          "item_group": "SCSUPP",
+          "label": "Subject key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "EVENTOID",
+          "item_group": "SCSUPP",
+          "label": "Legacy event OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "EVENTSEQ",
+          "item_group": "SCSUPP",
+          "label": "Legacy event repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "FORMOID",
+          "item_group": "SCSUPP",
+          "label": "Legacy form OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "FORMSEQ",
+          "item_group": "SCSUPP",
+          "label": "Legacy form repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "IGOID",
+          "item_group": "SCSUPP",
+          "label": "Legacy item group OID",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "IGSEQ",
+          "item_group": "SCSUPP",
+          "label": "Legacy item group repeat key",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "RECORDID",
+          "item_group": "SCSUPP",
+          "label": "Legacy record id",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SCEDU",
+          "item_group": "SCSUPP",
+          "label": "Education level",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SCHAND",
+          "item_group": "SCSUPP",
+          "label": "Handedness",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SUPPREASON",
+          "item_group": "SCSUPP",
+          "label": "Reason and reference of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "form": "SCSUPP",
+          "item": "SUPPSRCKEY",
+          "item_group": "SCSUPP",
+          "label": "Source key of the supplemental row",
+          "length": 250,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Supplemental data: whole rows the casebook cannot take (H-266), RAW-exact, plus SUPPREASON  and SUPPSRCKEY; no edit checks",
+      "repeating": true
+    }
+  ],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "XP-301",
+  "study": "XP-301"
+}

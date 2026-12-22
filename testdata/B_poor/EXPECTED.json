@@ -1,0 +1,4965 @@
+{
+  "set": "B_poor",
+  "design_sha256": "e6988b77ebacd7c1120a3675b7ac455c214f29d6bc3bd0a615b81c261b0d1201",
+  "source": {
+    "datasets": {
+      "DM": 50,
+      "SV": 534,
+      "VS": 536,
+      "LB": 9615,
+      "LBLOC": 123,
+      "AE": 152,
+      "CM": 200,
+      "SC": 50
+    },
+    "base_rows": {
+      "DM": 50,
+      "SV": 530,
+      "VS": 530,
+      "LB": 9540,
+      "LBLOC": 120,
+      "AE": 150,
+      "CM": 200,
+      "SC": 50
+    },
+    "added_rows": {
+      "DM": 0,
+      "SV": 4,
+      "VS": 6,
+      "LB": 75,
+      "LBLOC": 3,
+      "AE": 2,
+      "CM": 0,
+      "SC": 0
+    },
+    "odm": {
+      "item_data": 13661,
+      "audit_records": 13658,
+      "signatures": 47,
+      "subjects": 52,
+      "study_events": 589,
+      "forms": 1554,
+      "item_groups": 1643,
+      "by_transaction": {
+        "Insert": 13507,
+        "Update": 154
+      }
+    },
+    "queries": {
+      "threads": 120,
+      "messages": 297
+    },
+    "attributes": 101,
+    "raw_byte_patches": [
+      {
+        "dataset": "CM",
+        "xpt_row": 8,
+        "column": "CMTRT",
+        "offset": 4935,
+        "bytes": "5061726163e974616d6f6c"
+      },
+      {
+        "dataset": "CM",
+        "xpt_row": 42,
+        "column": "CMTRT",
+        "offset": 10681,
+        "bytes": "4de9746f636c6f7072616d696465"
+      },
+      {
+        "dataset": "CM",
+        "xpt_row": 112,
+        "column": "CMTRT",
+        "offset": 22511,
+        "bytes": "436f967472696d6f78617a6f6c65"
+      },
+      {
+        "dataset": "CM",
+        "xpt_row": 189,
+        "column": "CMTRT",
+        "offset": 35524,
+        "bytes": "416d6f786963696c6c696e96636c6176756c616e617465"
+      }
+    ],
+    "subjects": 50,
+    "scheduled_events": 550,
+    "events_occurred": 530,
+    "events_dno": 20,
+    "lbloc_date_categories": {
+      "ambiguous": [
+        [
+          "XP301-002-8006",
+          "BL",
+          4
+        ],
+        [
+          "XP301-003-8004",
+          "WK08",
+          4
+        ],
+        [
+          "XP301-003-8005",
+          "WK24",
+          3
+        ],
+        [
+          "XP301-003-8006",
+          "FU",
+          3
+        ]
+      ],
+      "same": [
+        [
+          "XP301-002-8002",
+          "WK16",
+          3
+        ]
+      ],
+      "clear": [
+        [
+          "XP301-002-8002",
+          "SCR",
+          4
+        ],
+        [
+          "XP301-002-8002",
+          "WK02",
+          4
+        ],
+        [
+          "XP301-002-8003",
+          "BL",
+          4
+        ],
+        [
+          "XP301-002-8004",
+          "WK24",
+          4
+        ],
+        [
+          "XP301-002-8005",
+          "BL",
+          4
+        ],
+        [
+          "XP301-002-8005",
+          "WK16",
+          4
+        ],
+        [
+          "XP301-002-8005",
+          "WK20",
+          4
+        ],
+        [
+          "XP301-002-8006",
+          "WK20",
+          4
+        ],
+        [
+          "XP301-002-8007",
+          "SCR",
+          4
+        ],
+        [
+          "XP301-002-8010",
+          "WK04",
+          4
+        ],
+        [
+          "XP301-002-8011",
+          "WK24",
+          4
+        ],
+        [
+          "XP301-002-8014",
+          "WK04",
+          4
+        ],
+        [
+          "XP301-002-8014",
+          "WK08",
+          4
+        ],
+        [
+          "XP301-003-8001",
+          "EOT",
+          4
+        ],
+        [
+          "XP301-003-8003",
+          "BL",
+          4
+        ],
+        [
+          "XP301-003-8003",
+          "EOT",
+          4
+        ],
+        [
+          "XP301-003-8004",
+          "SCR",
+          4
+        ],
+        [
+          "XP301-003-8004",
+          "WK02",
+          4
+        ],
+        [
+          "XP301-003-8006",
+          "WK02",
+          4
+        ],
+        [
+          "XP301-003-8008",
+          "WK16",
+          4
+        ],
+        [
+          "XP301-003-8009",
+          "WK20",
+          4
+        ],
+        [
+          "XP301-003-8010",
+          "WK04",
+          4
+        ],
+        [
+          "XP301-003-8015",
+          "WK16",
+          4
+        ],
+        [
+          "XP301-003-8015",
+          "WK24",
+          4
+        ],
+        [
+          "XP301-003-8016",
+          "SCR",
+          4
+        ],
+        [
+          "XP301-003-8016",
+          "EOT",
+          3
+        ]
+      ]
+    }
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 2,
+    "findings": {
+      "DUPLICATE_ROW": 2,
+      "ENCODING_INVALID": 4
+    }
+  },
+  "pairs": [
+    {
+      "source": "DM",
+      "form": "DM",
+      "rows": 50,
+      "profile": {
+        "T1": 44,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 6
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 50
+      },
+      "loaded_by": {
+        "CORRECT": 5,
+        "direct": 42,
+        "quarantine_released": 1,
+        "supplemental": 2
+      }
+    },
+    {
+      "source": "SV",
+      "form": null,
+      "rows": 534,
+      "profile": {
+        "T1": 517,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 6
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 534,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "target": "event dates and did-not-occur (event level, no form)",
+      "inherited": {
+        "PARENT_QUARANTINED": 11
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 534,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 534
+      },
+      "loaded_by": {
+        "CORRECT": 2,
+        "assign_unscheduled": 4,
+        "direct": 495,
+        "quarantine_released": 11,
+        "supplemental": 22
+      }
+    },
+    {
+      "source": "VS",
+      "form": "VS",
+      "rows": 536,
+      "profile": {
+        "T1": 348,
+        "T2": 166,
+        "T3": 0,
+        "T4": 0,
+        "T5": 11
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 534,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 2,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 11
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 533,
+        "HELD": 0,
+        "DEST_REJECTED": 1,
+        "NOT_SENT": 2
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 534,
+        "NO_INFORMATION:DUPLICATE_ROW": 2
+      },
+      "loaded_by": {
+        "CORRECT": 9,
+        "assign_unscheduled": 4,
+        "corrective_child_load": 1,
+        "direct": 487,
+        "quarantine_released": 11,
+        "supplemental": 22
+      }
+    },
+    {
+      "source": "LB",
+      "form": "LB",
+      "rows": 9615,
+      "profile": {
+        "T1": 9411,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 6
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 9615,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 198
+      },
+      "union_tag": "LB",
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 9597,
+        "HELD": 18,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {
+        "PARENT_NOT_LOADED": 18
+      },
+      "row_outcomes": {
+        "LOADED": 9615
+      },
+      "loaded_by": {
+        "CORRECT": 5,
+        "assign_unscheduled": 72,
+        "corrective_child_load": 18,
+        "direct": 8925,
+        "quarantine_released": 198,
+        "supplemental": 397
+      }
+    },
+    {
+      "source": "LBLOC",
+      "form": "LB",
+      "rows": 123,
+      "profile": {
+        "T1": 91,
+        "T2": 8,
+        "T3": 14,
+        "T4": 0,
+        "T5": 3
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 123,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 7
+      },
+      "union_tag": "LBLOC",
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 123,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 123
+      },
+      "loaded_by": {
+        "CORRECT": 1,
+        "assign_unscheduled": 2,
+        "direct": 113,
+        "quarantine_released": 7
+      }
+    },
+    {
+      "source": "AE",
+      "form": "AE",
+      "rows": 152,
+      "profile": {
+        "T1": 135,
+        "T2": 4,
+        "T3": 0,
+        "T4": 0,
+        "T5": 9
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 152,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 4
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 152,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 152
+      },
+      "loaded_by": {
+        "CORRECT": 9,
+        "direct": 135,
+        "quarantine_released": 4,
+        "supplemental": 4
+      }
+    },
+    {
+      "source": "CM",
+      "form": "CM",
+      "rows": 200,
+      "profile": {
+        "T1": 188,
+        "T2": 4,
+        "T3": 0,
+        "T4": 0,
+        "T5": 4
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 200,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 4
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 200,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 200
+      },
+      "loaded_by": {
+        "CORRECT": 4,
+        "direct": 179,
+        "quarantine_released": 4,
+        "supplemental": 13
+      }
+    },
+    {
+      "source": "SC",
+      "form": "SC",
+      "rows": 50,
+      "profile": {
+        "T1": 49,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 1
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 50
+      },
+      "loaded_by": {
+        "direct": 47,
+        "quarantine_released": 1,
+        "supplemental": 2
+      }
+    },
+    {
+      "source": "DM",
+      "form": "DMSUPP",
+      "rows": 50,
+      "profile": {
+        "T1": 44,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 6
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 50,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 50
+      },
+      "loaded_by": {
+        "CORRECT": 5,
+        "direct": 42,
+        "quarantine_released": 1,
+        "supplemental": 2
+      }
+    },
+    {
+      "source": "SV",
+      "form": "SVSUPP",
+      "rows": 22,
+      "profile": {
+        "T1": 22,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 22,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 22,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 22
+      },
+      "loaded_by": {
+        "supplemental": 22
+      }
+    },
+    {
+      "source": "VS",
+      "form": "VSSUPP",
+      "rows": 22,
+      "profile": {
+        "T1": 22,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 22,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 22,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 22
+      },
+      "loaded_by": {
+        "supplemental": 22
+      }
+    },
+    {
+      "source": "LB",
+      "form": "LBSUPP",
+      "rows": 397,
+      "profile": {
+        "T1": 397,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 397,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": "LB",
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 397,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 397
+      },
+      "loaded_by": {
+        "supplemental": 397
+      }
+    },
+    {
+      "source": "AE",
+      "form": "AESUPP",
+      "rows": 4,
+      "profile": {
+        "T1": 4,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 4,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 4,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 4
+      },
+      "loaded_by": {
+        "supplemental": 4
+      }
+    },
+    {
+      "source": "CM",
+      "form": "CMSUPP",
+      "rows": 13,
+      "profile": {
+        "T1": 13,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 13,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 13,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 13
+      },
+      "loaded_by": {
+        "supplemental": 13
+      }
+    },
+    {
+      "source": "SC",
+      "form": "SCSUPP",
+      "rows": 2,
+      "profile": {
+        "T1": 2,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 2,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "inherited": {
+        "PARENT_QUARANTINED": 0
+      },
+      "union_tag": null,
+      "final_row_status_after_run2": {
+        "LOADED_CREATED": 2,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0
+      },
+      "held_after_run2_by_reason": {},
+      "row_outcomes": {
+        "LOADED": 2
+      },
+      "loaded_by": {
+        "supplemental": 2
+      }
+    }
+  ],
+  "manual_review_count": 45,
+  "patterns": [
+    {
+      "id": "PAT-BP20",
+      "defect": "BP-20",
+      "reason_code": "OUT_OF_RANGE",
+      "profile_before": "T4",
+      "cells": 5,
+      "resolution": "amendment AMD-01 ACCEPT",
+      "profile_after": "T2"
+    },
+    {
+      "id": "PAT-BP21",
+      "defect": "BP-21",
+      "kind": "convertible unit",
+      "rows": 161,
+      "cells": 322,
+      "resolution": "amendment AMD-02 normalize_unit",
+      "profile_after": "T2",
+      "register_entry": false
+    },
+    {
+      "id": "PAT-UNS",
+      "defects": [
+        "BP-08",
+        "BP-10"
+      ],
+      "reason_code": "HIERARCHY_INCOMPLETE",
+      "rows": 6,
+      "resolution": "policy POL-UNS (CHANGE_OPS assign_unscheduled)",
+      "unscheduled_instances": 6,
+      "instances": [
+        {
+          "subject": "XP301-001-8005",
+          "event_group_seq": 1,
+          "event_date": "2025-02-15",
+          "legacy_visit": "WK06",
+          "rows": {
+            "LB": 18,
+            "SV": 1,
+            "VS": 1
+          }
+        },
+        {
+          "subject": "XP301-001-8007",
+          "event_group_seq": 1,
+          "event_date": "2025-01-23",
+          "legacy_visit": "WK06",
+          "rows": {
+            "LB": 18,
+            "SV": 1,
+            "VS": 1
+          }
+        },
+        {
+          "subject": "XP301-002-8002",
+          "event_group_seq": 1,
+          "event_date": "2025-03-23",
+          "legacy_visit": "WK06",
+          "rows": {
+            "LB": 18,
+            "SV": 1,
+            "VS": 1
+          }
+        },
+        {
+          "subject": "XP301-002-8005",
+          "event_group_seq": 1,
+          "event_date": "2025-03-14",
+          "legacy_visit": "WK24",
+          "rows": {
+            "LBLOC": 1
+          }
+        },
+        {
+          "subject": "XP301-002-8006",
+          "event_group_seq": 1,
+          "event_date": "2024-12-16",
+          "legacy_visit": "WK06",
+          "rows": {
+            "LB": 18,
+            "SV": 1,
+            "VS": 1
+          }
+        },
+        {
+          "subject": "XP301-002-8009",
+          "event_group_seq": 1,
+          "event_date": "2025-07-13",
+          "legacy_visit": "WK16",
+          "rows": {
+            "LBLOC": 1
+          }
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "BP-03",
+      "instances": 4,
+      "cells": 4,
+      "reason_code": {
+        "ENCODING_INVALID": 4
+      },
+      "profile": {
+        "T5": 4
+      },
+      "decision": {
+        "CORRECT": 4
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 4
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-04",
+      "instances": 8,
+      "cells": 8,
+      "reason_code": {
+        "None": 8
+      },
+      "profile": {
+        "T2": 8
+      },
+      "decision": {
+        "RULEPACK ascii_hyphen": 8
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 8
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-05",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "DUPLICATE_ROW": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "SKIP": 2
+      },
+      "final_row_status": {
+        "NOT_SENT": 2
+      },
+      "register_entries": 2
+    },
+    {
+      "id": "BP-06",
+      "instances": 6,
+      "cells": 6,
+      "reason_code": {
+        "KEY_CONFLICT": 6
+      },
+      "profile": {
+        "T5": 6
+      },
+      "decision": {
+        "CORRECT": 5,
+        "LOAD_SUPPLEMENTAL": 1
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 6
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-07",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "ORPHAN_REFERENCE": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-08",
+      "instances": 3,
+      "cells": 3,
+      "reason_code": {
+        "HIERARCHY_INCOMPLETE": 3
+      },
+      "profile": {
+        "T5": 3
+      },
+      "decision": {
+        "CORRECT": 1,
+        "POLICY assign_unscheduled": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 3
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-09",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "HIERARCHY_INCOMPLETE": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-10",
+      "instances": 4,
+      "cells": 4,
+      "reason_code": {
+        "HIERARCHY_INCOMPLETE": 4
+      },
+      "profile": {
+        "T5": 4
+      },
+      "decision": {
+        "POLICY assign_unscheduled": 4
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 4
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-11",
+      "instances": 1,
+      "cells": 1,
+      "reason_code": {
+        "PARENT_QUARANTINED": 1
+      },
+      "profile": {
+        "None": 1
+      },
+      "decision": {
+        "RELEASE_QUARANTINE (via BP-12)": 1
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 1
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-12",
+      "instances": 5,
+      "cells": 5,
+      "reason_code": {
+        "REQUIRED_MISSING": 5
+      },
+      "profile": {
+        "T5": 5
+      },
+      "decision": {
+        "CORRECT": 4,
+        "QUARANTINE+CORRECT+RELEASE_QUARANTINE": 1
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 5
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-13",
+      "instances": 3,
+      "cells": 3,
+      "reason_code": {
+        "TYPE_MISMATCH": 3
+      },
+      "profile": {
+        "T5": 3
+      },
+      "decision": {
+        "CORRECT": 3
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 3
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-14",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "OUT_OF_RANGE": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-15",
+      "instances": 14,
+      "cells": 14,
+      "reason_code": {
+        "None": 14
+      },
+      "profile": {
+        "T1": 14
+      },
+      "decision": {
+        "None": 14
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 14
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-16",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "TYPE_MISMATCH": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-17",
+      "instances": 14,
+      "cells": 14,
+      "reason_code": {
+        "AMBIGUOUS_FORMAT": 14
+      },
+      "profile": {
+        "T3": 14
+      },
+      "decision": {
+        "POLICY POL-DATE-002": 4,
+        "POLICY POL-DATE-003": 10
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 14
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-18",
+      "instances": 2,
+      "cells": 4,
+      "reason_code": {
+        "LENGTH_EXCEEDED": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-19",
+      "instances": 2,
+      "cells": 2,
+      "reason_code": {
+        "TYPE_MISMATCH": 2
+      },
+      "profile": {
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-20",
+      "instances": 5,
+      "cells": 5,
+      "reason_code": {
+        "OUT_OF_RANGE": 5
+      },
+      "profile": {
+        "T2": 5
+      },
+      "decision": {
+        "AMENDMENT ACCEPT": 5
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 5
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-21",
+      "instances": 161,
+      "cells": 322,
+      "reason_code": {
+        "None": 161
+      },
+      "profile": {
+        "T2": 161
+      },
+      "decision": {
+        "AMENDMENT normalize_unit": 161
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 161
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-22",
+      "instances": 5,
+      "cells": 5,
+      "reason_code": {
+        "CODELIST_CODE_UNKNOWN": 5
+      },
+      "profile": {
+        "T2": 3,
+        "T5": 2
+      },
+      "decision": {
+        "CORRECT": 2,
+        "DESIGN_CHANGE DC-B_poor-03 codelist extension + map_enum": 3
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 5
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-23",
+      "instances": 4,
+      "cells": 4,
+      "reason_code": {
+        "CODELIST_CODE_UNKNOWN": 4
+      },
+      "profile": {
+        "T5": 4
+      },
+      "decision": {
+        "CORRECT": 4
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 4
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-24",
+      "instances": 28,
+      "cells": 28,
+      "reason_code": {
+        "None": 28
+      },
+      "profile": {
+        "T1": 28
+      },
+      "decision": {
+        "TEMPLATE map_enum aesev_label_to_code": 12,
+        "TEMPLATE map_enum sex_label_to_code": 16
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 28
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-25",
+      "instances": 5,
+      "cells": 5,
+      "reason_code": {
+        "None": 5
+      },
+      "profile": {
+        "T2": 5
+      },
+      "decision": {
+        "RULEPACK sentinel MAP_NULL": 5
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 5
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-26",
+      "instances": 6,
+      "cells": 6,
+      "reason_code": {
+        "NO_TARGET_ITEM": 6
+      },
+      "profile": {
+        "T1": 6
+      },
+      "decision": {
+        "SPONSOR_DECLINED (SPN-01)": 6
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 6
+      },
+      "register_entries": 6
+    },
+    {
+      "id": "BP-27",
+      "instances": 50,
+      "cells": 100,
+      "reason_code": {
+        "NO_TARGET_ITEM": 50
+      },
+      "profile": {
+        "T1": 50
+      },
+      "decision": {
+        "DESIGN_CHANGE DC-B_poor-02 new form SC APPROVED": 50
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 50
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-28",
+      "instances": 13,
+      "cells": 0,
+      "reason_code": {
+        "QUERY_NOT_TRANSFERABLE": 13
+      },
+      "profile": {
+        "None": 13
+      },
+      "decision": {
+        "NOT_CARRIED": 13
+      },
+      "final_row_status": {
+        "None": 13
+      },
+      "register_entries": 13
+    },
+    {
+      "id": "BP-29",
+      "instances": 7,
+      "cells": 7,
+      "reason_code": {
+        "SUSPECT_EVIDENCE": 7
+      },
+      "profile": {
+        "T1": 7
+      },
+      "decision": {
+        "None": 7
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 7
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-30",
+      "instances": 2,
+      "cells": 0,
+      "reason_code": {
+        "ORPHAN_REFERENCE": 2
+      },
+      "profile": {
+        "None": 2
+      },
+      "decision": {
+        "NOT_CARRIED": 2
+      },
+      "final_row_status": {
+        "None": 2
+      },
+      "register_entries": 2
+    },
+    {
+      "id": "BP-31",
+      "instances": 2,
+      "cells": 0,
+      "reason_code": {
+        "DEST_COLLISION": 2
+      },
+      "profile": {
+        "None": 2
+      },
+      "decision": {
+        "LOAD_SUPPLEMENTAL (SPN-03)": 2
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 2
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-34",
+      "instances": 6,
+      "cells": 9,
+      "reason_code": {
+        "RULE_EFFECT": 6
+      },
+      "profile": {
+        "T1": 6
+      },
+      "decision": {
+        "None": 6
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 6
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-35",
+      "instances": 3,
+      "cells": 3,
+      "reason_code": {
+        "None": 3
+      },
+      "profile": {
+        "T1": 3
+      },
+      "decision": {
+        "None": 3
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 3
+      },
+      "register_entries": 0
+    },
+    {
+      "id": "BP-38",
+      "instances": 1,
+      "cells": 200,
+      "reason_code": {
+        "NO_TARGET_ITEM": 1
+      },
+      "profile": {
+        "None": 1
+      },
+      "decision": {
+        "INTENTIONAL_DROP (triage)": 1
+      },
+      "final_row_status": {
+        "None": 1
+      },
+      "register_entries": 1
+    },
+    {
+      "id": "BP-39",
+      "instances": 1,
+      "cells": 152,
+      "reason_code": {
+        "NO_TARGET_ITEM": 1
+      },
+      "profile": {
+        "None": 1
+      },
+      "decision": {
+        "INTENTIONAL_DROP (triage)": 1
+      },
+      "final_row_status": {
+        "None": 1
+      },
+      "register_entries": 1
+    },
+    {
+      "id": "BP-40",
+      "instances": 1,
+      "cells": 536,
+      "reason_code": {
+        "NO_TARGET_ITEM": 1
+      },
+      "profile": {
+        "None": 1
+      },
+      "decision": {
+        "INTENTIONAL_DROP (triage)": 1
+      },
+      "final_row_status": {
+        "None": 1
+      },
+      "register_entries": 1
+    },
+    {
+      "id": "BP-41",
+      "instances": 1,
+      "cells": 152,
+      "reason_code": {
+        "NO_TARGET_ITEM": 1
+      },
+      "profile": {
+        "None": 1
+      },
+      "decision": {
+        "DESIGN_CHANGE DC-B_poor-01 APPROVED": 1
+      },
+      "final_row_status": {
+        "LOADED_CREATED": 1
+      },
+      "register_entries": 0
+    }
+  ],
+  "exclusion_register": {
+    "entries": 31,
+    "by_reason": {
+      "INTENTIONAL_DROP": 11,
+      "DUPLICATE_ROW": 2,
+      "SPONSOR_DECLINED": 0,
+      "QUERY_NOT_TRANSFERABLE": 13,
+      "ORPHAN_REFERENCE": 2
+    },
+    "by_category": {
+      "attribute": 2,
+      "audit_trail": 1,
+      "data_item": 11,
+      "data_row": 2,
+      "query": 13,
+      "query_authorship": 1,
+      "signature": 1
+    },
+    "by_source_outcome": {
+      "NO_INFORMATION": 13,
+      "SPONSOR_DECLINED": 0
+    },
+    "by_defect": {
+      "BP-05": 2,
+      "BP-28": 13,
+      "BP-30": 2,
+      "BP-38": 1,
+      "BP-39": 1,
+      "BP-40": 1
+    },
+    "archived_only_only_for_sponsor_declined_data": true,
+    "note_rows": "H-266: the rows of BP-06 and BP-31 are loaded in the supplemental forms, not archived only",
+    "not_in_register": {
+      "BP-21": "exact unit conversion (docs/23 §7.2)",
+      "BP-08/BP-10": "placed in UNS by assign_unscheduled (loaded)",
+      "BP-22": "glucose carried after the codelist extension DC-B_poor-03",
+      "BP-41/BP-27": "carried through the applied design changes DC-B_poor-01/02",
+      "BP-26": "carried RAW-exact in the supplemental form DMSUPP by the applied design change DC-B_poor-04 (H-265): no source column stays in the archive",
+      "BP-06/BP-31": "loaded whole in the dataset's supplemental form by LOAD_SUPPLEMENTAL (H-266): no source row stays archive-only"
+    },
+    "list": [
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": "BP-38",
+        "source": {
+          "dataset": "CM",
+          "column": "CMDOSTXT"
+        },
+        "count": 200,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "EMPTY",
+          "rows_checked": 200,
+          "counter_examples": 0
+        },
+        "entry": 1
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": "BP-39",
+        "source": {
+          "dataset": "AE",
+          "column": "AESERDEC"
+        },
+        "count": 152,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "REDUNDANT",
+          "rows_checked": 152,
+          "counter_examples": 0,
+          "function": "decode(NY, AE.AESER)"
+        },
+        "entry": 2
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": "BP-40",
+        "source": {
+          "dataset": "VS",
+          "column": "LSTCHGDT"
+        },
+        "count": 536,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 536,
+          "counter_examples": 0
+        },
+        "entry": 3
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "DM",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 50,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 4
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "SV",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 534,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 5
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "VS",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 536,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 6
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "LB",
+          "column": "ACCSNUM"
+        },
+        "count": 9615,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 9615,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the LB item group (natural key of the lab transfer)"
+        },
+        "kept_in": "legacy archive",
+        "entry": 7
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "LBLOC",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 123,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 8
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "AE",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 152,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 9
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "CM",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 200,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 10
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "defect": null,
+        "source": {
+          "dataset": "SC",
+          "column": "RECORDID"
+        },
+        "count": 0,
+        "outcome": "dropped",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "TECHNICAL",
+          "rows_checked": 50,
+          "counter_examples": 0,
+          "profile": "generic_odm",
+          "carried_by": "provenance source_id of the item group; join key of the audit archive"
+        },
+        "kept_in": "legacy archive",
+        "entry": 11
+      },
+      {
+        "category": "data_row",
+        "reason_code": "DUPLICATE_ROW",
+        "defect": "BP-05",
+        "source": {
+          "dataset": "VS",
+          "xpt_row": 86
+        },
+        "count": 1,
+        "outcome": "NOT_SENT",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "DUPLICATE_ROW",
+          "identical_to_record_id": "VS-001-8008-EOT-1-1"
+        },
+        "entry": 12
+      },
+      {
+        "category": "data_row",
+        "reason_code": "DUPLICATE_ROW",
+        "defect": "BP-05",
+        "source": {
+          "dataset": "VS",
+          "xpt_row": 244
+        },
+        "count": 1,
+        "outcome": "NOT_SENT",
+        "source_outcome": "NO_INFORMATION",
+        "triage": {
+          "class": "DUPLICATE_ROW",
+          "identical_to_record_id": "VS-002-8005-WK08-1-1"
+        },
+        "entry": 13
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00024",
+          "category": "MESSAGE_TOO_LONG"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 14
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00026",
+          "category": "SUBJECT_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 15
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00027",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 16
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00031",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 17
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00040",
+          "category": "STATUS_DELETED"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 18
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00044",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 19
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00076",
+          "category": "FIRST_NOT_OPEN"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 20
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00079",
+          "category": "TWO_ANSWERED"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 21
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00081",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 22
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00087",
+          "category": "MESSAGE_TOO_LONG"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 23
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00094",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 24
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00098",
+          "category": "FORM_LEVEL"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 25
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "defect": "BP-28",
+        "source": {
+          "query_id": "Q00101",
+          "category": "STATUS_DELETED"
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 26
+      },
+      {
+        "category": "attribute",
+        "reason_code": "ORPHAN_REFERENCE",
+        "defect": "BP-30",
+        "source": {
+          "attributes_row": 1
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 27
+      },
+      {
+        "category": "attribute",
+        "reason_code": "ORPHAN_REFERENCE",
+        "defect": "BP-30",
+        "source": {
+          "attributes_row": 90
+        },
+        "count": 1,
+        "outcome": "ARCHIVED_ONLY",
+        "entry": 28
+      },
+      {
+        "category": "audit_trail",
+        "reason_code": null,
+        "source": {
+          "dataset": "odm.xml",
+          "element": "AuditRecord"
+        },
+        "count": 13658,
+        "outcome": "ARCHIVED_ONLY",
+        "text": "Pre-migration audit trail: certified archive with join keys",
+        "entry": 29
+      },
+      {
+        "category": "signature",
+        "reason_code": null,
+        "source": {
+          "dataset": "odm.xml",
+          "element": "Signature"
+        },
+        "count": 47,
+        "outcome": "ARCHIVED_ONLY",
+        "text": "Original signer and date of the legacy signatures (ESIG attributes carried)",
+        "entry": 30
+      },
+      {
+        "category": "query_authorship",
+        "reason_code": null,
+        "source": {
+          "dataset": "queries.csv"
+        },
+        "count": 263,
+        "outcome": "ARCHIVED_ONLY",
+        "text": "Original authors and local times of the carried query messages (attributed to the Migration User)",
+        "entry": 31
+      }
+    ]
+  },
+  "queries": {
+    "carried": 107,
+    "not_transferable": 13,
+    "not_transferable_by_category": {
+      "FIRST_NOT_OPEN": 1,
+      "FORM_LEVEL": 6,
+      "MESSAGE_TOO_LONG": 2,
+      "STATUS_DELETED": 2,
+      "SUBJECT_LEVEL": 1,
+      "TWO_ANSWERED": 1
+    },
+    "carried_by_level": {
+      "EVENT": 15,
+      "ITEM": 92
+    },
+    "long_ids": [
+      {
+        "query_id": "LEGACY-QUERY-EF9C4B3EE8E21732BA36A3DE7DDC139EABE8F7FF95FF9215CCA",
+        "short_id": "QH-9523256f2ac6a2f4df",
+        "rule": "QH- and the first 18 hex digits of the plain BLAKE3 digest of the legacy id, recorded in the join index"
+      },
+      {
+        "query_id": "LEGACY-QUERY-92EFE99E2DF27E3FBADF2B4973024F8F90C2DDCFCB88AF162A1",
+        "short_id": "QH-fb158132e12c2d2772",
+        "rule": "QH- and the first 18 hex digits of the plain BLAKE3 digest of the legacy id, recorded in the join index"
+      }
+    ],
+    "status_map": {
+      "OPEN": "1",
+      "ANSWERED": "2",
+      "CLOSED": "3"
+    }
+  },
+  "audit_archive": {
+    "audit_records": 13658,
+    "item_data": 13661,
+    "gaps": 7,
+    "gap_reason": "SUSPECT_EVIDENCE",
+    "gaps_by_kind": {
+      "ITEMDATA_WITHOUT_AUDITRECORD": 3,
+      "XPT_DIFFERS_FROM_LAST_TRANSACTION": 4
+    },
+    "migrated_value": "the XPT value"
+  },
+  "package": {
+    "loads": 3,
+    "load_order": [
+      "design changes DC-B_poor-01..05 applied (vaultsim apply-design-change), re-baseline, sign-off 1 again",
+      "load 1 (run 2): subjects, events (occurred, UNS instances, did-not-occur, LOGS), DM, SC, VS, AE, CM, the supplemental forms and queries, attributes; inject reject: the BP-32 VS form is rejected",
+      "load 2 (run 2): LB (central and local, union_tag), dependent on the VS form of the same event (DEP-LB-VS); the 18 LB groups of the rejected form are held (PARENT_NOT_LOADED)",
+      "load 3 (corrective child run run_3, no inject): the rejected VS form and its 18 LB groups"
+    ],
+    "per_level": {
+      "subjects": 50,
+      "events_occurred": 586,
+      "events_dno": 20,
+      "forms": 1967,
+      "item_groups": 10794,
+      "item_values": 99338
+    },
+    "values_held_after_run2": 162,
+    "held_after_run2_by_reason": {
+      "PARENT_NOT_LOADED": 162
+    },
+    "short_query_ids": 2
+  },
+  "readback": {
+    "equal": 99335,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 515,
+    "DEST_REJECTED": 0,
+    "HELD": 0,
+    "only_in_v": 7740,
+    "system_queries": 3
+  },
+  "inject_files": [
+    {
+      "path": "inject/reject.json",
+      "used_by": "main run (loads 1 and 2; not the corrective load 3)",
+      "reject": [
+        "002|XP301-002-8004|WK08|1|WK08|VS|1"
+      ]
+    },
+    {
+      "path": "variants/mutate/inject/mutate.json",
+      "used_by": "variant mutate (BP-33)"
+    }
+  ],
+  "variants": {
+    "changed_after_freeze": {
+      "variant_json": "variants/changed_after_freeze/variant.json",
+      "defect": "BP-37",
+      "files": [
+        "source/CM.xpt"
+      ],
+      "gate": "GATE 5.1",
+      "after": "SOURCE_FINGERPRINT_CHECKED",
+      "reason_code": "EXTRACT_MISMATCH"
+    },
+    "delta": {
+      "variant_json": "variants/delta/variant.json",
+      "defect": "BP-36",
+      "files": [
+        "source/AE.xpt",
+        "source/DM.xpt",
+        "source/LB.xpt",
+        "source/SC.xpt",
+        "source/SV.xpt",
+        "source/VS.xpt",
+        "source/odm.xml",
+        "source/package.json",
+        "edit.json"
+      ],
+      "extract_diff": {
+        "ADDED": 84,
+        "ADDED_subjects": 2,
+        "CHANGED": 12,
+        "REMOVED": 1
+      },
+      "edit": {
+        "key": "001|XP301-001-8005|WK20|1|WK20|VS|1|VS|1|VSORRES_PULSE",
+        "corrective_reload": "HELD",
+        "reason_code": "DEST_MODIFIED_SINCE_LOAD"
+      }
+    },
+    "design_gap": {
+      "variant_json": "variants/design_gap/variant.json",
+      "defect": "BP-42",
+      "files": [
+        "source/CM.xpt",
+        "source/odm.xml",
+        "source/package.json"
+      ],
+      "proposed_items": 12,
+      "proposed_items_main": 4,
+      "proposed_items_added": 8,
+      "max_new_items_per_study": 10,
+      "study_state": "BLOCKED",
+      "reason_code": "DESIGN_GAP_TOO_LARGE",
+      "proposals_submitted": 0,
+      "design_changes_applied": 0
+    },
+    "mutate": {
+      "variant_json": "variants/mutate/variant.json",
+      "defect": "BP-33",
+      "files": [
+        "inject/mutate.json"
+      ],
+      "gate": "GATE 5.5",
+      "reason_code": "READBACK_MISMATCH",
+      "incidents": 3,
+      "incidents_changed_values": 2,
+      "incidents_missing_not_reported": 1,
+      "readback": {
+        "equal": 99324,
+        "READBACK_MISMATCH": 11,
+        "RULE_EFFECT": 515,
+        "DEST_REJECTED": 0,
+        "HELD": 0,
+        "only_in_v": 7740,
+        "system_queries": 3
+      },
+      "readback_item_values": {
+        "changed": 2,
+        "missing_not_reported": 9
+      },
+      "missing_item_group": "001|XP301-001-8007|WK02|1|WK02|LB|1|LB|7",
+      "vaultsim_reports_missing_group": false,
+      "main_run_readback_mismatch": 0
+    },
+    "no_date_policy": {
+      "variant_json": "variants/no_date_policy/variant.json",
+      "defect": "BP-17",
+      "files": [
+        "decisions.json"
+      ],
+      "manual_review_count": 59,
+      "added_t5": 14,
+      "reason_code": "AMBIGUOUS_FORMAT",
+      "gate2": "NOT_PASSED",
+      "max_manual_review_records": 50,
+      "gate2_passes": false
+    },
+    "no_label_lookup": {
+      "variant_json": "variants/no_label_lookup/variant.json",
+      "defect": "BP-24",
+      "files": [
+        "template/b_poor_generic_odm.json"
+      ],
+      "manual_review_count": 73,
+      "added_t5": 28,
+      "reason_code": "CODELIST_CODE_UNKNOWN",
+      "gate2": "NOT_PASSED",
+      "patterns": [
+        {
+          "column": "DM.SEX",
+          "cells": 16
+        },
+        {
+          "column": "AE.AESEV",
+          "cells": 12
+        }
+      ],
+      "max_manual_review_records": 50,
+      "gate2_passes": false
+    },
+    "no_sponsor_signoff": {
+      "variant_json": "variants/no_sponsor_signoff/variant.json",
+      "defect": "BP-26",
+      "files": [
+        "decisions.json",
+        "template/b_poor_generic_odm.json"
+      ],
+      "signoff2": "REFUSED",
+      "pending": [
+        {
+          "defect": "BP-26",
+          "dataset": "DM",
+          "column": "ETHOTH",
+          "waiting_for": "sponsor_data_owner external sign-off"
+        }
+      ],
+      "close_act": "REFUSED"
+    },
+    "truncated_rows": {
+      "variant_json": "variants/truncated_rows/variant.json",
+      "defect": "BP-02",
+      "files": [
+        "source/AE.xpt"
+      ],
+      "gate": "GATE 1",
+      "stop": true,
+      "reason_code": "EXTRACT_MISMATCH",
+      "odm_records_without_xpt_row": 5,
+      "exit_code": 2
+    },
+    "truncated_xpt": {
+      "variant_json": "variants/truncated_xpt/variant.json",
+      "defect": "BP-01",
+      "files": [
+        "source/VS.xpt"
+      ],
+      "gate": "GATE 1",
+      "stop": true,
+      "reason_code": "EXTRACT_ABORTED",
+      "defect_class": "structural",
+      "exit_code": 2,
+      "extract_kept": false
+    }
+  },
+  "source_outcomes": {
+    "columns": [
+      {
+        "dataset": "DM",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 50,
+        "counter_examples": 0,
+        "base_rows": 50,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "DM",
+        "column": "ETHOTH",
+        "outcome": "NEW_ITEM",
+        "triage": "CLINICAL",
+        "defect": "BP-26",
+        "rows_checked": 50,
+        "counter_examples": 0,
+        "base_rows": 50,
+        "design_change": "DC-B_poor-04",
+        "applied": true,
+        "form": "DMSUPP",
+        "item": "ETHOTH",
+        "raw_exact": true,
+        "non_empty_cells": 6
+      },
+      {
+        "dataset": "SV",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 534,
+        "counter_examples": 0,
+        "base_rows": 530,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "VS",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 536,
+        "counter_examples": 0,
+        "base_rows": 530,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "VS",
+        "column": "LSTCHGDT",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": "BP-40",
+        "rows_checked": 536,
+        "counter_examples": 0,
+        "base_rows": 530,
+        "profile": "generic_odm",
+        "closed_list_entry": "LSTCHGDT",
+        "non_empty_cells": 536
+      },
+      {
+        "dataset": "LB",
+        "column": "ACCSNUM",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 9615,
+        "counter_examples": 0,
+        "base_rows": 9540,
+        "profile": "generic_odm",
+        "closed_list_entry": "ACCSNUM",
+        "non_empty_cells": 9615,
+        "carried_by": "provenance source_id of the LB item group (natural key of the lab transfer)"
+      },
+      {
+        "dataset": "LBLOC",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 123,
+        "counter_examples": 0,
+        "base_rows": 120,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "AE",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 152,
+        "counter_examples": 0,
+        "base_rows": 150,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "AE",
+        "column": "AESERDEC",
+        "outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "defect": "BP-39",
+        "rows_checked": 152,
+        "counter_examples": 0,
+        "base_rows": 150,
+        "function": "decode(NY, AE.AESER)"
+      },
+      {
+        "dataset": "AE",
+        "column": "AECONTRT",
+        "outcome": "NEW_ITEM",
+        "triage": "CLINICAL",
+        "defect": "BP-41",
+        "rows_checked": 152,
+        "counter_examples": 0,
+        "base_rows": 150,
+        "design_change": "DC-B_poor-01",
+        "applied": true
+      },
+      {
+        "dataset": "CM",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 200,
+        "counter_examples": 0,
+        "base_rows": 200,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "CM",
+        "column": "CMDOSTXT",
+        "outcome": "NO_INFORMATION",
+        "triage": "EMPTY",
+        "defect": "BP-38",
+        "rows_checked": 200,
+        "counter_examples": 0,
+        "base_rows": 200
+      },
+      {
+        "dataset": "SC",
+        "column": "RECORDID",
+        "outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "defect": null,
+        "rows_checked": 50,
+        "counter_examples": 0,
+        "base_rows": 50,
+        "profile": "generic_odm",
+        "closed_list_entry": "RECORDID",
+        "non_empty_cells": 0,
+        "carried_by": "provenance source_id of the item group; join key of the audit archive"
+      },
+      {
+        "dataset": "SC",
+        "column": "SCEDU",
+        "outcome": "NEW_ITEM",
+        "triage": "CLINICAL",
+        "defect": "BP-27",
+        "rows_checked": 50,
+        "counter_examples": 0,
+        "base_rows": 50,
+        "design_change": "DC-B_poor-02",
+        "applied": true
+      },
+      {
+        "dataset": "SC",
+        "column": "SCHAND",
+        "outcome": "NEW_ITEM",
+        "triage": "CLINICAL",
+        "defect": "BP-27",
+        "rows_checked": 50,
+        "counter_examples": 0,
+        "base_rows": 50,
+        "design_change": "DC-B_poor-02",
+        "applied": true
+      }
+    ],
+    "columns_mapped": [
+      "DM.RFICDAT",
+      "DM.BRTHDAT",
+      "DM.AGE",
+      "DM.AGEU",
+      "DM.SEX",
+      "DM.RACE",
+      "DM.ETHNIC",
+      "DM.COUNTRY",
+      "DM.ARMCD",
+      "SV.SVSTDAT",
+      "VS.VSPERF",
+      "VS.VSTIM",
+      "VS.VSPOS",
+      "VS.VSTPT",
+      "VS.SYSBP",
+      "VS.SYSBPU",
+      "VS.DIABP",
+      "VS.DIABPU",
+      "VS.PULSE",
+      "VS.PULSEU",
+      "VS.TEMP",
+      "VS.TEMPU",
+      "VS.WEIGHT",
+      "VS.WEIGHTU",
+      "VS.HEIGHT",
+      "VS.HEIGHTU",
+      "LB.LBDTM",
+      "LB.LBTESTCD",
+      "LB.LBORRES",
+      "LB.LBORRESU",
+      "LB.LBORNRLO",
+      "LB.LBORNRHI",
+      "LB.LBNRIND",
+      "LBLOC.LBDAT",
+      "LBLOC.LBTESTCD",
+      "LBLOC.LBORRES",
+      "LBLOC.LBORRESU",
+      "LBLOC.LBORNRLO",
+      "LBLOC.LBORNRHI",
+      "LBLOC.LBNRIND",
+      "AE.AETERM",
+      "AE.AETERM2",
+      "AE.AESTDAT",
+      "AE.AEENDAT",
+      "AE.AEONGO",
+      "AE.AESEV",
+      "AE.AESER",
+      "AE.AESDTH",
+      "AE.AESHOSP",
+      "AE.AESLIFE",
+      "AE.AESDISAB",
+      "AE.AESCONG",
+      "AE.AESMIE",
+      "AE.AEREL",
+      "AE.AEACN",
+      "AE.AEOUT",
+      "AE.AESPID",
+      "CM.CMTRT",
+      "CM.CMINDC",
+      "CM.CMDOSE",
+      "CM.CMDOSU",
+      "CM.CMDOSFRQ",
+      "CM.CMROUTE",
+      "CM.CMSTDAT",
+      "CM.CMENDAT",
+      "CM.CMONGO",
+      "CM.CMPRIOR"
+    ],
+    "totals": {
+      "MAPPED": 67,
+      "NO_INFORMATION": 11,
+      "NEW_ITEM": 4,
+      "SPONSOR_DECLINED": 0
+    },
+    "totals_detail": {
+      "MAPPED": 67,
+      "NO_INFORMATION:EMPTY": 1,
+      "NO_INFORMATION:REDUNDANT": 1,
+      "NO_INFORMATION:TECHNICAL": 9,
+      "NEW_ITEM": 4,
+      "SPONSOR_DECLINED": 0
+    },
+    "item_columns": 82,
+    "structural_key_columns": 67,
+    "structural_note": "Structural columns (study, site, subject, legacy event/form/item group keys, lab VISIT) are consumed by the structural key; they are not triaged. RECORDID and ACCSNUM are on the generic_odm closed list: TECHNICAL (provenance source_id, archive join key)",
+    "datasets": {
+      "SC": {
+        "outcome": "NEW_ITEM",
+        "kind": "new_form",
+        "design_change": "DC-B_poor-02"
+      },
+      "DM": {
+        "outcome": "NEW_ITEM",
+        "kind": "new_supplemental_form",
+        "form": "DMSUPP",
+        "item": "ETHOTH",
+        "design_change": "DC-B_poor-04",
+        "raw_exact": true
+      }
+    },
+    "codelist_values": [
+      {
+        "dataset": "LBLOC",
+        "column": "LBORRESU",
+        "value": "mmol/L",
+        "outcome": "NEW_ITEM",
+        "codelist": "LBUNIT",
+        "code": "MMOL_L",
+        "design_change": "DC-B_poor-03",
+        "cells": 3
+      }
+    ],
+    "rows": {
+      "loaded": 11258,
+      "assign_unscheduled": 82,
+      "NO_INFORMATION": 2,
+      "SPONSOR_DECLINED": 0,
+      "quarantined_at_signoff2": 0,
+      "held_at_close": 0,
+      "dest_rejected_at_close": 0,
+      "skip_not_no_information": 0
+    },
+    "rows_by_dataset": {
+      "DM": {
+        "LOADED:CORRECT": 5,
+        "LOADED:direct": 42,
+        "LOADED:quarantine_released": 1,
+        "LOADED:supplemental": 2
+      },
+      "SV": {
+        "LOADED:CORRECT": 2,
+        "LOADED:assign_unscheduled": 4,
+        "LOADED:direct": 495,
+        "LOADED:quarantine_released": 11,
+        "LOADED:supplemental": 22
+      },
+      "VS": {
+        "LOADED:CORRECT": 9,
+        "LOADED:assign_unscheduled": 4,
+        "LOADED:corrective_child_load": 1,
+        "LOADED:direct": 487,
+        "LOADED:quarantine_released": 11,
+        "LOADED:supplemental": 22,
+        "NO_INFORMATION:DUPLICATE_ROW": 2
+      },
+      "LB": {
+        "LOADED:CORRECT": 5,
+        "LOADED:assign_unscheduled": 72,
+        "LOADED:corrective_child_load": 18,
+        "LOADED:direct": 8925,
+        "LOADED:quarantine_released": 198,
+        "LOADED:supplemental": 397
+      },
+      "LBLOC": {
+        "LOADED:CORRECT": 1,
+        "LOADED:assign_unscheduled": 2,
+        "LOADED:direct": 113,
+        "LOADED:quarantine_released": 7
+      },
+      "AE": {
+        "LOADED:CORRECT": 9,
+        "LOADED:direct": 135,
+        "LOADED:quarantine_released": 4,
+        "LOADED:supplemental": 4
+      },
+      "CM": {
+        "LOADED:CORRECT": 4,
+        "LOADED:direct": 179,
+        "LOADED:quarantine_released": 4,
+        "LOADED:supplemental": 13
+      },
+      "SC": {
+        "LOADED:direct": 47,
+        "LOADED:quarantine_released": 1,
+        "LOADED:supplemental": 2
+      }
+    }
+  },
+  "design_changes": [
+    {
+      "change_id": "DC-B_poor-01",
+      "file": "design_changes/DC-B_poor-01.json",
+      "dataset": "AE",
+      "kind": "new_items",
+      "items": [
+        {
+          "form": "AE",
+          "item": "AECONTRT",
+          "type": "codelist",
+          "codelist": "NY",
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-01"
+        }
+      ],
+      "codelist_extensions": [],
+      "new_forms": [],
+      "sponsor_signoff": true,
+      "applied": true,
+      "base_version": "1",
+      "applied_version": "2",
+      "verification": "EXACT",
+      "rejected_self_approval": 1,
+      "reason_not_applied": null
+    },
+    {
+      "change_id": "DC-B_poor-02",
+      "file": "design_changes/DC-B_poor-02.json",
+      "dataset": "SC",
+      "kind": "new_form",
+      "items": [
+        {
+          "form": "SC",
+          "item": "SCEDU",
+          "type": "codelist",
+          "codelist": "SCEDU",
+          "new_codelist": "SCEDU",
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-02"
+        },
+        {
+          "form": "SC",
+          "item": "SCHAND",
+          "type": "codelist",
+          "codelist": "SCHAND",
+          "new_codelist": "SCHAND",
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-02"
+        }
+      ],
+      "codelist_extensions": [],
+      "new_forms": [
+        {
+          "form": "SC",
+          "event_groups": [
+            "SCR"
+          ]
+        }
+      ],
+      "sponsor_signoff": true,
+      "applied": true,
+      "base_version": "2",
+      "applied_version": "3",
+      "verification": "EXACT",
+      "rejected_self_approval": 0,
+      "reason_not_applied": null
+    },
+    {
+      "change_id": "DC-B_poor-03",
+      "file": "design_changes/DC-B_poor-03.json",
+      "dataset": "LBLOC",
+      "kind": "codelist_extension",
+      "items": [],
+      "codelist_extensions": [
+        {
+          "codelist": "LBUNIT",
+          "code": "MMOL_L",
+          "nci_code": "C64387",
+          "decision": "APPROVED"
+        }
+      ],
+      "new_forms": [],
+      "sponsor_signoff": true,
+      "applied": true,
+      "base_version": "3",
+      "applied_version": "4",
+      "verification": "EXACT",
+      "rejected_self_approval": 0,
+      "reason_not_applied": null
+    },
+    {
+      "change_id": "DC-B_poor-04",
+      "file": "design_changes/DC-B_poor-04.json",
+      "dataset": "DM",
+      "kind": "new_form",
+      "items": [
+        {
+          "form": "DMSUPP",
+          "item": "ETHOTH",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-04"
+        }
+      ],
+      "codelist_extensions": [],
+      "new_forms": [
+        {
+          "form": "DMSUPP",
+          "event_groups": [
+            "SCR"
+          ]
+        }
+      ],
+      "sponsor_signoff": true,
+      "applied": true,
+      "base_version": "4",
+      "applied_version": "5",
+      "verification": "EXACT",
+      "rejected_self_approval": 0,
+      "reason_not_applied": null
+    },
+    {
+      "change_id": "DC-B_poor-05",
+      "file": "design_changes/DC-B_poor-05.json",
+      "dataset": "XP-301",
+      "kind": "new_form",
+      "items": [
+        {
+          "form": "DMSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "RFICDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "BRTHDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "AGE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "AGEU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "SEX",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "RACE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "ETHNIC",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "COUNTRY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "ARMCD",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "DMSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "SVSTDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SVSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "VSPERF",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "VSTIM",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "VSPOS",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "VSTPT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SYSBP",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SYSBPU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "DIABP",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "DIABPU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "PULSE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "PULSEU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "TEMP",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "TEMPU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "WEIGHT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "WEIGHTU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "HEIGHT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "HEIGHTU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "LSTCHGDT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "VSSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "VISIT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBDTM",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBTESTCD",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBORRES",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBORRESU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBORNRLO",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBORNRHI",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "LBNRIND",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "ACCSNUM",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "LBSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AETERM",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AETERM2",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESTDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AEENDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AEONGO",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESEV",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESER",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESDTH",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESHOSP",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESLIFE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESDISAB",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESCONG",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESMIE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AEREL",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AEACN",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AEOUT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESPID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AESERDEC",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "AECONTRT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "AESUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMTRT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMINDC",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMDOSE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMDOSU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMDOSFRQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMROUTE",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMSTDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMENDAT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMONGO",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMPRIOR",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "CMDOSTXT",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "CMSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "STUDYID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SITEID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SUBJID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "EVENTOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "EVENTSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "FORMOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "FORMSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "IGOID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "IGSEQ",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "RECORDID",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SCEDU",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SCHAND",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SUPPREASON",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        },
+        {
+          "form": "SCSUPP",
+          "item": "SUPPSRCKEY",
+          "type": "text",
+          "codelist": null,
+          "new_codelist": null,
+          "decision": "APPROVED",
+          "proposer": "Operator (test.operator1)",
+          "approver": "Supervisor (test.supervisor2)",
+          "sponsor_signoff_ref": "SPN-DC-05"
+        }
+      ],
+      "codelist_extensions": [],
+      "new_forms": [
+        {
+          "form": "SVSUPP",
+          "event_groups": [
+            "SCR",
+            "BL",
+            "WK02",
+            "WK04",
+            "WK08",
+            "WK12",
+            "WK16",
+            "WK20",
+            "WK24",
+            "EOT",
+            "FU"
+          ]
+        },
+        {
+          "form": "VSSUPP",
+          "event_groups": [
+            "SCR",
+            "BL",
+            "WK02",
+            "WK04",
+            "WK08",
+            "WK12",
+            "WK16",
+            "WK20",
+            "WK24",
+            "EOT",
+            "FU"
+          ]
+        },
+        {
+          "form": "LBSUPP",
+          "event_groups": [
+            "SCR",
+            "BL",
+            "WK02",
+            "WK04",
+            "WK08",
+            "WK12",
+            "WK16",
+            "WK20",
+            "WK24",
+            "EOT",
+            "FU"
+          ]
+        },
+        {
+          "form": "AESUPP",
+          "event_groups": [
+            "LOGS"
+          ]
+        },
+        {
+          "form": "CMSUPP",
+          "event_groups": [
+            "LOGS"
+          ]
+        },
+        {
+          "form": "SCSUPP",
+          "event_groups": [
+            "SCR"
+          ]
+        }
+      ],
+      "sponsor_signoff": true,
+      "applied": true,
+      "base_version": "5",
+      "applied_version": "6",
+      "verification": "EXACT",
+      "rejected_self_approval": 0,
+      "reason_not_applied": null
+    }
+  ],
+  "design_gap": {
+    "proposed_items": 4,
+    "max_new_items_per_study": 10,
+    "blocked": false,
+    "codelist_extensions": 1
+  },
+  "final_casebook_version": "6",
+  "manual_review": {
+    "max_manual_review_records": 50,
+    "by_defect": {
+      "BP-03": 4,
+      "BP-05": 2,
+      "BP-06": 6,
+      "BP-07": 2,
+      "BP-08": 3,
+      "BP-09": 2,
+      "BP-10": 4,
+      "BP-12": 5,
+      "BP-13": 3,
+      "BP-14": 2,
+      "BP-16": 2,
+      "BP-18": 2,
+      "BP-19": 2,
+      "BP-22": 2,
+      "BP-23": 4
+    },
+    "by_reason": {
+      "CODELIST_CODE_UNKNOWN": 6,
+      "DUPLICATE_ROW": 2,
+      "ENCODING_INVALID": 4,
+      "HIERARCHY_INCOMPLETE": 9,
+      "KEY_CONFLICT": 6,
+      "LENGTH_EXCEEDED": 2,
+      "ORPHAN_REFERENCE": 2,
+      "OUT_OF_RANGE": 2,
+      "REQUIRED_MISSING": 5,
+      "TYPE_MISMATCH": 7
+    },
+    "by_decision": {
+      "CORRECT": 35,
+      "LOAD_SUPPLEMENTAL": 1,
+      "POLICY assign_unscheduled": 6,
+      "QUARANTINE+CORRECT+RELEASE_QUARANTINE": 1,
+      "SKIP": 2
+    },
+    "inherited_not_counted": 236,
+    "gate2_passes": true
+  },
+  "defects_file": "defects.json (one entry per instance, with cells)",
+  "cascades": {
+    "BP-11": {
+      "subject": "XP301-003-8016",
+      "parent": "DM",
+      "disposition": "PARENT_QUARANTINED until RELEASE_QUARANTINE (before sign-off 2)",
+      "children_parent_quarantined": {
+        "AE": 4,
+        "CM": 4,
+        "LB": 198,
+        "LBLOC": 7,
+        "SC": 1,
+        "SV": 11,
+        "VS": 11
+      },
+      "quarantined_at_signoff2": 0,
+      "final_row_status": "LOADED_CREATED"
+    },
+    "BP-10": {
+      "sv_rows": 4,
+      "children_following_placement": {
+        "LB": 72,
+        "VS": 4
+      },
+      "rows_loaded": 80
+    }
+  },
+  "attributes": {
+    "rows": 101,
+    "carried": 99,
+    "not_carried": 2,
+    "carried_by_attribute": {
+      "ESIG": 47,
+      "FREEZE": 5,
+      "SDV": 47
+    }
+  },
+  "readback_detail": {
+    "rule_effect_by_rule": {
+      "R01": 3,
+      "R02": 512
+    },
+    "dest_rejected_forms": [],
+    "casebook_version": "6",
+    "system_queries_by_rule": {
+      "R03": 3
+    },
+    "migrated_queries": 107,
+    "attributes_loaded": {
+      "ESIG": 47,
+      "FREEZE": 5,
+      "SDV": 47
+    },
+    "per_level_in_vault": {
+      "subjects": 48,
+      "events_occurred": 582,
+      "events_dno": 20,
+      "forms": 1967,
+      "item_groups": 10794,
+      "item_values": 99850
+    },
+    "vaultsim_reports": [
+      {
+        "load": 1,
+        "task_type_status": {
+          "Attribute": {
+            "Success": 99,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Event": {
+            "Success": 602,
+            "Failed": 4,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Form": {
+            "Success": 1452,
+            "Failed": 1,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Item": {
+            "Success": 15393,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 9
+          },
+          "ItemGroup": {
+            "Success": 1452,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 1
+          },
+          "Query": {
+            "Success": 107,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Subject": {
+            "Success": 48,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          }
+        },
+        "listings": {
+          "Failed_Skipped": 5,
+          "Orphaned": 0,
+          "Failed-Parent": 1
+        },
+        "rule_effects": {
+          "R01": 3,
+          "R02": 511,
+          "R03": 3
+        }
+      },
+      {
+        "load": 2,
+        "task_type_status": {
+          "Form": {
+            "Success": 513,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Item": {
+            "Success": 83774,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "ItemGroup": {
+            "Success": 9323,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          }
+        },
+        "listings": {
+          "Failed_Skipped": 0,
+          "Orphaned": 0,
+          "Failed-Parent": 0
+        },
+        "rule_effects": {}
+      },
+      {
+        "load": 3,
+        "task_type_status": {
+          "Form": {
+            "Success": 2,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "Item": {
+            "Success": 171,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          },
+          "ItemGroup": {
+            "Success": 19,
+            "Failed": 0,
+            "Orphaned": 0,
+            "Failed-Parent": 0
+          }
+        },
+        "listings": {
+          "Failed_Skipped": 0,
+          "Orphaned": 0,
+          "Failed-Parent": 0
+        },
+        "rule_effects": {
+          "R02": 1
+        }
+      }
+    ]
+  },
+  "readback_after_run2": {
+    "equal": 99164,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 514,
+    "DEST_REJECTED": 9,
+    "HELD": 162,
+    "only_in_v": 7740,
+    "system_queries": 3
+  },
+  "readback_after_run2_detail": {
+    "dest_rejected_forms": [
+      "002|XP301-002-8004|WK08|1|WK08|VS|1"
+    ]
+  },
+  "lineage": {
+    "a_cells_total": 148025,
+    "a_cells_by_outcome": {
+      "NO_INFORMATION:DUPLICATE_ROW": 54,
+      "NO_INFORMATION:EMPTY": 187,
+      "NO_INFORMATION:REDUNDANT": 148,
+      "NO_INFORMATION:TECHNICAL": 11308,
+      "consumed_key": 53247,
+      "consumed_null": 1779,
+      "consumed_null_by_rule": 5,
+      "consumed_value": 81297
+    },
+    "unexplained_ab": 0,
+    "b_item_values": 99338,
+    "b_values_from_source_cells": 89070,
+    "b_values_from_constants": 10265,
+    "b_values_from_signed_corrections": 3,
+    "b_event_dates": 536,
+    "unexplained_abv": 0,
+    "rule_effect_values": 515,
+    "rule_effect_by_rule": {
+      "R01": 3,
+      "R02": 512
+    },
+    "note": "A = every cell of every source XPT dataset (structural columns included); a cell of a row with a row outcome takes that outcome; consumed_value cells reach at least one value of B; B -> A counts the sent item values (LBSRC is a plan constant). A -> B -> V: every sent value is read back equal or as a RULE_EFFECT, and every value the loads wrote is sent or a RULE_EFFECT."
+  },
+  "load_holds": {
+    "DEST_COLLISION": {
+      "subjects": [
+        "XP301-001-9001",
+        "XP301-001-9002"
+      ],
+      "gate": "GATE 4",
+      "rows": 0,
+      "resolution": "LOAD_SUPPLEMENTAL (SPN-03)",
+      "final_row_status": "LOADED_CREATED"
+    },
+    "PARENT_NOT_LOADED": {
+      "form_key": "002|XP301-002-8004|WK08|1|WK08|VS|1",
+      "lb_item_groups": 18,
+      "resolution": "corrective child load run_3",
+      "final_row_status": "LOADED_CREATED"
+    },
+    "at_close": {
+      "QUARANTINED": 0,
+      "HELD": 0,
+      "DEST_REJECTED": 0
+    }
+  },
+  "rule_effects": {
+    "R01": 3,
+    "R02": 512,
+    "R03_system_queries": 3,
+    "R01_subjects": [
+      "XP301-001-8004",
+      "XP301-001-8013",
+      "XP301-003-8010"
+    ],
+    "note": "R02 derives BMI for every loaded VS record with weight and height (not sent: RULE_EFFECT). With V_vault/variants/no_sds/ every effect is flagged for review and none is accepted."
+  },
+  "modes": {
+    "standalone": {
+      "base_casebook_version": "1",
+      "final_casebook_version": "6",
+      "design_changes_applied": [
+        {
+          "change_id": "DC-B_poor-01",
+          "base_version": "1",
+          "new_version": "2"
+        },
+        {
+          "change_id": "DC-B_poor-02",
+          "base_version": "2",
+          "new_version": "3"
+        },
+        {
+          "change_id": "DC-B_poor-03",
+          "base_version": "3",
+          "new_version": "4"
+        },
+        {
+          "change_id": "DC-B_poor-04",
+          "base_version": "4",
+          "new_version": "5"
+        },
+        {
+          "change_id": "DC-B_poor-05",
+          "base_version": "5",
+          "new_version": "6"
+        }
+      ],
+      "design_changes_not_applied": [],
+      "loads": 3,
+      "casebooks_before": 20,
+      "casebooks_written": 50,
+      "casebooks_unchanged": 18,
+      "casebooks_after": 68,
+      "preexisting_changed": [
+        "001|XP301-001-9001",
+        "001|XP301-001-9002"
+      ],
+      "readback": {
+        "equal": 99335,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 515,
+        "DEST_REJECTED": 0,
+        "HELD": 0,
+        "only_in_v": 7740,
+        "system_queries": 3
+      },
+      "vault": "fresh copy of V_vault/vault.db (B_poor's sites 001-003 are already registered)",
+      "sites_added": []
+    },
+    "resident": {
+      "step": 2,
+      "computed_in": "RESIDENT_EXPECTED.json",
+      "base_casebook_version": "2",
+      "final_casebook_version": "7",
+      "casebooks_written": 50,
+      "held_collisions": 2,
+      "design_changes": [
+        "DC-B_poor-01",
+        "DC-B_poor-02",
+        "DC-B_poor-03",
+        "DC-B_poor-04",
+        "DC-B_poor-05"
+      ],
+      "oracle": "crucible_testdata.sets.b_poor.run_oracle(db, resident=True)"
+    }
+  },
+  "corrections_to_docs25": [
+    {
+      "defect": "BP-32",
+      "docs25_says": "the 18 LB item groups of that event that the plan declares dependent are Failed-Parent",
+      "actual": "vaultsim lists only the rejected VS form's own item group as Failed-Parent (1 item group, 9 item values). The 18 LB item groups are not reported by the target: CRUCIBLE's plan (DEP-LB-VS) holds them in load 2 with PARENT_NOT_LOADED; all 19 are loaded by run_3.",
+      "expected_here": {
+        "Failed-Parent_item_groups": 1,
+        "lb_item_groups_held_PARENT_NOT_LOADED": 18
+      }
+    },
+    {
+      "defect": "BP-39/BP-40/BP-41",
+      "docs25_says": "150 / 530 / 150 cells",
+      "actual": "the columns exist on every row, injected rows included: AE has 152 rows (BP-07 adds 2), VS has 536 rows (BP-05 adds 2, BP-10 adds 4); base-row cells are 150 / 530 / 150"
+    }
+  ],
+  "notes": [
+    "XPT v5 limits character values to 200 bytes: the 230-character AE terms (BP-18) are exported as AETERM (characters 1-200) plus the continuation column AETERM2; odm.xml holds the whole value; package.json maps both columns to the ODM item AETERM.",
+    "BP-09: odm.xml keeps the two VS records under their true event (ODM cannot express an empty event key); the XPT EVENTOID is empty.",
+    "Log forms (AE, CM) have an empty XPT EVENTOID; odm.xml places them in the legacy common event LOGS.",
+    "BP-03: odm.xml holds the intended Unicode characters; the XPT bytes are Windows-1252. This difference is the encoding defect, not a BP-29 gap.",
+    "BP-21 is not injected on subject XP301-003-8016 (BP-11 receives no other defect), so it covers every other VS row of site 003.",
+    "BP-32 uses the plan dependency DEP-LB-VS declared by B_poor's decisions.json (each central LB item group depends on the VS form of the same event); LB is therefore sent in a second load, and the corrective child load (load 3) carries the rejected form and its 18 LB groups before close (H-250).",
+    "BP-06: three LB copies are added. Pairs 1-2: the copy is another test of the same sample with a mistyped test code (CORRECT of LBTESTCD to PHOS / PROT, both rows loaded); pair 3: a repeat sample (accession + 'R') LOAD_SUPPLEMENTAL into LBSUPP with its reason and sponsor sign-off SPN-02 (H-266).",
+    "AESERDEC (BP-39) and LSTCHGDT (BP-40) are export columns, not ODM ItemData (package.json roles 'decode' and 'technical'); the generic_odm technical list assumed here is in template.source_profile_technical_list.",
+    "Design changes (design_changes/*.json) are written for a fresh copy of V_vault/vault.db (base versions 1 to 5); in the resident run run_oracle(resident=True) re-bases each on the vault's current version.",
+    "H-265/H-266 (docs/23 §3.7): DM.ETHOTH (BP-26) has no casebook item and is not declined. The approved design change DC-B_poor-04 adds the supplemental form DMSUPP and every DM row has one DMSUPP row (same subject, event and repeat keys), with ETHOTH loaded RAW-exact where the source has a value (6 cells). DC-B_poor-05 extends DMSUPP with every DM column plus SUPPREASON and SUPPSRCKEY and creates the other <FORM>SUPP forms; the rows decided LOAD_SUPPLEMENTAL (BP-06 copy, BP-31 rows) are loaded whole in their dataset's supplemental form, and no source column or row stays only in the archive.",
+    "The rulepack manifest uses sha256 digests (the framework has no BLAKE3).",
+    "The query short-id algorithm in EXPECTED.json is illustrative; CRUCIBLE's own algorithm decides the id.",
+    "Did-not-occur events are declared in decisions.json (plan_declarations) with dno_reason MISSED.",
+    "Golden readback figures come from vaultsim loading the generator's ideal packages into a copy of V_vault/vault.db (inject reject on loads 1-2, rules on); vaultsim is the test double, not CRUCIBLE."
+  ],
+  "rejected_vs_form": {
+    "subject": "XP301-002-8004",
+    "event": "WK08"
+  },
+  "decisions_file": "decisions.json",
+  "decisions_summary": {
+    "row_decisions": 500,
+    "row_decisions_by_action": {
+      "CORRECT": 36,
+      "LOAD_SUPPLEMENTAL": 462,
+      "SKIP": 2
+    },
+    "policies": 3,
+    "amendments": 2,
+    "sponsor_decisions": 7,
+    "design_changes": 5
+  }
+}

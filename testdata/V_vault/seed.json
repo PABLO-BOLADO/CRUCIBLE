@@ -1,0 +1,6 @@
+{
+  "set": "V_vault",
+  "master_seed": 2501,
+  "derivation": "first 8 bytes (big-endian) of SHA-256('<master>:<set>:<stream>')",
+  "generator_version": "1.0.0"
+}

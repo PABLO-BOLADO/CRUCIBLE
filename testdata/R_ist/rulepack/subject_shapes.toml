@@ -1,0 +1,4 @@
+# R_ist: the accepted shapes of the subject key (SubjectKey = IST-<HOSPNUM>-<row of IST_corrected.csv>),
+# every digit replaced by '#'. The IST hospital numbers have two digits (hospital 77) or three digits (712
+# of the 759 committed patients): both shapes are the study's own keys, not a format defect.
+shapes = ["IST-###-#####", "IST-##-#####"]

@@ -1,0 +1,55 @@
+# Medication names: WHO International Nonproprietary Names (INN), hand-written for CRUCIBLE's synthetic
+# test data, each with a plain-language indication. NOT WHODrug content: no codes, no hierarchy
+# (docs/25 §5.2, §9). Format: name|indication|dose|dose unit|route
+Paracetamol|Headache|500|mg|ORAL
+Ibuprofen|Back pain|400|mg|ORAL
+Naproxen|Joint pain|250|mg|ORAL
+Acetylsalicylic acid|Cardiovascular prevention|75|mg|ORAL
+Amlodipine|High blood pressure|5|mg|ORAL
+Lisinopril|High blood pressure|10|mg|ORAL
+Ramipril|High blood pressure|5|mg|ORAL
+Losartan|High blood pressure|50|mg|ORAL
+Hydrochlorothiazide|High blood pressure|12.5|mg|ORAL
+Bisoprolol|Fast heartbeat|2.5|mg|ORAL
+Metoprolol|High blood pressure|50|mg|ORAL
+Atorvastatin|High cholesterol|20|mg|ORAL
+Simvastatin|High cholesterol|40|mg|ORAL
+Rosuvastatin|High cholesterol|10|mg|ORAL
+Metformin|Type 2 diabetes|500|mg|ORAL
+Gliclazide|Type 2 diabetes|80|mg|ORAL
+Levothyroxine|Underactive thyroid|50|ug|ORAL
+Omeprazole|Heartburn|20|mg|ORAL
+Pantoprazole|Heartburn|40|mg|ORAL
+Lansoprazole|Stomach protection|15|mg|ORAL
+Loperamide|Diarrhoea|2|mg|ORAL
+Macrogol|Constipation|13.8|g|ORAL
+Cetirizine|Hay fever|10|mg|ORAL
+Loratadine|Allergy|10|mg|ORAL
+Salbutamol|Asthma|100|ug|INHAL
+Beclometasone|Asthma|200|ug|INHAL
+Fluticasone|Blocked nose|50|ug|NASAL
+Sertraline|Low mood|50|mg|ORAL
+Citalopram|Low mood|20|mg|ORAL
+Mirtazapine|Trouble sleeping|15|mg|ORAL
+Zopiclone|Trouble sleeping|3.75|mg|ORAL
+Donepezil|Memory problems|5|mg|ORAL
+Tamsulosin|Frequent urination|0.4|mg|ORAL
+Colecalciferol|Vitamin D deficiency|1000|IU|ORAL
+Calcium carbonate|Bone health|1.25|g|ORAL
+Cyanocobalamin|Vitamin B12 deficiency|1000|ug|IM
+Ferrous sulfate|Low iron|200|mg|ORAL
+Folic acid|Supplement|5|mg|ORAL
+Hydrocortisone|Skin rash|1|%|TOPICAL
+Clotrimazole|Fungal skin infection|1|%|TOPICAL
+Timolol|Glaucoma|1|gtt|OPHTHALMIC
+Latanoprost|Glaucoma|1|gtt|OPHTHALMIC
+Insulin glargine|Type 2 diabetes|10|IU|SC
+Enoxaparin|Clot prevention|40|mg|SC
+Nitroglycerin|Chest pain|0.4|mg|TD
+Amoxicillin|Chest infection|500|mg|ORAL
+Amoxicillin-clavulanic acid|Urinary tract infection|625|mg|ORAL
+Nitrofurantoin|Urinary tract infection|100|mg|ORAL
+Doxycycline|Chest infection|100|mg|ORAL
+Codeine-paracetamol|Pain|30|mg|ORAL
+Estradiol-norethisterone|Hot flushes|1|mg|ORAL
+Tramadol|Knee pain|50|mg|ORAL

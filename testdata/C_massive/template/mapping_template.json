@@ -1,0 +1,2100 @@
+{
+  "schema": "crucible.mapping_template.v1",
+  "template": "generic_odm/cdash-core",
+  "version": 3,
+  "predecessor": null,
+  "source_profile": "generic_odm",
+  "form_set": [
+    "DM",
+    "VS",
+    "LB",
+    "AE",
+    "CM",
+    "EX",
+    "MH",
+    "DS"
+  ],
+  "rulepack_seed": "C_massive/rulepack (manifest.json)",
+  "note": "Test-set statement of the expected XP-301 mapping (docs/25 §6.1), in the shape of crucible.mapping_template.v1 (docs/20 §11.3).",
+  "structure": {
+    "DM→DM": {
+      "site": {
+        "source": [
+          "DM.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "DM.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "source": [
+          "DM.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event": {
+        "source": [
+          "DM.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "form": "DM",
+      "item_group": "DM",
+      "sequences": [],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "DM.EVENTSEQ",
+          "DM.FORMSEQ",
+          "DM.IGSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      }
+    },
+    "SV→event": {
+      "site": {
+        "source": [
+          "SV.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "SV.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "source": [
+          "SV.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event": {
+        "source": [
+          "SV.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "sequences": [],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "SV.EVENTSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      },
+      "event_date": {
+        "source": [
+          "SV.SVSTDAT"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "parse_date",
+            "rules": [
+              "date-dmon-y-un"
+            ],
+            "partial": "un"
+          }
+        ]
+      },
+      "did_not_occur": "declared by the plan for every scheduled event with no SV row (docs/04 §2.17.3); reason DISC after the subject's last visit, else MISSED"
+    },
+    "VS→VS": {
+      "site": {
+        "source": [
+          "VS.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "VS.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "source": [
+          "VS.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event": {
+        "source": [
+          "VS.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "form": "VS",
+      "item_group": "VS",
+      "sequences": [
+        {
+          "derivation": "assign_sequence",
+          "level": "item_group",
+          "order_by": [
+            "VS.IGSEQ"
+          ],
+          "tie_break": [
+            "order_by",
+            "design_order",
+            "natural_key",
+            "union_tag"
+          ]
+        }
+      ],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "VS.EVENTSEQ",
+          "VS.FORMSEQ",
+          "VS.IGSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      }
+    },
+    "LB→LB": {
+      "site": {
+        "source": [
+          "LB.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "LB.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "source": [
+          "LB.VISIT"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "visit_to_event"
+          }
+        ]
+      },
+      "event": {
+        "source": [
+          "LB.VISIT"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "visit_to_event"
+          }
+        ]
+      },
+      "form": "LB",
+      "item_group": "LB",
+      "sequences": [
+        {
+          "derivation": "assign_sequence",
+          "level": "item_group",
+          "order_by": [
+            "LBDAT"
+          ],
+          "design_order": "LBTESTCD",
+          "order_by_inputs": {
+            "LB": "LB.LBDTM→LBDAT",
+            "LBLOC": "LBLOC.LBDAT"
+          },
+          "partition_shared_by": [
+            "LB",
+            "LBLOC"
+          ],
+          "tie_break": [
+            "order_by",
+            "design_order",
+            "natural_key",
+            "union_tag"
+          ]
+        }
+      ],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "natural_key": [
+        "LB.SUBJID",
+        "LB.VISIT",
+        "LB.LBTESTCD"
+      ],
+      "union_tag": "LB"
+    },
+    "LBLOC→LB": {
+      "site": {
+        "source": [
+          "LBLOC.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "LBLOC.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "source": [
+          "LBLOC.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event": {
+        "source": [
+          "LBLOC.EVENTOID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "form": "LB",
+      "item_group": "LB",
+      "sequences": [
+        {
+          "derivation": "assign_sequence",
+          "level": "item_group",
+          "order_by": [
+            "LBDAT"
+          ],
+          "design_order": "LBTESTCD",
+          "order_by_inputs": {
+            "LB": "LB.LBDTM→LBDAT",
+            "LBLOC": "LBLOC.LBDAT"
+          },
+          "partition_shared_by": [
+            "LB",
+            "LBLOC"
+          ],
+          "tie_break": [
+            "order_by",
+            "design_order",
+            "natural_key",
+            "union_tag"
+          ]
+        }
+      ],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "LBLOC.EVENTSEQ",
+          "LBLOC.FORMSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      },
+      "natural_key": [
+        "LBLOC.RECORDID"
+      ],
+      "union_tag": "LBLOC"
+    },
+    "AE→AE": {
+      "site": {
+        "source": [
+          "AE.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "AE.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "constant": "LOGS"
+      },
+      "event": {
+        "constant": "LOGS"
+      },
+      "form": "AE",
+      "item_group": "AE",
+      "sequences": [
+        {
+          "derivation": "assign_sequence",
+          "level": "form",
+          "order_by": [
+            "AE.FORMSEQ"
+          ],
+          "tie_break": [
+            "order_by",
+            "design_order",
+            "natural_key",
+            "union_tag"
+          ]
+        }
+      ],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "AE.FORMSEQ",
+          "AE.IGSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      },
+      "natural_key": [
+        "AE.SUBJID",
+        "AE.FORMSEQ"
+      ]
+    },
+    "CM→CM": {
+      "site": {
+        "source": [
+          "CM.SITEID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "subject": {
+        "source": [
+          "CM.SUBJID"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          }
+        ]
+      },
+      "event_group": {
+        "constant": "LOGS"
+      },
+      "event": {
+        "constant": "LOGS"
+      },
+      "form": "CM",
+      "item_group": "CM",
+      "sequences": [
+        {
+          "derivation": "assign_sequence",
+          "level": "form",
+          "order_by": [
+            "CM.FORMSEQ"
+          ],
+          "tie_break": [
+            "order_by",
+            "design_order",
+            "natural_key",
+            "union_tag"
+          ]
+        }
+      ],
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "legacy_repeat_key": {
+        "columns": [
+          "CM.FORMSEQ",
+          "CM.IGSEQ"
+        ],
+        "kept_in": [
+          "raw_shadow",
+          "audit_archive_join_key"
+        ],
+        "copied_as_sequence": false
+      },
+      "natural_key": [
+        "CM.SUBJID",
+        "CM.FORMSEQ"
+      ]
+    },
+    "LOGS event": {
+      "when": "the subject has a row in AE or CM",
+      "event_group": {
+        "constant": "LOGS"
+      },
+      "event": {
+        "constant": "LOGS"
+      },
+      "non_repeating_levels": "sequence 1 (docs/21 §0.6 rule 2)",
+      "event_date": null
+    }
+  },
+  "study_bindings": [
+    "visit_to_event"
+  ],
+  "items": [
+    {
+      "entry": "DM.RFICDAT",
+      "source": {
+        "dataset": "DM",
+        "column": "RFICDAT",
+        "match": [
+          "RFICDAT"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "RFICDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "DM.BRTHDAT",
+      "source": {
+        "dataset": "DM",
+        "column": "BRTHDAT",
+        "match": [
+          "BRTHDAT"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "BRTHDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "DM.AGEU",
+      "source": {
+        "dataset": "DM",
+        "column": "AGEU",
+        "match": [
+          "AGEU"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "AGEU"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "DM.SEX",
+      "source": {
+        "dataset": "DM",
+        "column": "SEX",
+        "match": [
+          "SEX"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "SEX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "sex_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "DM.RACE",
+      "source": {
+        "dataset": "DM",
+        "column": "RACE",
+        "match": [
+          "RACE"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "RACE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "race_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "DM.ETHNIC",
+      "source": {
+        "dataset": "DM",
+        "column": "ETHNIC",
+        "match": [
+          "ETHNIC"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "ETHNIC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ethnic_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "DM.COUNTRY",
+      "source": {
+        "dataset": "DM",
+        "column": "COUNTRY",
+        "match": [
+          "COUNTRY"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "COUNTRY"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "DM.ARMCD",
+      "source": {
+        "dataset": "DM",
+        "column": "ARMCD",
+        "match": [
+          "ARMCD"
+        ]
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "ARMCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "VS.VSPERF",
+      "source": {
+        "dataset": "VS",
+        "column": "VSPERF",
+        "match": [
+          "VSPERF"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSPERF"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "VS.SYSBP",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "SYSBP",
+          "SYSBPU"
+        ],
+        "match": [
+          "SYSBP",
+          "VSORRES_SYSBP"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_SYSBP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.SYSBPU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_BP"
+      }
+    },
+    {
+      "entry": "VS.DIABP",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "DIABP",
+          "DIABPU"
+        ],
+        "match": [
+          "DIABP",
+          "VSORRES_DIABP"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_DIABP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.DIABPU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_BP"
+      }
+    },
+    {
+      "entry": "VS.PULSE",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "PULSE",
+          "PULSEU"
+        ],
+        "match": [
+          "PULSE",
+          "VSORRES_PULSE"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_PULSE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.PULSEU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_PULSE"
+      }
+    },
+    {
+      "entry": "VS.TEMP",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "TEMP",
+          "TEMPU"
+        ],
+        "match": [
+          "TEMP",
+          "VSORRES_TEMP"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_TEMP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 1,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.TEMPU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_TEMP"
+      }
+    },
+    {
+      "entry": "VS.WEIGHT",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "WEIGHT",
+          "WEIGHTU"
+        ],
+        "match": [
+          "VSORRES_WEIGHT",
+          "WEIGHT"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_WEIGHT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 1,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        },
+        {
+          "op": "normalize_unit",
+          "units": "units.toml",
+          "analyte": "body_weight",
+          "from": "lb",
+          "to": "kg",
+          "factor": "0.45359237",
+          "scale": 1,
+          "rounding": "HALF_EVEN",
+          "when_unit": "LB",
+          "policy": "P-024 (amendment amd_1)"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.WEIGHTU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_WEIGHT"
+      }
+    },
+    {
+      "entry": "VS.HEIGHT",
+      "source": {
+        "dataset": "VS",
+        "columns": [
+          "HEIGHT",
+          "HEIGHTU"
+        ],
+        "match": [
+          "HEIGHT",
+          "VSORRES_HEIGHT"
+        ]
+      },
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_HEIGHT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 1,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ],
+      "unit": {
+        "source": [
+          "VS.HEIGHTU"
+        ],
+        "ops": [
+          {
+            "op": "trim"
+          },
+          {
+            "op": "map_enum",
+            "table": "vs_unit_to_code"
+          }
+        ],
+        "unit_codelist": "UNIT_HEIGHT"
+      }
+    },
+    {
+      "entry": "LB.LBDTM→LBDAT",
+      "source": {
+        "dataset": "LB",
+        "column": "LBDTM",
+        "match": [
+          "LBDAT",
+          "LBDTM"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBDAT"
+      },
+      "ops": [
+        {
+          "op": "parse_timestamp",
+          "rules": [
+            "sas_datetime_1960"
+          ]
+        },
+        {
+          "op": "cast",
+          "to": "date"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBDTM→LBTIM",
+      "source": {
+        "dataset": "LB",
+        "column": "LBDTM",
+        "match": [
+          "LBDTM",
+          "LBTIM"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBTIM"
+      },
+      "ops": [
+        {
+          "op": "parse_timestamp",
+          "rules": [
+            "sas_datetime_1960"
+          ]
+        },
+        {
+          "op": "cast",
+          "to": "time",
+          "format": "HH:mm"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBTESTCD",
+      "source": {
+        "dataset": "LB",
+        "column": "LBTESTCD",
+        "match": [
+          "LBTESTCD"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBTESTCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBORRES",
+      "source": {
+        "dataset": "LB",
+        "column": "LBORRES",
+        "match": [
+          "LBORRES"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORRES"
+      },
+      "ops": [
+        {
+          "op": "null_map",
+          "sentinels": "sentinels.toml"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBORRESU",
+      "source": {
+        "dataset": "LB",
+        "column": "LBORRESU",
+        "match": [
+          "LBORRESU"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORRESU"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "lb_unit_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBORNRLO",
+      "source": {
+        "dataset": "LB",
+        "column": "LBORNRLO",
+        "match": [
+          "LBORNRLO"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORNRLO"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBORNRHI",
+      "source": {
+        "dataset": "LB",
+        "column": "LBORNRHI",
+        "match": [
+          "LBORNRHI"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORNRHI"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBNRIND",
+      "source": {
+        "dataset": "LB",
+        "column": "LBNRIND",
+        "match": [
+          "LBNRIND"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBNRIND"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBDAT",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBDAT",
+        "match": [
+          "LBDAT"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-iso",
+            "date-dmy"
+          ],
+          "policy": "per_site (P-017)"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBTESTCD",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBTESTCD",
+        "match": [
+          "LBTESTCD"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBTESTCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBORRES",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBORRES",
+        "match": [
+          "LBORRES"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORRES"
+      },
+      "ops": [
+        {
+          "op": "null_map",
+          "sentinels": "sentinels.toml"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBORRESU",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBORRESU",
+        "match": [
+          "LBORRESU"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORRESU"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "lb_unit_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBORNRLO",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBORNRLO",
+        "match": [
+          "LBORNRLO"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORNRLO"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBORNRHI",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBORNRHI",
+        "match": [
+          "LBORNRHI"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBORNRHI"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBNRIND",
+      "source": {
+        "dataset": "LBLOC",
+        "column": "LBNRIND",
+        "match": [
+          "LBNRIND"
+        ]
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBNRIND"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AESPID",
+      "source": {
+        "dataset": "AE",
+        "column": "AESPID",
+        "match": [
+          "AESPID"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AESPID"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AETERM",
+      "source": {
+        "dataset": "AE",
+        "column": "AETERM",
+        "match": [
+          "AETERM"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AETERM"
+      },
+      "ops": [
+        {
+          "op": "cast",
+          "to": "text",
+          "hyphens": "to_hyphen_minus"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AESTDAT",
+      "source": {
+        "dataset": "AE",
+        "column": "AESTDAT",
+        "match": [
+          "AESTDAT"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AESTDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AEENDAT",
+      "source": {
+        "dataset": "AE",
+        "column": "AEENDAT",
+        "match": [
+          "AEENDAT"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEENDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AEONGO",
+      "source": {
+        "dataset": "AE",
+        "column": "AEONGO",
+        "match": [
+          "AEONGO"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEONGO"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "checkbox_yn",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AESEV",
+      "source": {
+        "dataset": "AE",
+        "column": "AESEV",
+        "match": [
+          "AESEV"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AESEV"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "aesev_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AESER",
+      "source": {
+        "dataset": "AE",
+        "column": "AESER",
+        "match": [
+          "AESER"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AESER"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AEREL",
+      "source": {
+        "dataset": "AE",
+        "column": "AEREL",
+        "match": [
+          "AEREL"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEREL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AEACN",
+      "source": {
+        "dataset": "AE",
+        "column": "AEACN",
+        "match": [
+          "AEACN"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEACN"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "AE.AEOUT",
+      "source": {
+        "dataset": "AE",
+        "column": "AEOUT",
+        "match": [
+          "AEOUT"
+        ]
+      },
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEOUT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMTRT",
+      "source": {
+        "dataset": "CM",
+        "column": "CMTRT",
+        "match": [
+          "CMTRT"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMTRT"
+      },
+      "ops": [
+        {
+          "op": "cast",
+          "to": "text",
+          "hyphens": "to_hyphen_minus"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMINDC",
+      "source": {
+        "dataset": "CM",
+        "column": "CMINDC",
+        "match": [
+          "CMINDC"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMINDC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMDOSE",
+      "source": {
+        "dataset": "CM",
+        "column": "CMDOSE",
+        "match": [
+          "CMDOSE"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMDOSE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMDOSU",
+      "source": {
+        "dataset": "CM",
+        "column": "CMDOSU",
+        "match": [
+          "CMDOSU"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMDOSU"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "cm_dose_unit_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMDOSFRQ",
+      "source": {
+        "dataset": "CM",
+        "column": "CMDOSFRQ",
+        "match": [
+          "CMDOSFRQ"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMDOSFRQ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "cm_frequency_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMROUTE",
+      "source": {
+        "dataset": "CM",
+        "column": "CMROUTE",
+        "match": [
+          "CMROUTE"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMROUTE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "route_to_code",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMSTDAT",
+      "source": {
+        "dataset": "CM",
+        "column": "CMSTDAT",
+        "match": [
+          "CMSTDAT"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMSTDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMENDAT",
+      "source": {
+        "dataset": "CM",
+        "column": "CMENDAT",
+        "match": [
+          "CMENDAT"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMENDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dmon-y-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "entry": "CM.CMONGO",
+      "source": {
+        "dataset": "CM",
+        "column": "CMONGO",
+        "match": [
+          "CMONGO"
+        ]
+      },
+      "target": {
+        "form": "CM",
+        "item_group": "CM",
+        "item": "CMONGO"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "checkbox_yn",
+          "on_missing": "error"
+        }
+      ]
+    },
+    {
+      "entry": "LB.LBSRC",
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBSRC"
+      },
+      "union_tag": "LB",
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "CENTRAL"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "LBLOC.LBSRC",
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "LB",
+        "item_group": "LB",
+        "item": "LBSRC"
+      },
+      "union_tag": "LBLOC",
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "LOCAL"
+          }
+        }
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "form": "LB",
+      "sources": [
+        "LB",
+        "LBLOC"
+      ],
+      "union_tag": {
+        "LB": "LB",
+        "LBLOC": "LBLOC"
+      }
+    }
+  ],
+  "codelist_maps": [
+    {
+      "item": "AE.AEONGO",
+      "source": "AE.AEONGO",
+      "table": "checkbox_yn"
+    },
+    {
+      "item": "AE.AESEV",
+      "source": "AE.AESEV",
+      "table": "aesev_to_code"
+    },
+    {
+      "item": "CM.CMDOSFRQ",
+      "source": "CM.CMDOSFRQ",
+      "table": "cm_frequency_to_code"
+    },
+    {
+      "item": "CM.CMDOSU",
+      "source": "CM.CMDOSU",
+      "table": "cm_dose_unit_to_code"
+    },
+    {
+      "item": "CM.CMONGO",
+      "source": "CM.CMONGO",
+      "table": "checkbox_yn"
+    },
+    {
+      "item": "CM.CMROUTE",
+      "source": "CM.CMROUTE",
+      "table": "route_to_code"
+    },
+    {
+      "item": "DM.ETHNIC",
+      "source": "DM.ETHNIC",
+      "table": "ethnic_to_code"
+    },
+    {
+      "item": "DM.RACE",
+      "source": "DM.RACE",
+      "table": "race_to_code"
+    },
+    {
+      "item": "DM.SEX",
+      "source": "DM.SEX",
+      "table": "sex_to_code"
+    },
+    {
+      "item": "LB.LBORRESU",
+      "source": "LB.LBORRESU",
+      "table": "lb_unit_to_code"
+    },
+    {
+      "item": "LB.LBORRESU",
+      "source": "LBLOC.LBORRESU",
+      "table": "lb_unit_to_code"
+    }
+  ],
+  "enums": {
+    "aesev_to_code": {
+      "MILD": "MILD",
+      "MOD": "MOD",
+      "Mild": "MILD",
+      "Moderate": "MOD",
+      "SEV": "SEV",
+      "Severe": "SEV"
+    },
+    "checkbox_yn": {
+      "N": "false",
+      "Y": "true"
+    },
+    "cm_dose_unit_to_code": {
+      "%": "PCT",
+      "% (v/v)": "PCTVV",
+      "CAPSULE": "CAP",
+      "IN": "IN",
+      "IU": "IU",
+      "PUFF": "PUFF",
+      "SPRAY": "SPRAY",
+      "TABLET": "TAB",
+      "Tbsp": "TBSP",
+      "VIAL": "VIAL",
+      "cm": "CM",
+      "g": "G",
+      "gtt": "GTT",
+      "mEq": "MEQ",
+      "mL": "ML",
+      "mg": "MG",
+      "ng": "NG",
+      "oz": "OZ",
+      "tsp": "TSP",
+      "ug": "UG"
+    },
+    "cm_frequency_to_code": {
+      "BID": "BID",
+      "EVERY MORNING": "QAM",
+      "EVERY NIGHT": "QPM",
+      "ONCE": "ONCE",
+      "OTHER": "OTH",
+      "PRN": "PRN",
+      "Q3H": "Q3H",
+      "Q4H": "Q4H",
+      "Q4S": "Q4S",
+      "Q6H": "Q6H",
+      "QD": "QD",
+      "QID": "QID",
+      "QM": "QM",
+      "QOD": "QOD",
+      "QS": "QS",
+      "TID": "TID",
+      "TIS": "TIS",
+      "TWICE": "TWICE"
+    },
+    "ethnic_to_code": {
+      "HISP": "HISP",
+      "Hispanic or Latino": "HISP",
+      "NOTHISP": "NOTHISP",
+      "NOTREP": "NOTREP",
+      "Not Hispanic or Latino": "NOTHISP",
+      "Not Reported": "NOTREP",
+      "UNK": "UNK",
+      "Unknown": "UNK"
+    },
+    "lb_unit_to_code": {
+      "%": "PCT",
+      "10^3/uL": "E3_UL",
+      "10^6/uL": "E6_UL",
+      "IU/L": "U_L",
+      "MILL/uL": "E6_UL",
+      "THOU/uL": "E3_UL",
+      "U/L": "U_L",
+      "fL": "FL",
+      "fl": "FL",
+      "g/dL": "G_DL",
+      "g/dl": "G_DL",
+      "mEq/L": "MEQ_L",
+      "meq/L": "MEQ_L",
+      "mg/dL": "MG_DL",
+      "mg/dl": "MG_DL",
+      "pg": "PG",
+      "pg/mL": "PG_ML",
+      "pg/ml": "PG_ML",
+      "uIU/mL": "UIU_ML",
+      "uIU/ml": "UIU_ML"
+    },
+    "race_to_code": {
+      "AIAN": "AIAN",
+      "ASIAN": "ASIAN",
+      "American Indian or Alaska Native": "AIAN",
+      "Asian": "ASIAN",
+      "BLACK": "BLACK",
+      "Black or African American": "BLACK",
+      "NHPI": "NHPI",
+      "NOTREP": "NOTREP",
+      "Native Hawaiian or Other Pacific Islander": "NHPI",
+      "Not Reported": "NOTREP",
+      "UNK": "UNK",
+      "Unknown": "UNK",
+      "WHITE": "WHITE",
+      "White": "WHITE"
+    },
+    "route_to_code": {
+      "AURICULAR (OTIC)": "OTIC",
+      "INTRAMUSCULAR": "IM",
+      "INTRAVENOUS": "IV",
+      "NASAL": "NASAL",
+      "OPHTHALMIC": "OPHTHALMIC",
+      "ORAL": "ORAL",
+      "RECTAL": "RECTAL",
+      "RESPIRATORY (INHALATION)": "INHAL",
+      "SUBCUTANEOUS": "SC",
+      "SUBLINGUAL": "SL",
+      "TOPICAL": "TOPICAL",
+      "TRANSDERMAL": "TD",
+      "VAGINAL": "VAGINAL"
+    },
+    "sex_to_code": {
+      "F": "F",
+      "Female": "F",
+      "M": "M",
+      "Male": "M",
+      "U": "U",
+      "Unknown": "U"
+    },
+    "visit_to_event": {
+      "BASELINE": "BL",
+      "END OF TREATMENT": "EOT",
+      "FOLLOW-UP": "FU",
+      "SCREENING": "SCR",
+      "WEEK 12": "WK12",
+      "WEEK 16": "WK16",
+      "WEEK 2": "WK02",
+      "WEEK 20": "WK20",
+      "WEEK 24": "WK24",
+      "WEEK 4": "WK04",
+      "WEEK 8": "WK08"
+    },
+    "vs_unit_to_code": {
+      "C": "C",
+      "F": "F",
+      "beats/min": "BPM",
+      "cm": "CM",
+      "kg": "KG",
+      "mmHg": "MMHG"
+    }
+  },
+  "approved_exclusions": [
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "AGE"
+      },
+      "reason_code": "INTENTIONAL_DROP",
+      "triage": "REDUNDANT",
+      "function": "age in completed years at the SCR event date (SV.SVSTDAT) from DM.BRTHDAT",
+      "loss_register_text": "Legacy age is a function of the birth date and the Screening date; Vault sets AGE by rule R01."
+    }
+  ],
+  "design_additions_seen": [],
+  "study_entries": [
+    {
+      "entry": "DM.ETHOTH",
+      "requires_design_change": "DC-C-01",
+      "source": {
+        "dataset": "DM",
+        "column": "ETHOTH",
+        "item_oid": "ETHNIC_OTHER_TEXT"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "ETHOTH"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ],
+      "note": "study-level entry bound at GATE 2 after DC-C-01 is applied (casebook version 2); not part of the template, which never adds items (H-226, H-249)"
+    }
+  ],
+  "evidence": []
+}

@@ -1,0 +1,31 @@
+{
+  "variant": "changed_after_freeze",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "source/CM.xpt",
+      "sha256": "851f2e8cc16176126074e61e5290114a64f23e3e6a9f6ff462b64f48f006adee",
+      "bytes": 37520,
+      "base_sha256": "55813680de59e51ffcfa0bf9875d6cf6a6f8318ca7292e23244cc29a8c913562"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-37",
+  "change": "one byte of source/CM.xpt changed after the source freeze",
+  "source_freeze_ref": {
+    "path": "source/CM.xpt",
+    "sha256": "55813680de59e51ffcfa0bf9875d6cf6a6f8318ca7292e23244cc29a8c913562"
+  },
+  "detail": {
+    "offset": 3783,
+    "old_byte": "54",
+    "new_byte": "58",
+    "xpt_row": 1,
+    "column": "CMINDC"
+  },
+  "expected": {
+    "gate": "GATE 5.1",
+    "after": "SOURCE_FINGERPRINT_CHECKED",
+    "reason_code": "EXTRACT_MISMATCH"
+  }
+}

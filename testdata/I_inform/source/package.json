@@ -1,0 +1,16 @@
+{
+  "format": "crucible.inform_like_export.v1",
+  "source_profile": "inform",
+  "study": "XP-INFORM-SYN-01",
+  "odm": "odm.xml",
+  "tables": {
+    "AE": "data/AE.csv",
+    "DM": "data/DM.csv",
+    "VS": "data/VS.csv"
+  },
+  "dictionary": "dictionary.csv",
+  "codelists": "codelists.csv",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "citations": "CITATIONS.json"
+}

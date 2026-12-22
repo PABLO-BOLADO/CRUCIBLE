@@ -1,0 +1,63 @@
+{
+  "schema": "crucible.rulepack_seed.v1 (A_control excerpt, CRUCIBLE's own layout)",
+  "profile": "generic_odm",
+  "date_rules": [
+    {
+      "id": "date-dd-mon-yyyy-un",
+      "detect": "^(\\d{2}|UN) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|UNK) \\d{4}$",
+      "order": "dmy",
+      "months": [
+        "JAN",
+        "FEB",
+        "MAR",
+        "APR",
+        "MAY",
+        "JUN",
+        "JUL",
+        "AUG",
+        "SEP",
+        "OCT",
+        "NOV",
+        "DEC"
+      ],
+      "unknown_tokens": {
+        "day": [
+          "UN"
+        ],
+        "month": [
+          "UNK"
+        ]
+      }
+    }
+  ],
+  "sentinels": [
+    {
+      "column": "LB.LBORRESU",
+      "values": [
+        "NO UNITS"
+      ],
+      "to": "null",
+      "policy": "A-D03"
+    }
+  ],
+  "units": {
+    "body_weight": {
+      "canonical": "KG",
+      "scale": 1,
+      "rounding": "HALF_EVEN",
+      "from": {
+        "kg": "1",
+        "LB": "0.45359237"
+      }
+    },
+    "body_height": {
+      "canonical": "CM",
+      "scale": 1,
+      "rounding": "HALF_EVEN",
+      "from": {
+        "cm": "1",
+        "IN": "2.54"
+      }
+    }
+  }
+}

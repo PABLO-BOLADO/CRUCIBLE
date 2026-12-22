@@ -1,0 +1,6 @@
+{
+  "description": "BP-32: the target rejects the VS form of XP301-002-8004 at WK08 (first production run only: loads 1 and 2, not the corrective load 3)",
+  "reject": [
+    "002|XP301-002-8004|WK08|1|WK08|VS|1"
+  ]
+}

@@ -1,0 +1,9 @@
+# SAS datetime: seconds since 1960-01-01T00:00:00 (docs/13 §3.3); LB.LBDTM of the central-lab transfer
+id          = "sas_datetime_1960"
+version     = 1
+class       = "timestamp"
+priority    = 50
+detect      = { kind = "sas_numeric", formats = ["DATETIME", "E8601DT"] }
+parse       = { kind = "sas_datetime", epoch = "1960-01-01T00:00:00" }
+locale      = "none"
+shape_total = true

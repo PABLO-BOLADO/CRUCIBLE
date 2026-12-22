@@ -1,0 +1,88 @@
+{
+  "set": "R_ist",
+  "generator": {
+    "package": "crucible_testdata",
+    "version": "1.0.0",
+    "lock_sha256": "269886a3b7af5408d401dd6380fea44f99479657975cb47292890e1846e392ad"
+  },
+  "seed": 19911,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 102,
+      "sha256": "b42fa8e3644f99bb2196a3e97060528654e120c28aea13c14fc0f4ef99843158"
+    },
+    {
+      "path": "EXPECTED.json",
+      "bytes": 5307,
+      "sha256": "581c93a13561e381f42ca577097fed76931b83ef863bc84ae95650feab65bbcf"
+    },
+    {
+      "path": "MAPPING.md",
+      "bytes": 12944,
+      "sha256": "395c2b274608787994fb2792178603fce94df70f408aa52fe9f6dd9b1a26fca7"
+    },
+    {
+      "path": "README",
+      "bytes": 7452,
+      "sha256": "246b39f5039413d8dec7406bf47d7cc8559f0fc08c3d8c364f85acd5e80e7fd2"
+    },
+    {
+      "path": "UPSTREAM.lock.json",
+      "bytes": 2037,
+      "sha256": "62abf074003fb79745eb65cbfc4cc65af9e9038ff2d4797d94a578ce6bab9bd2"
+    },
+    {
+      "path": "seed.json",
+      "bytes": 161,
+      "sha256": "647d848c70060414364fe583b8ada3d110649a276b109daeee8f56425492adf2"
+    },
+    {
+      "path": "source/CITATIONS.json",
+      "bytes": 4861,
+      "sha256": "57cd0a50604599cb0283f509e7b5a5c28689fa53f43bdafebbb82cffbaf6ec14"
+    },
+    {
+      "path": "source/odm.xml",
+      "bytes": 19883037,
+      "sha256": "34b95553b2d4404abcb1c53ba0ef2b9ff251dae1f4ad12e1006c11bd32cdd871"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 316,
+      "sha256": "8f2272eabffda19a25430c570e758f4431c180c4a746f16c791e2a8956d77d0f"
+    }
+  ],
+  "upstream": {
+    "source": "https://doi.org/10.7488/ds/104",
+    "doi": "10.7488/ds/104",
+    "licence": "ODC-By",
+    "files": [
+      {
+        "name": "corrected",
+        "url": "https://datashare.ed.ac.uk/bitstreams/eca52b56-6d1b-47b3-814a-0b7089f8c870/download",
+        "bytes": 4798288,
+        "sha256": "a350aed2329bbcde23c05caaa96b9275b44b017adecc2fd02231d590454695d5"
+      },
+      {
+        "name": "original",
+        "url": "https://datashare.ed.ac.uk/bitstreams/446b7697-5025-46df-ab3b-bc3933e4bc70/download",
+        "bytes": 4827869,
+        "sha256": "ea525e3ba13061d1a955c1956c100a3cfe16b4f4b522ecad4dd15ea6cdb80af7"
+      },
+      {
+        "name": "variables",
+        "url": "https://datashare.ed.ac.uk/bitstreams/069dc665-f3c8-4c95-8ec0-bf6736e0c8ac/download",
+        "bytes": 6129,
+        "sha256": "bab564a5e44328d4c8c1cce534d029366d2847c79548d8a5de5f00f2d1bbcf8c"
+      },
+      {
+        "name": "commentary",
+        "url": "https://datashare.ed.ac.uk/bitstreams/9d574180-587d-420b-bfd9-20f6b2295493/download",
+        "bytes": 27136,
+        "sha256": "fb52365a245cada069fd9032d0599f923572998a1b3223df4c99f10577dbcaf4"
+      }
+    ]
+  }
+}

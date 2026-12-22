@@ -1,0 +1,6 @@
+{
+  "set": "I_inform",
+  "master_seed": 23261,
+  "derivation": "first 8 bytes (big-endian) of SHA-256('<master>:<set>:<stream>')",
+  "generator_version": "1.0.0"
+}

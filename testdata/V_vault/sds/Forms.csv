@@ -1,0 +1,9 @@
+order,form,label,repeating,item_groups
+1,DM,Demographics,N,DM
+2,VS,Vital Signs,N,VS
+3,LB,Laboratory,N,LB
+4,AE,Adverse Events,Y,AE
+5,CM,Concomitant Medications,Y,CM
+6,EX,Exposure,Y,EX
+7,MH,Medical History,Y,MH
+8,DS,Disposition,N,DS

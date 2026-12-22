@@ -1,0 +1,60 @@
+V_ist - the Vault EDC target design of the International Stroke Trial (IST-1)
+====================================================================================
+
+A target study design of its own for the real IST-1 data packaged as R_ist (a Medidata Rave ODM export). It replaces,
+for R_ist only, the XP-301 design of V_vault. Normative text: docs/25-test-datasets.md section 2B.
+Generator: testdata/gen/crucible_testdata/sets/v_ist.py (python -m crucible_testdata V_ist).
+
+What it is
+----------
+  * study IST-1, casebook version 1: "International Stroke Trial (IST-1): Vault EDC target design (test data on the public IST-1 dataset)".
+  * 4 event groups, one event each, in the order of the R_ist ODM: RAND "Randomisation" (forms DM, RAND, ALLOC),
+    D14 "Day 14 / discharge" (TRT14, EVT14, DX14, DISCH), M6 "Six-month follow-up" (FU6), ANL "Analysis variables"
+    (DERIV, a non-visit form for the derived and analysis-only variables). No event repeats. has_date is false for
+    all four: the source carries no calendar date, only the year-month of randomisation (item ALLOC.RDATE) and day
+    offsets from randomisation (items).
+  * 9 forms named like the R_ist forms, one item group per form named like the form, 112 items:
+    one item per ItemDef of the R_ist ODM, none is dropped (HOSPNUM, COUNTRY and CNTRYNUM stay items of DM). Item
+    names are the R_ist item names without the form prefix (source DM.SEX -> item SEX of form DM). Types: codelist 57, date 1, float 3, integer 26, text 7, unit 18.
+  * 8 codelists, one per R_ist ODM CodeList (YN, YNC, SEX, CONSC, STYPE, RXHEP, PLACE, DCAUSE),
+    with the codes the ODM declares and Vault-style labels; pilot codes are kept (RXHEP H "Medium dose (pilot coding)").
+    Source kind "study": they are IST's own codelists, not CDISC CT.
+  * 4 unit codelists (UNIT_AGE years, UNIT_HOURS hours, UNIT_BP mmHg, UNIT_DAYS days) used by
+    AGE, RDELAY, RSBP, ONDRUG, TD and every "days elapsed from randomisation" item.
+  * 2 rules in the design and in sds/Rules.csv: two edit checks that vaultsim evaluates (range_by_unit
+    on RSBP and AGE). The wide ranges are checked against the R_ist data: no rule opens a query on it. The XP-301
+    derivations (age, BMI) have no counterpart here.
+  * 25 sites, one per R_ist LocationOID SITE.<HOSPNUM>; the site id is the hospital number ("77"), the
+    template strips the SITE. prefix. Names "IST hospital <HOSPNUM>"; country ISO 3166-1 alpha-3 from the IST
+    country code (ARG, AUS, AUT, BRA, CAN, CHE, CHL, CZE, DNK, ESP, GBR, GRC, HKG, IND, ITA, LKA, NLD, NOR, POL, PRT, SGP, SVN, SWE, USA, ZAF); tz = IANA zone of the capital.
+  * vault.db: the vaultsim vault of study IST-1 with 25 sites and ZERO casebooks (a new Vault study that
+    receives the migration).
+
+Decisions that deviate from a straight reading of the ODM (each is checked against the data)
+-------------------------------------------------------------------------------------------
+  * YN has a third code U "Unknown": IST carries U in 31 of its Y/N columns in the full file (for example DASPLT, FOAC, FDEAD),
+    17 of them in the committed subset; the ODM CodeList only declares Y and N. Without U the design would reject real values. YNC keeps Y, N, C.
+  * DERIV.NCCODE: ODM integer, designed as text: the data carries non-numeric values ['11A', '14F']
+  * Units: TD ("time of death or censoring in days") is also a days item.
+
+Findings that stay in the data (not hidden by the design)
+---------------------------------------------------------
+  * RDATE is the year-month only: a date item with the day allowed to be unknown (allow_unknown "day"); a value
+    reads 1993-03-UN.
+  * TRT14.DHH14 (conditional, pilot coding) has no value in the committed subset: it is a design item with no source column
+    in the extract; the template keeps its entry for the full file.
+  * Codes of the committed data outside a codelist after the decisions above: none.
+
+Provenance and attribution (required)
+-------------------------------------
+The design is derived from the metadata of R_ist (source/odm.xml, sha256 34b95553b2d4404abcb1c53ba0ef2b9ff251dae1f4ad12e1006c11bd32cdd871) and measured on its data.
+Contains the International Stroke Trial database (IST-1), version 2: Sandercock PAG, Niewada M, Czlonkowska A,
+et al. (International Stroke Trial Collaborative Group), University of Edinburgh, Edinburgh DataShare,
+doi:10.7488/ds/104, made available under the Open Data Commons Attribution License (ODC-By) v1.0
+(https://opendatacommons.org/licenses/by/1-0/). Keep this notice with any redistribution of the design or of
+the sites list. See testdata/R_ist/README for the full provenance of the data.
+
+Files
+-----
+README, cde.json, sds/{Study,Schedule,Forms,ItemGroups,Items,Codelists,UnitCodelists,Rules}.csv, sites.csv, vault.db,
+variants/no_sds/cde.json, seed.json (master 2503), EXPECTED.json (facts only), MANIFEST.json.

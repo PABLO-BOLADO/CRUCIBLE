@@ -1,0 +1,2411 @@
+{
+ "base_casebook_version": 3,
+ "change_id": "DC-N_nhanes-03",
+ "codelist_extensions": [],
+ "items": [
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 174,
+    "max_length": 6,
+    "non_empty": 481,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDDRGID",
+    "item_group": "CM",
+    "label": "Generic drug code",
+    "length": 6,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDDRGID",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 55,
+    "max_length": 5,
+    "non_empty": 481,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDDAYS",
+    "item_group": "CM",
+    "label": "Number of days taken medicine",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDDAYS",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 119,
+    "max_length": 7,
+    "non_empty": 481,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDRSC1",
+    "item_group": "CM",
+    "label": "ICD-10-CM code 1",
+    "length": 7,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDRSC1",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 29,
+    "max_length": 6,
+    "non_empty": 40,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDRSC2",
+    "item_group": "CM",
+    "label": "ICD-10-CM code 2",
+    "length": 6,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDRSC2",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 11,
+    "max_length": 6,
+    "non_empty": 12,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDRSC3",
+    "item_group": "CM",
+    "label": "ICD-10-CM code 3",
+    "length": 6,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDRSC3",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 13,
+    "max_length": 2,
+    "non_empty": 484,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CM",
+    "item": "RXDCOUNT",
+    "item_group": "CM",
+    "label": "Number of prescription medicines taken",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "CM.CMINDC",
+     "rejected_because": "type"
+    },
+    {
+     "item": "CM.CMDOSE",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RXDCOUNT",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 5,
+    "max_length": 2,
+    "non_empty": 7,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "RIDAGEMN",
+    "item_group": "DM",
+    "label": "Age in months at screening - 0 to 24 mos",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RIDAGEMN",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 6,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "RIDRETH3",
+    "item_group": "DM",
+    "label": "Race/Hispanic origin w/ NH Asian",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RIDRETH3",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 74,
+    "max_length": 3,
+    "non_empty": 97,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "RIDEXAGM",
+    "item_group": "DM",
+    "label": "Age in months at exam - 0 to 19 years",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RIDEXAGM",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 211,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMQMILIZ",
+    "item_group": "DM",
+    "label": "Served active duty in US Armed Forces",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMQMILIZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 21,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMQADFC",
+    "item_group": "DM",
+    "label": "Served in a foreign country",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMQADFC",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDBORN4",
+    "item_group": "DM",
+    "label": "Country of birth",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDBORN4",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDCITZN",
+    "item_group": "DM",
+    "label": "Citizenship status",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDCITZN",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 11,
+    "max_length": 2,
+    "non_empty": 72,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDYRSUS",
+    "item_group": "DM",
+    "label": "Length of time in US",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDYRSUS",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 15,
+    "max_length": 2,
+    "non_empty": 67,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDEDUC3",
+    "item_group": "DM",
+    "label": "Education level - Children/Youth 6-19",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDEDUC3",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 6,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDEDUC2",
+    "item_group": "DM",
+    "label": "Education level - Adults 20+",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDEDUC2",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 6,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDMARTL",
+    "item_group": "DM",
+    "label": "Marital status",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDMARTL",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 45,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "RIDEXPRG",
+    "item_group": "DM",
+    "label": "Pregnancy status at exam",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RIDEXPRG",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 7,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHHSIZ",
+    "item_group": "DM",
+    "label": "Total number of people in the Household",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHHSIZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 7,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDFMSIZ",
+    "item_group": "DM",
+    "label": "Total number of people in the Family",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDFMSIZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHHSZA",
+    "item_group": "DM",
+    "label": "# of children 5 years or younger in HH",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHHSZA",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHHSZB",
+    "item_group": "DM",
+    "label": "# of children 6-17 years old in HH",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHHSZB",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHHSZE",
+    "item_group": "DM",
+    "label": "# of adults 60 years or older in HH",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHHSZE",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHRGND",
+    "item_group": "DM",
+    "label": "HH ref person's gender",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHRGND",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHRAGZ",
+    "item_group": "DM",
+    "label": "HH ref person's age in years",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHRAGZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHREDZ",
+    "item_group": "DM",
+    "label": "HH ref person's education level",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHREDZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 296,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHRMAZ",
+    "item_group": "DM",
+    "label": "HH ref person's marital status",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHRMAZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 159,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "DMDHSEDZ",
+    "item_group": "DM",
+    "label": "HH ref person's spouse's education level",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "DMDHSEDZ",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 16,
+    "max_length": 2,
+    "non_empty": 282,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "INDHHIN2",
+    "item_group": "DM",
+    "label": "Annual household income",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "INDHHIN2",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 16,
+    "max_length": 2,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "INDFMIN2",
+    "item_group": "DM",
+    "label": "Annual family income",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "INDFMIN2",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 158,
+    "max_length": 4,
+    "non_empty": 261,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DM",
+    "item": "INDFMPIR",
+    "item_group": "DM",
+    "label": "Ratio of family income to poverty",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.RFICDAT",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "DM.AGE",
+     "rejected_because": "type"
+    },
+    {
+     "item": "DM.SEX",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "INDFMPIR",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 20,
+    "max_length": 3,
+    "non_empty": 41,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXCHR",
+    "item_group": "VS",
+    "label": "60 sec HR (30 sec HR * 2)",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXCHR",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 246,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPAARM",
+    "item_group": "VS",
+    "label": "Arm selected",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPAARM",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 245,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPACSZ",
+    "item_group": "VS",
+    "label": "Coded cuff size",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPACSZ",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXPULS",
+    "item_group": "VS",
+    "label": "Pulse regular or irregular?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXPULS",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 242,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXPTY",
+    "item_group": "VS",
+    "label": "Pulse type",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXPTY",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 12,
+    "max_length": 3,
+    "non_empty": 242,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXML1",
+    "item_group": "VS",
+    "label": "MIL: maximum inflation levels (mm Hg)",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXML1",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 44,
+    "max_length": 3,
+    "non_empty": 234,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXSY2",
+    "item_group": "VS",
+    "label": "Systolic: Blood pres (2nd rdg) mm Hg",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXSY2",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 37,
+    "max_length": 3,
+    "non_empty": 234,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXDI2",
+    "item_group": "VS",
+    "label": "Diastolic: Blood pres (2nd rdg) mm Hg",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXDI2",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 43,
+    "max_length": 3,
+    "non_empty": 235,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXSY3",
+    "item_group": "VS",
+    "label": "Systolic: Blood pres (3rd rdg) mm Hg",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXSY3",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 37,
+    "max_length": 3,
+    "non_empty": 235,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXDI3",
+    "item_group": "VS",
+    "label": "Diastolic: Blood pres (3rd rdg) mm Hg",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXDI3",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 18,
+    "max_length": 3,
+    "non_empty": 21,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXSY4",
+    "item_group": "VS",
+    "label": "Systolic: Blood pres (4th rdg) mm Hg",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXSY4",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 13,
+    "max_length": 2,
+    "non_empty": 21,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BPXDI4",
+    "item_group": "VS",
+    "label": "Diastolic: Blood pres (4th rdg) mm Hg",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BPXDI4",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 22,
+    "max_length": 5,
+    "non_empty": 22,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXRECUM",
+    "item_group": "VS",
+    "label": "Recumbent Length (cm)",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXRECUM",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 177,
+    "max_length": 4,
+    "non_empty": 289,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXBMI",
+    "item_group": "VS",
+    "label": "Body Mass Index (kg/m**2)",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXBMI",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 115,
+    "max_length": 4,
+    "non_empty": 249,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXLEG",
+    "item_group": "VS",
+    "label": "Upper Leg Length (cm)",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXLEG",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 126,
+    "max_length": 4,
+    "non_empty": 290,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXARML",
+    "item_group": "VS",
+    "label": "Upper Arm Length (cm)",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXARML",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 171,
+    "max_length": 4,
+    "non_empty": 290,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXARMC",
+    "item_group": "VS",
+    "label": "Arm Circumference (cm)",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXARMC",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 229,
+    "max_length": 5,
+    "non_empty": 281,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXWAIST",
+    "item_group": "VS",
+    "label": "Waist Circumference (cm)",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXWAIST",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 180,
+    "max_length": 5,
+    "non_empty": 226,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VS",
+    "item": "BMXHIP",
+    "item_group": "VS",
+    "label": "Hip Circumference (cm)",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-03"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.VSPERF",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "VS.VSORRES_SYSBP",
+     "rejected_because": "type"
+    },
+    {
+     "item": "VS.VSORRES_DIABP",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "BMXHIP",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  }
+ ],
+ "new_forms": [],
+ "schema": "crucible.design_change.v1",
+ "source_dataset": "CM",
+ "study": "XP-301"
+}

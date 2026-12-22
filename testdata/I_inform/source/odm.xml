@@ -1,0 +1,2223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" ODMVersion="1.3.2" FileType="Snapshot" Granularity="All" FileOID="ODM.I_INFORM.SYNTHETIC" CreationDateTime="2026-01-01T00:00:00Z" SourceSystem="ORACLE-INFORM" SourceSystemVersion="6.x-SYNTHETIC">
+  <AdminData>
+    <User OID="site201.crc1">
+      <LoginName>site201.crc1</LoginName>
+      <DisplayName>site201.crc1</DisplayName>
+      <LocationRef LocationOID="SITE.201"/>
+    </User>
+    <User OID="site201.pi">
+      <LoginName>site201.pi</LoginName>
+      <DisplayName>site201.pi</DisplayName>
+      <LocationRef LocationOID="SITE.201"/>
+    </User>
+    <User OID="site202.crc1">
+      <LoginName>site202.crc1</LoginName>
+      <DisplayName>site202.crc1</DisplayName>
+      <LocationRef LocationOID="SITE.202"/>
+    </User>
+    <User OID="site202.pi">
+      <LoginName>site202.pi</LoginName>
+      <DisplayName>site202.pi</DisplayName>
+      <LocationRef LocationOID="SITE.202"/>
+    </User>
+    <Location OID="SITE.201" Name="Synthetic InForm site 201" LocationType="Site">
+      <MetaDataVersionRef StudyOID="XP-INFORM-SYN-01" MetaDataVersionOID="MDV.1" EffectiveDate="2024-01-01"/>
+    </Location>
+    <Location OID="SITE.202" Name="Synthetic InForm site 202" LocationType="Site">
+      <MetaDataVersionRef StudyOID="XP-INFORM-SYN-01" MetaDataVersionOID="MDV.1" EffectiveDate="2024-01-01"/>
+    </Location>
+    <SignatureDef OID="SD.PI" Methodology="Electronic">
+      <Meaning>Investigator approval of the casebook</Meaning>
+      <LegalReason>I approve the data of this casebook as accurate and complete.</LegalReason>
+    </SignatureDef>
+  </AdminData>
+  <ClinicalData StudyOID="XP-INFORM-SYN-01" MetaDataVersionOID="MDV.1">
+    <SubjectData SubjectKey="INF-201-001">
+      <SiteRef LocationOID="SITE.201"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="F">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:01:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="30">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:02:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="WHITE">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:03:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:04:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:05:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-05">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:06:00Z</DateTimeStamp>
+                <SourceID>IG-00001</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-04-12">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:07:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="145">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:08:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="85">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:09:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="70">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:10:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:11:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="82.5">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:12:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="188.0">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:13:00Z</DateTimeStamp>
+                <SourceID>IG-00002</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-10">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:14:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="133">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:15:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="60">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:16:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="88">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:17:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:18:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="55.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:19:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="157.5">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:20:00Z</DateTimeStamp>
+                <SourceID>IG-00003</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-201-002">
+      <SiteRef LocationOID="SITE.201"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="F">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:21:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="50">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:22:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="ASIAN">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:23:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="HISP">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:24:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:25:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-09">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:26:00Z</DateTimeStamp>
+                <SourceID>IG-00004</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-04-16">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:27:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="122">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:28:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="76">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:29:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="62">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:30:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:31:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="65.4">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:32:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="168.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:33:00Z</DateTimeStamp>
+                <SourceID>IG-00005</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-14">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:34:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="151">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:35:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="63">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:36:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="81">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:37:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.9">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:38:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="60.6">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:39:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="160.2">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:40:00Z</DateTimeStamp>
+                <SourceID>IG-00006</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Rash">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:41:00Z</DateTimeStamp>
+                <SourceID>IG-00007</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MILD">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:42:00Z</DateTimeStamp>
+                <SourceID>IG-00007</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:43:00Z</DateTimeStamp>
+                <SourceID>IG-00007</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-05-30">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:44:00Z</DateTimeStamp>
+                <SourceID>IG-00007</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-201-003">
+      <SiteRef LocationOID="SITE.201"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="F">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:45:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="38">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:46:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="BLACK">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:47:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="NOTHISP">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:48:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:49:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-13">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:50:00Z</DateTimeStamp>
+                <SourceID>IG-00008</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-04-20">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:51:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="102">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:52:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="70">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:53:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="64">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:54:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.4">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:55:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="85.5">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:56:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="184.7">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:57:00Z</DateTimeStamp>
+                <SourceID>IG-00009</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-18">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:58:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="149">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T09:59:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="81">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:00:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="78">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:01:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.6">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:02:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="89.0">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:03:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="159.9">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:04:00Z</DateTimeStamp>
+                <SourceID>IG-00010</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-201-004">
+      <SiteRef LocationOID="SITE.201"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="F">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:05:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="62">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:06:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="BLACK">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:07:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:08:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:09:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-17">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:10:00Z</DateTimeStamp>
+                <SourceID>IG-00011</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-04-24">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:11:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="135">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:12:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="92">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:13:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="66">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:14:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.1">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:15:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="75.2">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:16:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="177.4">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:17:00Z</DateTimeStamp>
+                <SourceID>IG-00012</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-22">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:18:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="129">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:19:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="85">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:20:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="69">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:21:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.3">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:22:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="93.6">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:23:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="188.2">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:24:00Z</DateTimeStamp>
+                <SourceID>IG-00013</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Rash">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:25:00Z</DateTimeStamp>
+                <SourceID>IG-00014</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:26:00Z</DateTimeStamp>
+                <SourceID>IG-00014</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:27:00Z</DateTimeStamp>
+                <SourceID>IG-00014</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-07">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:28:00Z</DateTimeStamp>
+                <SourceID>IG-00014</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-201-005">
+      <SiteRef LocationOID="SITE.201"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="M">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:29:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="36">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:30:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="ASIAN">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:31:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="HISP">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:32:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:33:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-21">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:34:00Z</DateTimeStamp>
+                <SourceID>IG-00015</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-04-28">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:35:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="102">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:36:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="81">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:37:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="78">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:38:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.3">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:39:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="58.9">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:40:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="166.8">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:41:00Z</DateTimeStamp>
+                <SourceID>IG-00016</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-26">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:42:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="103">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:43:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="80">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:44:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="93">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:45:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.9">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:46:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="72.8">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:47:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="179.9">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:48:00Z</DateTimeStamp>
+                <SourceID>IG-00017</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Fatigue">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:49:00Z</DateTimeStamp>
+                <SourceID>IG-00018</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:50:00Z</DateTimeStamp>
+                <SourceID>IG-00018</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="N">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:51:00Z</DateTimeStamp>
+                <SourceID>IG-00018</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-11">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:52:00Z</DateTimeStamp>
+                <SourceID>IG-00018</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+        <FormData FormOID="AE" FormRepeatKey="2">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Dizziness">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:53:00Z</DateTimeStamp>
+                <SourceID>IG-00019</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:54:00Z</DateTimeStamp>
+                <SourceID>IG-00019</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:55:00Z</DateTimeStamp>
+                <SourceID>IG-00019</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-12">
+              <AuditRecord>
+                <UserRef UserOID="site201.crc1"/>
+                <LocationRef LocationOID="SITE.201"/>
+                <DateTimeStamp>2024-04-01T10:56:00Z</DateTimeStamp>
+                <SourceID>IG-00019</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-202-001">
+      <SiteRef LocationOID="SITE.202"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="M">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T10:57:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="62">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T10:58:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="BLACK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T10:59:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="HISP">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:00:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:01:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-25">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:02:00Z</DateTimeStamp>
+                <SourceID>IG-00020</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-02">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:03:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="129">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:04:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="64">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:05:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="80">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:06:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.1">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:07:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="75.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:08:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="155.6">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:09:00Z</DateTimeStamp>
+                <SourceID>IG-00021</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-30">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:10:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="133">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:11:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="63">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:12:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="93">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:13:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.9">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:14:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="93.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:15:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="156.0">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:16:00Z</DateTimeStamp>
+                <SourceID>IG-00022</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Rash">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:17:00Z</DateTimeStamp>
+                <SourceID>IG-00023</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="SEV">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:18:00Z</DateTimeStamp>
+                <SourceID>IG-00023</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="N">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:19:00Z</DateTimeStamp>
+                <SourceID>IG-00023</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-15">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:20:00Z</DateTimeStamp>
+                <SourceID>IG-00023</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-202-002">
+      <SiteRef LocationOID="SITE.202"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="M">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:21:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="38">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:22:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:23:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="NOTHISP">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:24:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:25:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-04-29">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:26:00Z</DateTimeStamp>
+                <SourceID>IG-00024</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-06">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:27:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="134">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:28:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="71">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:29:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="93">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:30:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:31:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="80.2">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:32:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="178.7">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:33:00Z</DateTimeStamp>
+                <SourceID>IG-00025</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-06-03">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:34:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="132">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:35:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="87">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:36:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="77">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:37:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.2">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:38:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="80.9">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:39:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="182.9">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:40:00Z</DateTimeStamp>
+                <SourceID>IG-00026</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Dizziness">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:41:00Z</DateTimeStamp>
+                <SourceID>IG-00027</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:42:00Z</DateTimeStamp>
+                <SourceID>IG-00027</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="N">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:43:00Z</DateTimeStamp>
+                <SourceID>IG-00027</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-19">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:44:00Z</DateTimeStamp>
+                <SourceID>IG-00027</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-202-003">
+      <SiteRef LocationOID="SITE.202"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="M">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:45:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="27">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:46:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="ASIAN">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:47:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:48:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:49:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-05-03">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:50:00Z</DateTimeStamp>
+                <SourceID>IG-00028</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-10">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:51:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="121">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:52:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="81">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:53:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="89">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:54:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.3">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:55:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="68.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:56:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="179.2">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:57:00Z</DateTimeStamp>
+                <SourceID>IG-00029</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-06-07">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:58:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="103">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T11:59:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="88">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:00:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="61">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:01:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.6">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:02:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="64.9">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:03:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="168.1">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:04:00Z</DateTimeStamp>
+                <SourceID>IG-00030</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Headache">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:05:00Z</DateTimeStamp>
+                <SourceID>IG-00031</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="SEV">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:06:00Z</DateTimeStamp>
+                <SourceID>IG-00031</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:07:00Z</DateTimeStamp>
+                <SourceID>IG-00031</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-23">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:08:00Z</DateTimeStamp>
+                <SourceID>IG-00031</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-202-004">
+      <SiteRef LocationOID="SITE.202"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="F">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:09:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="60">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:10:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="BLACK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:11:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="HISP">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:12:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:13:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-05-07">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:14:00Z</DateTimeStamp>
+                <SourceID>IG-00032</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-14">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:15:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="153">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:16:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="80">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:17:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="90">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:18:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.4">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:19:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="74.4">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:20:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="163.6">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:21:00Z</DateTimeStamp>
+                <SourceID>IG-00033</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-06-11">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:22:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="131">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:23:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="88">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:24:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="69">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:25:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.2">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:26:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="56.8">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:27:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="158.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:28:00Z</DateTimeStamp>
+                <SourceID>IG-00034</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Nausea">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:29:00Z</DateTimeStamp>
+                <SourceID>IG-00035</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:30:00Z</DateTimeStamp>
+                <SourceID>IG-00035</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:31:00Z</DateTimeStamp>
+                <SourceID>IG-00035</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-27">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:32:00Z</DateTimeStamp>
+                <SourceID>IG-00035</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+        <FormData FormOID="AE" FormRepeatKey="2">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Dizziness">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:33:00Z</DateTimeStamp>
+                <SourceID>IG-00036</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="MOD">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:34:00Z</DateTimeStamp>
+                <SourceID>IG-00036</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:35:00Z</DateTimeStamp>
+                <SourceID>IG-00036</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-06-28">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:36:00Z</DateTimeStamp>
+                <SourceID>IG-00036</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+    <SubjectData SubjectKey="INF-202-005">
+      <SiteRef LocationOID="SITE.202"/>
+      <StudyEventData StudyEventOID="SCR" StudyEventRepeatKey="1">
+        <FormData FormOID="DM" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="DM" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="SEX" Value="M">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:37:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AGE" Value="41">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:38:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RACE" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:39:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="ETHNIC" Value="UNK">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:40:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="COUNTRY" Value="USA">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:41:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="RFICDAT" Value="2024-05-11">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:42:00Z</DateTimeStamp>
+                <SourceID>IG-00037</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="BL" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-05-18">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:43:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="126">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:44:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="94">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:45:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="61">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:46:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="36.4">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:47:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="63.9">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:48:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="188.6">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:49:00Z</DateTimeStamp>
+                <SourceID>IG-00038</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="WK4" StudyEventRepeatKey="1">
+        <FormData FormOID="VS" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="VS" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="VSDAT" Value="2024-06-15">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:50:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="SYSBP" Value="114">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:51:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="DIABP" Value="76">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:52:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="PULSE" Value="89">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:53:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="TEMP" Value="37.1">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:54:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="WEIGHT" Value="68.5">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:55:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="HEIGHT" Value="169.4">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:56:00Z</DateTimeStamp>
+                <SourceID>IG-00039</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+      <StudyEventData StudyEventOID="EOT" StudyEventRepeatKey="1">
+        <FormData FormOID="AE" FormRepeatKey="1">
+          <ItemGroupData ItemGroupOID="AE" ItemGroupRepeatKey="1">
+            <ItemData ItemOID="AETERM" Value="Fatigue">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:57:00Z</DateTimeStamp>
+                <SourceID>IG-00040</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESEV" Value="SEV">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:58:00Z</DateTimeStamp>
+                <SourceID>IG-00040</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESER" Value="Y">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T12:59:00Z</DateTimeStamp>
+                <SourceID>IG-00040</SourceID>
+              </AuditRecord>
+            </ItemData>
+            <ItemData ItemOID="AESTDAT" Value="2024-07-01">
+              <AuditRecord>
+                <UserRef UserOID="site202.crc1"/>
+                <LocationRef LocationOID="SITE.202"/>
+                <DateTimeStamp>2024-04-01T13:00:00Z</DateTimeStamp>
+                <SourceID>IG-00040</SourceID>
+              </AuditRecord>
+            </ItemData>
+          </ItemGroupData>
+        </FormData>
+      </StudyEventData>
+    </SubjectData>
+  </ClinicalData>
+</ODM>

@@ -1,0 +1,33 @@
+{
+  "variant": "no_label_lookup",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "template/b_poor_generic_odm.json",
+      "sha256": "36bdb94381ecf06564350d78f4050c2de74b2939eac5075286592c73b901b2e1",
+      "bytes": 38876,
+      "base_sha256": "4bf4c8acca2067726a88381c44c135f5fd4e178f8dac88607134ccc32975bf0c"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-24",
+  "change": "template without the label -> code lookups (sex_label_to_code, aesev_label_to_code hold codes only)",
+  "expected": {
+    "manual_review_count": 73,
+    "added_t5": 28,
+    "reason_code": "CODELIST_CODE_UNKNOWN",
+    "gate2": "NOT_PASSED",
+    "patterns": [
+      {
+        "column": "DM.SEX",
+        "cells": 16
+      },
+      {
+        "column": "AE.AESEV",
+        "cells": 12
+      }
+    ],
+    "max_manual_review_records": 50,
+    "gate2_passes": false
+  }
+}

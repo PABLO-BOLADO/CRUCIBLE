@@ -1,0 +1,3209 @@
+{
+  "schema": "crucible.mapping_template.v1",
+  "template": "n_nhanes_generic_odm",
+  "version": 3,
+  "source_profile": "generic_odm",
+  "form_set": "XP-301",
+  "rulepack": "n_nhanes@1",
+  "note": "N_nhanes test template (docs/25 §5A): the NHANES 2017-2018 package mapped onto the V_vault/XP-301 design. Version 3 is the settled triage of testdata/N_nhanes/TRIAGE.md under H-265: clinical columns with no home in the design are new items (DC-N_nhanes-02/03), the laboratory codelists are extended (DC-N_nhanes-01), and every source column outside the casebook is loaded RAW-exact into its dataset's supplemental form (DC-N_nhanes-04). No column is declined.",
+  "source_profile_technical_list": [
+    "RECORDID",
+    "FORMSEQ",
+    "EVENTSEQ",
+    "FORMOID",
+    "IGOID",
+    "IGSEQ",
+    "VISITNUM",
+    "STUDYID"
+  ],
+  "structure": [
+    {
+      "dataset": "DM",
+      "form": "DM",
+      "item_group": "DM",
+      "event": {
+        "constant": "SCR"
+      },
+      "event_group": {
+        "constant": "SCR"
+      }
+    },
+    {
+      "dataset": "SV",
+      "target": "event",
+      "event": {
+        "column": "EVENTOID",
+        "map_enum": "nhanes_event_to_event"
+      }
+    },
+    {
+      "dataset": "VS",
+      "form": "VS",
+      "item_group": "VS",
+      "event": {
+        "column": "EVENTOID",
+        "map_enum": "nhanes_event_to_event"
+      }
+    },
+    {
+      "dataset": "LB",
+      "form": "LB",
+      "item_group": "LB",
+      "event": {
+        "column": "VISIT",
+        "map_enum": "nhanes_visit_to_event"
+      },
+      "natural_key": [
+        "SITEID",
+        "SUBJID",
+        "VISIT",
+        "LBTESTCD"
+      ],
+      "sequence": {
+        "level": "item_group",
+        "order_by": [
+          "LBDAT"
+        ],
+        "design_order": "LBTESTCD"
+      }
+    },
+    {
+      "dataset": "CM",
+      "form": "CM",
+      "item_group": "CM",
+      "event": {
+        "constant": "LOGS"
+      },
+      "natural_key": [
+        "RECORDID"
+      ],
+      "sequence": {
+        "level": "form",
+        "order_by": [
+          "FORMSEQ"
+        ]
+      }
+    },
+    {
+      "dataset": "MH",
+      "form": "MHQ",
+      "item_group": "MHQ",
+      "event": {
+        "constant": "LOGS"
+      },
+      "natural_key": [
+        "RECORDID"
+      ],
+      "sequence": {
+        "level": "form",
+        "order_by": [
+          "FORMSEQ"
+        ]
+      }
+    },
+    {
+      "dataset": "CM",
+      "form": "CMSUPP",
+      "item_group": "CMSUPP",
+      "event": {
+        "constant": "LOGS"
+      },
+      "natural_key": [
+        "RECORDID"
+      ],
+      "sequence": {
+        "level": "form",
+        "order_by": [
+          "FORMSEQ"
+        ]
+      }
+    },
+    {
+      "dataset": "DM",
+      "form": "DMSUPP",
+      "item_group": "DMSUPP",
+      "event": {
+        "constant": "SCR"
+      }
+    },
+    {
+      "dataset": "LB",
+      "form": "LBSUPP",
+      "item_group": "LBSUPP",
+      "event": {
+        "column": "VISIT",
+        "map_enum": "nhanes_visit_to_event"
+      },
+      "natural_key": [
+        "SITEID",
+        "SUBJID",
+        "VISIT",
+        "LBTESTCD"
+      ],
+      "sequence": {
+        "level": "item_group",
+        "order_by": [
+          "LBDAT"
+        ],
+        "design_order": "LBTESTCD"
+      }
+    },
+    {
+      "dataset": "SV",
+      "form": "SVSUPP",
+      "item_group": "SVSUPP",
+      "event": {
+        "column": "EVENTOID",
+        "map_enum": "nhanes_event_to_event"
+      },
+      "natural_key": [
+        "RECORDID"
+      ]
+    },
+    {
+      "dataset": "VS",
+      "form": "VSSUPP",
+      "item_group": "VSSUPP",
+      "event": {
+        "column": "EVENTOID",
+        "map_enum": "nhanes_event_to_event"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RFICDAT"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RFICDAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dd-mon-yyyy",
+            "date-dmy",
+            "date-mdy"
+          ],
+          "partial": "none",
+          "ambiguity": "per-site policy (decisions.json)"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDAGEYR"
+      },
+      "target": {
+        "form": "DM",
+        "item": "AGE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIAGENDR"
+      },
+      "target": {
+        "form": "DM",
+        "item": "SEX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_sex_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDRETH3"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RACE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_race_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDRETH1"
+      },
+      "target": {
+        "form": "DM",
+        "item": "ETHNIC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_ethnic_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DM",
+        "item": "AGEU"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "YEARS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DM",
+        "item": "COUNTRY"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "USA"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "SV",
+        "column": "SVSTDAT"
+      },
+      "target": {
+        "form": "(event)",
+        "item": "event_date"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-dd-mon-yyyy",
+            "date-dmy",
+            "date-mdy"
+          ],
+          "partial": "none",
+          "ambiguity": "per-site policy (decisions.json)"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSPERF"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "Y"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXSY1"
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_SYSBP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_SYSBP",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "MMHG"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXPLS"
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_PULSE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_PULSE",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "BPM"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXWT"
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_WEIGHT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 1,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_WEIGHT",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "KG"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXHT"
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_HEIGHT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 1,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_HEIGHT",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "CM"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBSRC"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "CENTRAL"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBDTM"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBDAT"
+      },
+      "ops": [
+        {
+          "op": "parse_timestamp",
+          "rules": [
+            "sas_datetime_1960"
+          ]
+        },
+        {
+          "op": "cast",
+          "to": "date"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBDTM"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBTIM"
+      },
+      "ops": [
+        {
+          "op": "parse_timestamp",
+          "rules": [
+            "sas_datetime_1960"
+          ]
+        },
+        {
+          "op": "cast",
+          "to": "time",
+          "format": "HH:mm"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBCAT"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBCAT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_lbcat_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBTESTCD"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBTESTCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_lbtestcd_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBORRES"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBORRES"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBORRESU"
+      },
+      "target": {
+        "form": "LB",
+        "item": "LBORRESU"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_lbunit_to_code"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDDRUG"
+      },
+      "target": {
+        "form": "CM",
+        "item": "CMTRT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSD1"
+      },
+      "target": {
+        "form": "CM",
+        "item": "CMINDC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXDI1"
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_DIABP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "VS",
+        "item": "VSORRES_DIABP",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "MMHG"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDDRGID"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDDRGID"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDDAYS"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDDAYS"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSC1"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDRSC1"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSC2"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDRSC2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSC3"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDRSC3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDCOUNT"
+      },
+      "target": {
+        "form": "CM",
+        "item": "RXDCOUNT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDAGEMN"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RIDAGEMN"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDRETH3"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RIDRETH3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDEXAGM"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RIDEXAGM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMQMILIZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMQMILIZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMQADFC"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMQADFC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDBORN4"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDBORN4"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDCITZN"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDCITZN"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDYRSUS"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDYRSUS"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDEDUC3"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDEDUC3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDEDUC2"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDEDUC2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDMARTL"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDMARTL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDEXPRG"
+      },
+      "target": {
+        "form": "DM",
+        "item": "RIDEXPRG"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHHSIZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHHSIZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDFMSIZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDFMSIZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHHSZA"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHHSZA"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHHSZB"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHHSZB"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHHSZE"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHHSZE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHRGND"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHRGND"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHRAGZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHRAGZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHREDZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHREDZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHRMAZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHRMAZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "DMDHSEDZ"
+      },
+      "target": {
+        "form": "DM",
+        "item": "DMDHSEDZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "INDHHIN2"
+      },
+      "target": {
+        "form": "DM",
+        "item": "INDHHIN2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "INDFMIN2"
+      },
+      "target": {
+        "form": "DM",
+        "item": "INDFMIN2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "INDFMPIR"
+      },
+      "target": {
+        "form": "DM",
+        "item": "INDFMPIR"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXCHR"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXCHR"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPAARM"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPAARM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPACSZ"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPACSZ"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXPULS"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXPULS"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXPTY"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXPTY"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXML1"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXML1"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXSY2"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXSY2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXDI2"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXDI2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXSY3"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXSY3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXDI3"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXDI3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXSY4"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXSY4"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPXDI4"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BPXDI4"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXRECUM"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXRECUM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXBMI"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXBMI"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXLEG"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXLEG"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXARML"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXARML"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXARMC"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXARMC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXWAIST"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXWAIST"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMXHIP"
+      },
+      "target": {
+        "form": "VS",
+        "item": "BMXHIP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ010"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ010"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ025"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ025"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ035"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ035"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ040"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ040"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ050"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ050"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "AGQ030"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "AGQ030"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ053"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ053"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ080"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ080"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ092"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ092"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD093"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD093"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ149"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ149"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ151"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ151"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "RHD018"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "RHD018"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ195"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ195"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160N"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160N"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180N"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180N"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160D"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160D"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180D"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180D"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160E"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160E"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180E"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180E"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160F"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160F"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180F"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180F"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160M"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160M"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ170M"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ170M"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180M"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180M"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160G"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160G"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180G"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180G"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160K"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160K"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ170K"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ170K"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180K"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180K"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160O"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160O"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ160L"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ160L"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ170L"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ170L"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD180L"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD180L"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ500"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ500"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ510A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ510A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ510C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ510C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ510F"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ510F"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ520"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ520"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ530"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ530"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ540"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ540"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ550"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ550"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ560"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ560"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ570"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ570"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ203"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ203"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ206"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ206"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ220"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ220"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ230A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ230A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD240A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD240A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ230B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ230B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCD240B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCD240B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ300B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ300B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ300C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ300C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ300A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ300A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ366A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ366A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ366B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ366B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ366C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ366C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ366D"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ366D"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ371A"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ371A"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ371B"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ371B"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ371C"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ371C"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "MCQ371D"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "MCQ371D"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "MH",
+        "column": "OSQ230"
+      },
+      "target": {
+        "form": "MHQ",
+        "item": "OSQ230"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDUSE"
+      },
+      "target": {
+        "form": "CMSUPP",
+        "item": "RXDUSE"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXQSEEN"
+      },
+      "target": {
+        "form": "CMSUPP",
+        "item": "RXQSEEN"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSD2"
+      },
+      "target": {
+        "form": "CMSUPP",
+        "item": "RXDRSD2"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "CM",
+        "column": "RXDRSD3"
+      },
+      "target": {
+        "form": "CMSUPP",
+        "item": "RXDRSD3"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SDDSRVYR"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SDDSRVYR"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDSTATR"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "RIDSTATR"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "RIDEXMON"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "RIDEXMON"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SIALANG"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SIALANG"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SIAPROXY"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SIAPROXY"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SIAINTRP"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SIAINTRP"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "FIALANG"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "FIALANG"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "FIAPROXY"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "FIAPROXY"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "FIAINTRP"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "FIAINTRP"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "MIALANG"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "MIALANG"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "MIAPROXY"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "MIAPROXY"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "MIAINTRP"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "MIAINTRP"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "AIALANGA"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "AIALANGA"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "WTINT2YR"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "WTINT2YR"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "WTMEC2YR"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "WTMEC2YR"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SDMVPSU"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SDMVPSU"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SDMVSTRA"
+      },
+      "target": {
+        "form": "DMSUPP",
+        "item": "SDMVSTRA"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBTEST"
+      },
+      "target": {
+        "form": "LBSUPP",
+        "item": "LBTEST"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "SV",
+        "column": "VISIT"
+      },
+      "target": {
+        "form": "SVSUPP",
+        "item": "VISIT"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "PEASCCT1"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "PEASCCT1"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMDSTATS"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMDSTATS"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPAEN1"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BPAEN1"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPAEN2"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BPAEN2"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPAEN3"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BPAEN3"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BPAEN4"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BPAEN4"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIWT"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIWT"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIHT"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIHT"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMILEG"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMILEG"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIARML"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIARML"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIARMC"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIARMC"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIWAIST"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIWAIST"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "VS",
+        "column": "BMIHIP"
+      },
+      "target": {
+        "form": "VSSUPP",
+        "item": "BMIHIP"
+      },
+      "ops": [
+        {
+          "op": "identity"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "LB",
+        "column": "LBTESTCD"
+      },
+      "target": {
+        "form": "LBSUPP",
+        "item": "LBTESTCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "nhanes_lbtestcd_to_code"
+        }
+      ]
+    }
+  ],
+  "enums": {
+    "nhanes_event_to_event": {
+      "SCREENING": "SCR",
+      "EXAM": "BL"
+    },
+    "nhanes_visit_to_event": {
+      "EXAM": "BL"
+    },
+    "nhanes_sex_to_code": {
+      "1": "M",
+      "2": "F"
+    },
+    "nhanes_race_to_code": {
+      "1": "UNK",
+      "2": "UNK",
+      "3": "WHITE",
+      "4": "BLACK",
+      "6": "ASIAN",
+      "7": "UNK"
+    },
+    "nhanes_ethnic_to_code": {
+      "1": "HISP",
+      "2": "HISP",
+      "3": "NOTHISP",
+      "4": "NOTHISP",
+      "5": "NOTHISP"
+    },
+    "nhanes_lbcat_to_code": {
+      "CBC": "HEMA",
+      "BIOCHEM": "CHEM"
+    },
+    "nhanes_lbtestcd_to_code": {
+      "LBXBAPCT": "BASOLE",
+      "LBXEOPCT": "EOSLE",
+      "LBXHCT": "HCT",
+      "LBXHGB": "HGB",
+      "LBXLYPCT": "LYMLE",
+      "LBXMC": "MCHC",
+      "LBXMCHSI": "MCH",
+      "LBXMCVSI": "MCV",
+      "LBXMOPCT": "MONOLE",
+      "LBXPLTSI": "PLAT",
+      "LBXRBCSI": "RBC",
+      "LBXWBCSI": "WBC",
+      "LBXSAL": "ALB",
+      "LBXSAPSI": "ALP",
+      "LBXSASSI": "AST",
+      "LBXSATSI": "ALT",
+      "LBXSBU": "BUN",
+      "LBXSCA": "CA",
+      "LBXSCH": "CHOL",
+      "LBXSCK": "CK",
+      "LBXSCLSI": "CL",
+      "LBXSCR": "CREAT",
+      "LBXSGL": "GLUC",
+      "LBXSGTSI": "GGT",
+      "LBXSKSI": "K",
+      "LBXSNASI": "SODIUM",
+      "LBXSPH": "PHOS",
+      "LBXSTB": "BILI",
+      "LBXSTP": "PROT",
+      "LBXSUA": "URATE",
+      "LBDSALSI": "ALB",
+      "LBDSBUSI": "BUN",
+      "LBDSCASI": "CA",
+      "LBDSCHSI": "CHOL",
+      "LBDSCRSI": "CREAT",
+      "LBDSGLSI": "GLUC",
+      "LBDSPHSI": "PHOS",
+      "LBDSTBSI": "BILI",
+      "LBDSTPSI": "PROT",
+      "LBDSUASI": "URATE",
+      "LBDBANO": "BASO",
+      "LBDEONO": "EOS",
+      "LBDLYMNO": "LYM",
+      "LBDMONO": "MONO",
+      "LBDNENO": "NEUTSG",
+      "LBDSATLC": "LBDSATLC",
+      "LBDSGBSI": "GLOBUL",
+      "LBDSGTLC": "LBDSGTLC",
+      "LBDSIRSI": "IRON",
+      "LBDSTBLC": "LBDSTBLC",
+      "LBDSTRSI": "TRIG",
+      "LBXMPSI": "MPV",
+      "LBXNEPCT": "NEUTSGLE",
+      "LBXNRBC": "RBCNUCLE",
+      "LBXRDW": "RDW",
+      "LBXSC3SI": "BICARB",
+      "LBXSGB": "GLOBUL",
+      "LBXSIR": "IRON",
+      "LBXSLDSI": "LDH",
+      "LBXSOSSI": "OSMLTY",
+      "LBXSTR": "TRIG"
+    },
+    "nhanes_lbunit_to_code": {
+      "g/dL": "G_DL",
+      "mg/dL": "MG_DL",
+      "U/L": "U_L",
+      "%": "PCT",
+      "pg": "PG",
+      "fL": "FL",
+      "1000 cells/uL": "E3_UL",
+      "1000 cell/uL": "E3_UL",
+      "million cells/uL": "E6_UL",
+      "/100 WBC": "PER_100WBC",
+      "IU/L": "IU_L",
+      "g/L": "G_L",
+      "mmol/Kg": "MMOL_KG",
+      "mmol/L": "MMOL_L",
+      "ug/dL": "UG_DL",
+      "umol/L": "UMOL_L"
+    }
+  },
+  "design_changes": [],
+  "not_mapped_design_items": [
+    "DM.BRTHDAT",
+    "DM.ARMCD",
+    "VS.VSTIM",
+    "VS.VSPOS",
+    "VS.VSTPT",
+    "VS.VSORRES_TEMP",
+    "VS.VSORRES_BMI",
+    "LB.LBORNRLO",
+    "LB.LBORNRHI",
+    "LB.LBNRIND",
+    "LB.LBCLSIG",
+    "LB.LBSTAT",
+    "LB.LBREASND",
+    "CM.CMDOSE",
+    "CM.CMDOSU",
+    "CM.CMDOSFRQ",
+    "CM.CMROUTE",
+    "CM.CMSTDAT",
+    "CM.CMENDAT",
+    "CM.CMONGO",
+    "CM.CMPRIOR"
+  ],
+  "not_mapped": []
+}

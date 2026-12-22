@@ -1,0 +1,396 @@
+{
+  "study": "CDISCPILOT01 -> XP-301 design (vault label CDISCPILOT01-MIG)",
+  "visit_to_event": [
+    {
+      "legacy_event_oid": "AE_FOLLOW_UP",
+      "pilot_visit": "AE FOLLOW-UP",
+      "event_group": "FU",
+      "event": "FU"
+    },
+    {
+      "legacy_event_oid": "AMBUL_ECG_PLACEMENT",
+      "pilot_visit": "AMBUL ECG PLACEMENT",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "AMBUL_ECG_REMOVAL",
+      "pilot_visit": "AMBUL ECG REMOVAL",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "BASELINE",
+      "pilot_visit": "BASELINE",
+      "event_group": "BL",
+      "event": "BL"
+    },
+    {
+      "legacy_event_oid": "RETRIEVAL",
+      "pilot_visit": "RETRIEVAL",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "SCREENING_1",
+      "pilot_visit": "SCREENING 1",
+      "event_group": "SCR",
+      "event": "SCR"
+    },
+    {
+      "legacy_event_oid": "SCREENING_2",
+      "pilot_visit": "SCREENING 2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_10_2",
+      "pilot_visit": "UNSCHEDULED 10.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_11_2",
+      "pilot_visit": "UNSCHEDULED 11.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_12_1",
+      "pilot_visit": "UNSCHEDULED 12.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_13_1",
+      "pilot_visit": "UNSCHEDULED 13.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_1_1",
+      "pilot_visit": "UNSCHEDULED 1.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_1_2",
+      "pilot_visit": "UNSCHEDULED 1.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_1_3",
+      "pilot_visit": "UNSCHEDULED 1.3",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_3_1",
+      "pilot_visit": "UNSCHEDULED 3.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_4_1",
+      "pilot_visit": "UNSCHEDULED 4.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_4_2",
+      "pilot_visit": "UNSCHEDULED 4.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_5_1",
+      "pilot_visit": "UNSCHEDULED 5.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_6_1",
+      "pilot_visit": "UNSCHEDULED 6.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_7_1",
+      "pilot_visit": "UNSCHEDULED 7.1",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_8_2",
+      "pilot_visit": "UNSCHEDULED 8.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_9_2",
+      "pilot_visit": "UNSCHEDULED 9.2",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "UNSCHEDULED_9_3",
+      "pilot_visit": "UNSCHEDULED 9.3",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_10_T",
+      "pilot_visit": "WEEK 10 (T)",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_12",
+      "pilot_visit": "WEEK 12",
+      "event_group": "WK12",
+      "event": "WK12"
+    },
+    {
+      "legacy_event_oid": "WEEK_14_T",
+      "pilot_visit": "WEEK 14 (T)",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_16",
+      "pilot_visit": "WEEK 16",
+      "event_group": "WK16",
+      "event": "WK16"
+    },
+    {
+      "legacy_event_oid": "WEEK_18_T",
+      "pilot_visit": "WEEK 18 (T)",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_2",
+      "pilot_visit": "WEEK 2",
+      "event_group": "WK02",
+      "event": "WK02"
+    },
+    {
+      "legacy_event_oid": "WEEK_20",
+      "pilot_visit": "WEEK 20",
+      "event_group": "WK20",
+      "event": "WK20"
+    },
+    {
+      "legacy_event_oid": "WEEK_22_T",
+      "pilot_visit": "WEEK 22 (T)",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_24",
+      "pilot_visit": "WEEK 24",
+      "event_group": "WK24",
+      "event": "WK24"
+    },
+    {
+      "legacy_event_oid": "WEEK_26",
+      "pilot_visit": "WEEK 26",
+      "event_group": "EOT",
+      "event": "EOT"
+    },
+    {
+      "legacy_event_oid": "WEEK_4",
+      "pilot_visit": "WEEK 4",
+      "event_group": "WK04",
+      "event": "WK04"
+    },
+    {
+      "legacy_event_oid": "WEEK_6",
+      "pilot_visit": "WEEK 6",
+      "event_group": "UNS",
+      "event": "UNS"
+    },
+    {
+      "legacy_event_oid": "WEEK_8",
+      "pilot_visit": "WEEK 8",
+      "event_group": "WK08",
+      "event": "WK08"
+    }
+  ],
+  "visit_name_to_event": [
+    {
+      "pilot_visit": "AE FOLLOW-UP",
+      "event": "FU"
+    },
+    {
+      "pilot_visit": "AMBUL ECG PLACEMENT",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "AMBUL ECG REMOVAL",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "BASELINE",
+      "event": "BL"
+    },
+    {
+      "pilot_visit": "RETRIEVAL",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "SCREENING 1",
+      "event": "SCR"
+    },
+    {
+      "pilot_visit": "SCREENING 2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 10.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 11.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 12.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 13.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 1.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 1.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 1.3",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 3.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 4.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 4.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 5.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 6.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 7.1",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 8.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 9.2",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "UNSCHEDULED 9.3",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 10 (T)",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 12",
+      "event": "WK12"
+    },
+    {
+      "pilot_visit": "WEEK 14 (T)",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 16",
+      "event": "WK16"
+    },
+    {
+      "pilot_visit": "WEEK 18 (T)",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 2",
+      "event": "WK02"
+    },
+    {
+      "pilot_visit": "WEEK 20",
+      "event": "WK20"
+    },
+    {
+      "pilot_visit": "WEEK 22 (T)",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 24",
+      "event": "WK24"
+    },
+    {
+      "pilot_visit": "WEEK 26",
+      "event": "EOT"
+    },
+    {
+      "pilot_visit": "WEEK 4",
+      "event": "WK04"
+    },
+    {
+      "pilot_visit": "WEEK 6",
+      "event": "UNS"
+    },
+    {
+      "pilot_visit": "WEEK 8",
+      "event": "WK08"
+    }
+  ],
+  "unscheduled": {
+    "event_group": "UNS",
+    "sequence_order_by": [
+      "visit date",
+      "VISITNUM",
+      "legacy EVENTSEQ"
+    ]
+  },
+  "absent_scheduled_events": "left absent, not marked did-not-occur (decision A-D09)",
+  "site_time_zones": {
+    "701": "America/New_York",
+    "702": "America/Chicago",
+    "703": "America/Denver",
+    "704": "America/Los_Angeles",
+    "705": "America/New_York",
+    "706": "America/Chicago",
+    "707": "America/Denver",
+    "708": "America/Los_Angeles",
+    "709": "America/New_York",
+    "710": "America/Chicago",
+    "711": "America/Denver",
+    "712": "America/Los_Angeles",
+    "713": "America/New_York",
+    "714": "America/Chicago",
+    "715": "America/Denver",
+    "716": "America/Los_Angeles",
+    "717": "America/New_York",
+    "718": "America/Chicago"
+  }
+}

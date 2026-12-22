@@ -1,0 +1,2253 @@
+{
+ "base_casebook_version": 4,
+ "change_id": "DC-N_nhanes-04",
+ "codelist_extensions": [],
+ "items": [
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 646,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CMSUPP",
+    "item": "RXDUSE",
+    "item_group": "CMSUPP",
+    "label": "Taken prescription medicine, past month",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.CMTRT",
+     "rejected_because": "meaning: the question is whether the participant takes any medicine, not which one; a participant who takes none has no row in CM"
+    }
+   ],
+   "source": {
+    "column": "RXDUSE",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 481,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CMSUPP",
+    "item": "RXQSEEN",
+    "item_group": "CMSUPP",
+    "label": "Medicine container seen by interviewer",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "CM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "CM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "RXQSEEN",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 29,
+    "max_length": 57,
+    "non_empty": 40,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CMSUPP",
+    "item": "RXDRSD2",
+    "item_group": "CMSUPP",
+    "label": "ICD-10-CM code 2 description",
+    "length": 57,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "CM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "CM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "RXDRSD2",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 11,
+    "max_length": 65,
+    "non_empty": 12,
+    "rows": 646
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "CMSUPP",
+    "item": "RXDRSD3",
+    "item_group": "CMSUPP",
+    "label": "ICD-10-CM code 3 description",
+    "length": 65,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "CM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "CM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "CM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "RXDRSD3",
+    "dataset": "CM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 2,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SDDSRVYR",
+    "item_group": "DMSUPP",
+    "label": "Data release cycle",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SDDSRVYR",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "RIDSTATR",
+    "item_group": "DMSUPP",
+    "label": "Interview/Examination status",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "RIDSTATR",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "RIDEXMON",
+    "item_group": "DMSUPP",
+    "label": "Six month time period",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "RIDEXMON",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SIALANG",
+    "item_group": "DMSUPP",
+    "label": "Language of SP Interview",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SIALANG",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SIAPROXY",
+    "item_group": "DMSUPP",
+    "label": "Proxy used in SP Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SIAPROXY",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SIAINTRP",
+    "item_group": "DMSUPP",
+    "label": "Interpreter used in SP Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SIAINTRP",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "FIALANG",
+    "item_group": "DMSUPP",
+    "label": "Language of Family Interview",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "FIALANG",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "FIAPROXY",
+    "item_group": "DMSUPP",
+    "label": "Proxy used in Family Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "FIAPROXY",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 283,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "FIAINTRP",
+    "item_group": "DMSUPP",
+    "label": "Interpreter used in Family Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "FIAINTRP",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 239,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "MIALANG",
+    "item_group": "DMSUPP",
+    "label": "Language of MEC Interview",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "MIALANG",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 239,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "MIAPROXY",
+    "item_group": "DMSUPP",
+    "label": "Proxy used in MEC Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "MIAPROXY",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 239,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "MIAINTRP",
+    "item_group": "DMSUPP",
+    "label": "Interpreter used in MEC Interview?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "MIAINTRP",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 185,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "AIALANGA",
+    "item_group": "DMSUPP",
+    "label": "Language of ACASI Interview",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "AIALANGA",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 299,
+    "max_length": 16,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "WTINT2YR",
+    "item_group": "DMSUPP",
+    "label": "Full sample 2 year interview weight",
+    "length": 16,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "WTINT2YR",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 299,
+    "max_length": 16,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "WTMEC2YR",
+    "item_group": "DMSUPP",
+    "label": "Full sample 2 year MEC exam weight",
+    "length": 16,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "WTMEC2YR",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SDMVPSU",
+    "item_group": "DMSUPP",
+    "label": "Masked variance pseudo-PSU",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SDMVPSU",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 15,
+    "max_length": 3,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "DMSUPP",
+    "item": "SDMVSTRA",
+    "item_group": "DMSUPP",
+    "label": "Masked variance pseudo-stratum",
+    "length": 3,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "DM.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "DM.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "DM.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "SDMVSTRA",
+    "dataset": "DM"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 48,
+    "max_length": 32,
+    "non_empty": 14431,
+    "rows": 14431
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "LBSUPP",
+    "item": "LBTEST",
+    "item_group": "LBSUPP",
+    "label": "Test name (NHANES label)",
+    "length": 32,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "LB.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "LB.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "LB.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "LBTEST",
+    "dataset": "LB"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 61,
+    "max_length": 8,
+    "non_empty": 14431,
+    "rows": 14431
+   },
+   "proposal": {
+    "codelist": "LBTESTCD",
+    "form": "LBSUPP",
+    "item": "LBTESTCD",
+    "item_group": "LBSUPP",
+    "label": "Test code (NHANES variable)",
+    "length": null,
+    "precision": null,
+    "required": false,
+    "type": "codelist"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "LB.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "LB.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "LB.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "LBTESTCD",
+    "dataset": "LB"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 9,
+    "non_empty": 600,
+    "rows": 600
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "SVSUPP",
+    "item": "VISIT",
+    "item_group": "SVSUPP",
+    "label": "Visit name (legacy)",
+    "length": 9,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "SV.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "SV.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "SV.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "VISIT",
+    "dataset": "SV"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 19,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "PEASCCT1",
+    "item_group": "VSSUPP",
+    "label": "Blood Pressure Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "PEASCCT1",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMDSTATS",
+    "item_group": "VSSUPP",
+    "label": "Body Measures Component Status Code",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMDSTATS",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 220,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BPAEN1",
+    "item_group": "VSSUPP",
+    "label": "Enhancement used first reading",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BPAEN1",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 234,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BPAEN2",
+    "item_group": "VSSUPP",
+    "label": "Enhancement used second reading",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BPAEN2",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 235,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BPAEN3",
+    "item_group": "VSSUPP",
+    "label": "Enhancement used third reading",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BPAEN3",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 21,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BPAEN4",
+    "item_group": "VSSUPP",
+    "label": "Enhancement used fourth reading",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BPAEN4",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 6,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIWT",
+    "item_group": "VSSUPP",
+    "label": "Weight Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIWT",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 1,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIHT",
+    "item_group": "VSSUPP",
+    "label": "Standing Height Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIHT",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 5,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMILEG",
+    "item_group": "VSSUPP",
+    "label": "Upper Leg Length Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMILEG",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 5,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIARML",
+    "item_group": "VSSUPP",
+    "label": "Upper Arm Length Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIARML",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 5,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIARMC",
+    "item_group": "VSSUPP",
+    "label": "Arm Circumference Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIARMC",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 7,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIWAIST",
+    "item_group": "VSSUPP",
+    "label": "Waist Circumference Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIWAIST",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 5,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "VSSUPP",
+    "item": "BMIHIP",
+    "item_group": "VSSUPP",
+    "label": "Hip Circumference Comment",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-04"
+   },
+   "search_evidence": [
+    {
+     "item": "VS.TYPE",
+     "rejected_because": "no casebook item of the design holds this source column (H-265: supplemental form)"
+    },
+    {
+     "item": "VS.ANALYSIS",
+     "rejected_because": "no fit"
+    },
+    {
+     "item": "VS.CAT",
+     "rejected_because": "no fit"
+    }
+   ],
+   "source": {
+    "column": "BMIHIP",
+    "dataset": "VS"
+   },
+   "triage_class": "CLINICAL"
+  }
+ ],
+ "new_forms": [
+  {
+   "event_groups": [
+    "LOGS"
+   ],
+   "form": "CMSUPP",
+   "item_group": "CMSUPP",
+   "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+   "repeating": true,
+   "form_repeating": true,
+   "item_group_repeating": false,
+   "items": [
+    {
+     "codelist": null,
+     "form": "CMSUPP",
+     "item": "RXDUSE",
+     "item_group": "CMSUPP",
+     "label": "Taken prescription medicine, past month",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "CMSUPP",
+     "item": "RXQSEEN",
+     "item_group": "CMSUPP",
+     "label": "Medicine container seen by interviewer",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "CMSUPP",
+     "item": "RXDRSD2",
+     "item_group": "CMSUPP",
+     "label": "ICD-10-CM code 2 description",
+     "length": 57,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "CMSUPP",
+     "item": "RXDRSD3",
+     "item_group": "CMSUPP",
+     "label": "ICD-10-CM code 3 description",
+     "length": 65,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "event_groups": [
+    "SCR"
+   ],
+   "form": "DMSUPP",
+   "item_group": "DMSUPP",
+   "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+   "repeating": false,
+   "form_repeating": false,
+   "item_group_repeating": false,
+   "items": [
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SDDSRVYR",
+     "item_group": "DMSUPP",
+     "label": "Data release cycle",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "RIDSTATR",
+     "item_group": "DMSUPP",
+     "label": "Interview/Examination status",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "RIDEXMON",
+     "item_group": "DMSUPP",
+     "label": "Six month time period",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SIALANG",
+     "item_group": "DMSUPP",
+     "label": "Language of SP Interview",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SIAPROXY",
+     "item_group": "DMSUPP",
+     "label": "Proxy used in SP Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SIAINTRP",
+     "item_group": "DMSUPP",
+     "label": "Interpreter used in SP Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "FIALANG",
+     "item_group": "DMSUPP",
+     "label": "Language of Family Interview",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "FIAPROXY",
+     "item_group": "DMSUPP",
+     "label": "Proxy used in Family Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "FIAINTRP",
+     "item_group": "DMSUPP",
+     "label": "Interpreter used in Family Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "MIALANG",
+     "item_group": "DMSUPP",
+     "label": "Language of MEC Interview",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "MIAPROXY",
+     "item_group": "DMSUPP",
+     "label": "Proxy used in MEC Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "MIAINTRP",
+     "item_group": "DMSUPP",
+     "label": "Interpreter used in MEC Interview?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "AIALANGA",
+     "item_group": "DMSUPP",
+     "label": "Language of ACASI Interview",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "WTINT2YR",
+     "item_group": "DMSUPP",
+     "label": "Full sample 2 year interview weight",
+     "length": 16,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "WTMEC2YR",
+     "item_group": "DMSUPP",
+     "label": "Full sample 2 year MEC exam weight",
+     "length": 16,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SDMVPSU",
+     "item_group": "DMSUPP",
+     "label": "Masked variance pseudo-PSU",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "DMSUPP",
+     "item": "SDMVSTRA",
+     "item_group": "DMSUPP",
+     "label": "Masked variance pseudo-stratum",
+     "length": 3,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "event_groups": [
+    "BL"
+   ],
+   "form": "LBSUPP",
+   "item_group": "LBSUPP",
+   "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+   "repeating": true,
+   "form_repeating": false,
+   "item_group_repeating": true,
+   "items": [
+    {
+     "codelist": null,
+     "form": "LBSUPP",
+     "item": "LBTEST",
+     "item_group": "LBSUPP",
+     "label": "Test name (NHANES label)",
+     "length": 32,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": "LBTESTCD",
+     "form": "LBSUPP",
+     "item": "LBTESTCD",
+     "item_group": "LBSUPP",
+     "label": "Test code (NHANES variable)",
+     "length": null,
+     "precision": null,
+     "required": false,
+     "type": "codelist"
+    }
+   ]
+  },
+  {
+   "event_groups": [
+    "SCR",
+    "BL"
+   ],
+   "form": "SVSUPP",
+   "item_group": "SVSUPP",
+   "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+   "repeating": false,
+   "form_repeating": false,
+   "item_group_repeating": false,
+   "items": [
+    {
+     "codelist": null,
+     "form": "SVSUPP",
+     "item": "VISIT",
+     "item_group": "SVSUPP",
+     "label": "Visit name (legacy)",
+     "length": 9,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "event_groups": [
+    "BL"
+   ],
+   "form": "VSSUPP",
+   "item_group": "VSSUPP",
+   "label": "Supplemental data: source columns with no casebook item (H-265); no edit checks",
+   "repeating": false,
+   "form_repeating": false,
+   "item_group_repeating": false,
+   "items": [
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "PEASCCT1",
+     "item_group": "VSSUPP",
+     "label": "Blood Pressure Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMDSTATS",
+     "item_group": "VSSUPP",
+     "label": "Body Measures Component Status Code",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BPAEN1",
+     "item_group": "VSSUPP",
+     "label": "Enhancement used first reading",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BPAEN2",
+     "item_group": "VSSUPP",
+     "label": "Enhancement used second reading",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BPAEN3",
+     "item_group": "VSSUPP",
+     "label": "Enhancement used third reading",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BPAEN4",
+     "item_group": "VSSUPP",
+     "label": "Enhancement used fourth reading",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIWT",
+     "item_group": "VSSUPP",
+     "label": "Weight Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIHT",
+     "item_group": "VSSUPP",
+     "label": "Standing Height Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMILEG",
+     "item_group": "VSSUPP",
+     "label": "Upper Leg Length Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIARML",
+     "item_group": "VSSUPP",
+     "label": "Upper Arm Length Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIARMC",
+     "item_group": "VSSUPP",
+     "label": "Arm Circumference Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIWAIST",
+     "item_group": "VSSUPP",
+     "label": "Waist Circumference Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "VSSUPP",
+     "item": "BMIHIP",
+     "item_group": "VSSUPP",
+     "label": "Hip Circumference Comment",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    }
+   ]
+  }
+ ],
+ "schema": "crucible.design_change.v1",
+ "source_dataset": "CM",
+ "study": "XP-301"
+}

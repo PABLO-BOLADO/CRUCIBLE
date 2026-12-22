@@ -1,0 +1,5 @@
+unit_codelist,order,code,label,default
+UNIT_AGE,1,YEARS,years,Y
+UNIT_HOURS,1,HOURS,hours,Y
+UNIT_BP,1,MMHG,mmHg,Y
+UNIT_DAYS,1,DAYS,days,Y

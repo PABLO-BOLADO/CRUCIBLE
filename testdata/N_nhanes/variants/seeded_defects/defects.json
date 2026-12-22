@@ -1,0 +1,761 @@
+{
+  "set": "N_nhanes",
+  "variant": "seeded_defects",
+  "based_on": "N_nhanes/source (the real data as it comes)",
+  "seed": 2518,
+  "coordinates": "dataset, 1-based XPT row (xpt_row), column; as in inspect.db",
+  "note": "Expected outcomes use the vocabulary of docs/25 §4.1 (B_poor). They are what the generator injected, not what the engine did: no engine run is recorded here.",
+  "catalogue": [
+    {
+      "id": "NN-01",
+      "defect": "Exact duplicate rows",
+      "where": "VS x2, CM x2",
+      "reason_code": "DUPLICATE_ROW",
+      "profile": "T5",
+      "decision": "SKIP (NO_INFORMATION: identical on every cell to a loaded row)"
+    },
+    {
+      "id": "NN-02",
+      "defect": "A site writes its dates MM/DD/YYYY instead of DD MON YYYY",
+      "where": "DM.RFICDAT, SV.SVSTDAT of one site",
+      "reason_code": "AMBIGUOUS_FORMAT",
+      "profile": "T3",
+      "decision": "signed per-site date policy (ambiguous cells: day and month both <= 12 and different)"
+    },
+    {
+      "id": "NN-03",
+      "defect": "A site reports hemoglobin and MCHC in g/L instead of g/dL",
+      "where": "LB.LBORRES, LB.LBORRESU of one site (LBXHGB, LBXMC)",
+      "reason_code": null,
+      "profile": "T2",
+      "decision": "AMENDMENT normalize_unit g/L -> g/dL, exact factor 1/10"
+    },
+    {
+      "id": "NN-04",
+      "defect": "Records of a subject that is not in DM",
+      "where": "CM x2",
+      "reason_code": "ORPHAN_REFERENCE",
+      "profile": "T5",
+      "decision": "CORRECT the subject key"
+    },
+    {
+      "id": "NN-05",
+      "defect": "Surrounding whitespace in free text",
+      "where": "CM.RXDDRUG x6, CM.RXDRSD1 x2",
+      "reason_code": null,
+      "profile": "T2",
+      "decision": "RULEPACK trim; without it the text is carried as written"
+    },
+    {
+      "id": "NN-06",
+      "defect": "Same structural key, different result",
+      "where": "LB (subject, visit, test) x2 pairs",
+      "reason_code": "KEY_CONFLICT",
+      "profile": "T5",
+      "decision": "CORRECT one row of each pair"
+    }
+  ],
+  "totals": {
+    "NN-01": {
+      "instances": 4,
+      "cells": 4
+    },
+    "NN-02": {
+      "instances": 1,
+      "cells": 33
+    },
+    "NN-03": {
+      "instances": 1,
+      "cells": 44
+    },
+    "NN-04": {
+      "instances": 2,
+      "cells": 2
+    },
+    "NN-05": {
+      "instances": 1,
+      "cells": 8
+    },
+    "NN-06": {
+      "instances": 2,
+      "cells": 4
+    }
+  },
+  "rows": {
+    "DM": 300,
+    "SV": 600,
+    "VS": 302,
+    "LB": 14433,
+    "CM": 650,
+    "MH": 300
+  },
+  "instances": [
+    {
+      "id": "NN-01",
+      "cells": [
+        {
+          "dataset": "VS",
+          "xpt_row": 301,
+          "column": "*"
+        }
+      ],
+      "reason_code": "DUPLICATE_ROW",
+      "profile": "T5",
+      "decision": "SKIP (NO_INFORMATION: identical on every cell to a loaded row)",
+      "original_xpt_row": 98,
+      "original_record_id": "VS-000098",
+      "expected_final": "NOT_SENT",
+      "source_outcome": "NO_INFORMATION"
+    },
+    {
+      "id": "NN-01",
+      "cells": [
+        {
+          "dataset": "VS",
+          "xpt_row": 302,
+          "column": "*"
+        }
+      ],
+      "reason_code": "DUPLICATE_ROW",
+      "profile": "T5",
+      "decision": "SKIP (NO_INFORMATION: identical on every cell to a loaded row)",
+      "original_xpt_row": 172,
+      "original_record_id": "VS-000172",
+      "expected_final": "NOT_SENT",
+      "source_outcome": "NO_INFORMATION"
+    },
+    {
+      "id": "NN-01",
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 647,
+          "column": "*"
+        }
+      ],
+      "reason_code": "DUPLICATE_ROW",
+      "profile": "T5",
+      "decision": "SKIP (NO_INFORMATION: identical on every cell to a loaded row)",
+      "original_xpt_row": 70,
+      "original_record_id": "CM-000070",
+      "expected_final": "NOT_SENT",
+      "source_outcome": "NO_INFORMATION"
+    },
+    {
+      "id": "NN-01",
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 648,
+          "column": "*"
+        }
+      ],
+      "reason_code": "DUPLICATE_ROW",
+      "profile": "T5",
+      "decision": "SKIP (NO_INFORMATION: identical on every cell to a loaded row)",
+      "original_xpt_row": 563,
+      "original_record_id": "CM-000563",
+      "expected_final": "NOT_SENT",
+      "source_outcome": "NO_INFORMATION"
+    },
+    {
+      "id": "NN-02",
+      "cells": [
+        {
+          "dataset": "DM",
+          "xpt_row": 208,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 209,
+          "column": "RFICDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 210,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 211,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 212,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 213,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 214,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 215,
+          "column": "RFICDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 216,
+          "column": "RFICDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 217,
+          "column": "RFICDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "DM",
+          "xpt_row": 218,
+          "column": "RFICDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 415,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 416,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 417,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 418,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 419,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 420,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 421,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 422,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 423,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 424,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 425,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 426,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 427,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 428,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 429,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 430,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 431,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 432,
+          "column": "SVSTDAT",
+          "ambiguous": false
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 433,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 434,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 435,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        },
+        {
+          "dataset": "SV",
+          "xpt_row": 436,
+          "column": "SVSTDAT",
+          "ambiguous": true
+        }
+      ],
+      "reason_code": "AMBIGUOUS_FORMAT",
+      "profile": "T3",
+      "decision": "signed per-site date policy (ambiguous cells: day and month both <= 12 and different)",
+      "site": "144-1",
+      "format": "MM/DD/YYYY",
+      "base_format": "DD MON YYYY",
+      "ambiguous_cells": 11,
+      "unambiguous_cells": 22
+    },
+    {
+      "id": "NN-03",
+      "cells": [
+        {
+          "dataset": "LB",
+          "xpt_row": 4760,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4760,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4764,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4764,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4821,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4821,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4825,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4825,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4842,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4842,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4846,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4846,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4863,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4863,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4867,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4867,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4924,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4924,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4928,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4928,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4985,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4985,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4989,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 4989,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5046,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5046,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5050,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5050,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5107,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5107,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5111,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5111,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5128,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5128,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5132,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5132,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5189,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5189,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5193,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5193,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5250,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5250,
+          "column": "LBORRESU"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5254,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 5254,
+          "column": "LBORRESU"
+        }
+      ],
+      "reason_code": null,
+      "profile": "T2",
+      "decision": "AMENDMENT normalize_unit g/L -> g/dL, exact factor 1/10",
+      "site": "138-2",
+      "tests": {
+        "LBXHGB": 11,
+        "LBXMC": 11
+      },
+      "from_unit": "g/dL",
+      "to_unit": "g/L",
+      "factor": "10",
+      "conversion_back": "exact (divide by 10)"
+    },
+    {
+      "id": "NN-04",
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 649,
+          "column": "SUBJID"
+        }
+      ],
+      "reason_code": "ORPHAN_REFERENCE",
+      "profile": "T5",
+      "decision": "CORRECT the subject key",
+      "subject": "93179",
+      "true_subject": "93719",
+      "source_xpt_row": 1,
+      "expected_final": "LOADED_CREATED"
+    },
+    {
+      "id": "NN-04",
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 650,
+          "column": "SUBJID"
+        }
+      ],
+      "reason_code": "ORPHAN_REFERENCE",
+      "profile": "T5",
+      "decision": "CORRECT the subject key",
+      "subject": "90429",
+      "true_subject": "94029",
+      "source_xpt_row": 605,
+      "expected_final": "LOADED_CREATED"
+    },
+    {
+      "id": "NN-05",
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 2,
+          "column": "RXDDRUG",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 161,
+          "column": "RXDDRUG",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 12,
+          "column": "RXDDRUG",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 619,
+          "column": "RXDDRUG",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 292,
+          "column": "RXDDRUG",
+          "kind": "leading",
+          "whitespace": "2 SPACES"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 446,
+          "column": "RXDDRUG",
+          "kind": "leading",
+          "whitespace": "2 SPACES"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 247,
+          "column": "RXDRSD1",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        },
+        {
+          "dataset": "CM",
+          "xpt_row": 139,
+          "column": "RXDRSD1",
+          "kind": "trailing",
+          "whitespace": "TAB"
+        }
+      ],
+      "reason_code": null,
+      "profile": "T2",
+      "decision": "RULEPACK trim; without it the text is carried as written",
+      "trailing": "a tab (XPT v5 cannot keep a trailing space)",
+      "trailing_cells": 6,
+      "leading_cells": 2
+    },
+    {
+      "id": "NN-06",
+      "cells": [
+        {
+          "dataset": "LB",
+          "xpt_row": 7763,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 14432,
+          "column": "LBORRES"
+        }
+      ],
+      "reason_code": "KEY_CONFLICT",
+      "profile": "T5",
+      "decision": "CORRECT one row of each pair",
+      "subject": "93744",
+      "visit": "EXAM",
+      "test": "LBXNRBC",
+      "values": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "NN-06",
+      "cells": [
+        {
+          "dataset": "LB",
+          "xpt_row": 6367,
+          "column": "LBORRES"
+        },
+        {
+          "dataset": "LB",
+          "xpt_row": 14433,
+          "column": "LBORRES"
+        }
+      ],
+      "reason_code": "KEY_CONFLICT",
+      "profile": "T5",
+      "decision": "CORRECT one row of each pair",
+      "subject": "93957",
+      "visit": "EXAM",
+      "test": "LBDNENO",
+      "values": [
+        "2",
+        "4"
+      ]
+    }
+  ]
+}

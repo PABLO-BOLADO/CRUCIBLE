@@ -1,0 +1,380 @@
+{
+  "schema": "crucible.resident_expected.v1",
+  "decision": "H-253",
+  "resident_base": {
+    "file": "V_vault/vault.db",
+    "vault_db_sha256_canonical": "cbb430f1f20839572da434e6c1bf020babbdccfcffbcad39057b9558393d93eb",
+    "casebook_version": "1",
+    "casebooks": 20,
+    "snapshot_root": "5ba37b3f3c24d2343368231166aa8f2912ca1178547bd21a338d8482e1383a12",
+    "state": {
+      "casebook_version": "1",
+      "sites": 48,
+      "casebooks": 20,
+      "casebooks_by_origin": {
+        "V_vault": 20
+      },
+      "item_values": 7740,
+      "item_values_by_origin": {
+        "V_vault": 7740
+      },
+      "item_values_by_written_by": {
+        "rule:R02": 20,
+        "site": 7720
+      },
+      "forms_by_name": {
+        "DM": 20,
+        "LB": 40,
+        "VS": 40
+      },
+      "queries_by_origin": {
+        "site": 1
+      },
+      "loads": 0,
+      "loads_by_migration": {},
+      "design_changes": []
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "set": "A_control",
+      "sites_added": [
+        "701",
+        "702",
+        "703",
+        "704",
+        "705",
+        "706",
+        "707",
+        "708",
+        "709",
+        "710",
+        "711",
+        "712",
+        "713",
+        "714",
+        "715",
+        "716",
+        "717",
+        "718"
+      ],
+      "loads": [
+        1
+      ],
+      "migration_id": "MIG-A_control",
+      "loads_this_migration": 1,
+      "load_budget": {
+        "max_loads_per_migration": 7,
+        "used": 1
+      },
+      "design": {
+        "casebook_version_before": "1",
+        "casebook_version_after": "2",
+        "design_changes": [
+          "DC-A-01"
+        ]
+      },
+      "casebooks": {
+        "before": 20,
+        "written": 306,
+        "written_new": 306,
+        "written_existing": 0,
+        "touched_unchanged": 0,
+        "unchanged": 20,
+        "total_after": 326
+      },
+      "non_regression": "PASS",
+      "unchanged_hashes": "5ba37b3f3c24d2343368231166aa8f2912ca1178547bd21a338d8482e1383a12",
+      "snapshot_root_before": "5ba37b3f3c24d2343368231166aa8f2912ca1178547bd21a338d8482e1383a12",
+      "snapshot_root_after": "3619e707665199d45029ee19d458b7c65415a896c0d49ad46eff3137271fe8c0",
+      "state_after": {
+        "casebook_version": "2",
+        "sites": 66,
+        "casebooks": 326,
+        "casebooks_by_origin": {
+          "A_control": 306,
+          "V_vault": 20
+        },
+        "item_values": 1087598,
+        "item_values_by_origin": {
+          "A_control": 1079858,
+          "V_vault": 7740
+        },
+        "item_values_by_written_by": {
+          "migration": 1079604,
+          "rule:R02": 274,
+          "site": 7720
+        },
+        "forms_by_name": {
+          "AE": 1191,
+          "CM": 7510,
+          "DM": 326,
+          "DS": 306,
+          "EX": 591,
+          "LB": 1925,
+          "MH": 1818,
+          "QS": 2618,
+          "VS": 2781
+        },
+        "queries_by_origin": {
+          "migrated": 388,
+          "site": 1,
+          "system": 5
+        },
+        "loads": 1,
+        "loads_by_migration": {
+          "MIG-A_control": 1
+        },
+        "design_changes": [
+          "DC-A-01"
+        ]
+      },
+      "readback": {
+        "equal": 1079604,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 0,
+        "DEST_REJECTED": 0,
+        "HELD": 0,
+        "only_in_v": 254,
+        "system_queries": 5
+      }
+    },
+    {
+      "step": 2,
+      "set": "B_poor",
+      "sites_added": [],
+      "loads": [
+        2,
+        3,
+        4
+      ],
+      "migration_id": "MIG-B_poor",
+      "loads_this_migration": 3,
+      "load_budget": {
+        "max_loads_per_migration": 7,
+        "used": 3
+      },
+      "design": {
+        "casebook_version_before": "2",
+        "casebook_version_after": "7",
+        "design_changes": [
+          "DC-B_poor-01",
+          "DC-B_poor-02",
+          "DC-B_poor-03",
+          "DC-B_poor-04",
+          "DC-B_poor-05"
+        ]
+      },
+      "casebooks": {
+        "before": 326,
+        "written": 50,
+        "written_new": 48,
+        "written_existing": 2,
+        "touched_unchanged": 0,
+        "unchanged": 324,
+        "total_after": 374
+      },
+      "non_regression": "PASS",
+      "unchanged_hashes": "97751a7d9898066057c71a9adc73cbe871884c16884601e15709fd5963a3956b",
+      "snapshot_root_before": "3619e707665199d45029ee19d458b7c65415a896c0d49ad46eff3137271fe8c0",
+      "snapshot_root_after": "b9a1685edb06df09b0103910b0873dcf6ed8e2be4c917d4cf7cf3b761348a027",
+      "state_after": {
+        "casebook_version": "7",
+        "sites": 66,
+        "casebooks": 374,
+        "casebooks_by_origin": {
+          "A_control": 306,
+          "B_poor": 48,
+          "V_vault": 20
+        },
+        "item_values": 1187448,
+        "item_values_by_origin": {
+          "A_control": 1079858,
+          "B_poor": 99850,
+          "V_vault": 7740
+        },
+        "item_values_by_written_by": {
+          "migration": 1178939,
+          "rule:R01": 3,
+          "rule:R02": 786,
+          "site": 7720
+        },
+        "forms_by_name": {
+          "AE": 1339,
+          "AESUPP": 4,
+          "CM": 7697,
+          "CMSUPP": 13,
+          "DM": 374,
+          "DMSUPP": 50,
+          "DS": 306,
+          "EX": 591,
+          "LB": 2439,
+          "LBSUPP": 397,
+          "MH": 1818,
+          "QS": 2618,
+          "SC": 48,
+          "SCSUPP": 2,
+          "SVSUPP": 22,
+          "VS": 3293,
+          "VSSUPP": 22
+        },
+        "queries_by_origin": {
+          "migrated": 495,
+          "site": 1,
+          "system": 8
+        },
+        "loads": 4,
+        "loads_by_migration": {
+          "MIG-A_control": 1,
+          "MIG-B_poor": 3
+        },
+        "design_changes": [
+          "DC-A-01",
+          "DC-B_poor-01",
+          "DC-B_poor-02",
+          "DC-B_poor-03",
+          "DC-B_poor-04",
+          "DC-B_poor-05"
+        ]
+      },
+      "readback": {
+        "equal": 99335,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 515,
+        "DEST_REJECTED": 0,
+        "HELD": 0,
+        "only_in_v": 1087598,
+        "system_queries": 3
+      }
+    },
+    {
+      "step": 3,
+      "set": "C_massive",
+      "sites_added": [],
+      "loads": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "migration_id": "MIG-C_massive",
+      "loads_this_migration": 4,
+      "load_budget": {
+        "max_loads_per_migration": 7,
+        "used": 4
+      },
+      "design": {
+        "casebook_version_before": "7",
+        "casebook_version_after": "8",
+        "design_changes": [
+          "DC-C-01"
+        ]
+      },
+      "casebooks": {
+        "before": 374,
+        "written": 6000,
+        "written_new": 6000,
+        "written_existing": 0,
+        "touched_unchanged": 0,
+        "unchanged": 374,
+        "total_after": 6374
+      },
+      "non_regression": "PASS",
+      "unchanged_hashes": "b9a1685edb06df09b0103910b0873dcf6ed8e2be4c917d4cf7cf3b761348a027",
+      "snapshot_root_before": "b9a1685edb06df09b0103910b0873dcf6ed8e2be4c917d4cf7cf3b761348a027",
+      "snapshot_root_after": "436e34047086d81ae469e67b0462e773e77b01daf5268e44451b6f67466574a0",
+      "state_after": {
+        "casebook_version": "8",
+        "sites": 66,
+        "casebooks": 6374,
+        "casebooks_by_origin": {
+          "A_control": 306,
+          "B_poor": 48,
+          "C_massive": 6000,
+          "V_vault": 20
+        },
+        "item_values": 12072810,
+        "item_values_by_origin": {
+          "A_control": 1079858,
+          "B_poor": 99850,
+          "C_massive": 10885362,
+          "V_vault": 7740
+        },
+        "item_values_by_written_by": {
+          "migration": 11997089,
+          "rule:R01": 6003,
+          "rule:R02": 61998,
+          "site": 7720
+        },
+        "forms_by_name": {
+          "AE": 16289,
+          "AESUPP": 4,
+          "CM": 29027,
+          "CMSUPP": 13,
+          "DM": 6374,
+          "DMSUPP": 50,
+          "DS": 306,
+          "EX": 591,
+          "LB": 63686,
+          "LBSUPP": 397,
+          "MH": 1818,
+          "QS": 2618,
+          "SC": 48,
+          "SCSUPP": 2,
+          "SVSUPP": 22,
+          "VS": 64505,
+          "VSSUPP": 22
+        },
+        "queries_by_origin": {
+          "migrated": 10053,
+          "site": 1,
+          "system": 20
+        },
+        "loads": 8,
+        "loads_by_migration": {
+          "MIG-A_control": 1,
+          "MIG-B_poor": 3,
+          "MIG-C_massive": 4
+        },
+        "design_changes": [
+          "DC-A-01",
+          "DC-B_poor-01",
+          "DC-B_poor-02",
+          "DC-B_poor-03",
+          "DC-B_poor-04",
+          "DC-B_poor-05",
+          "DC-C-01"
+        ]
+      },
+      "readback": {
+        "equal": 10818150,
+        "READBACK_MISMATCH": 0,
+        "missing_in_v": 0,
+        "only_in_v_by_writer": {
+          "rule:R01": 6000,
+          "rule:R02": 61212
+        },
+        "events_unscheduled": 35,
+        "forms": 164739,
+        "item_groups": 1217788,
+        "migrated_queries": 9558,
+        "system_queries": {
+          "R03": 9,
+          "R05": 3
+        },
+        "dm_items": [
+          "AGE",
+          "AGEU",
+          "ARMCD",
+          "BRTHDAT",
+          "COUNTRY",
+          "ETHNIC",
+          "RACE",
+          "RFICDAT",
+          "SEX"
+        ]
+      }
+    }
+  ]
+}

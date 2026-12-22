@@ -1,0 +1,97 @@
+{
+  "set": "V_ist",
+  "generator": {
+    "package": "crucible_testdata",
+    "version": "1.0.0",
+    "lock_sha256": "269886a3b7af5408d401dd6380fea44f99479657975cb47292890e1846e392ad"
+  },
+  "seed": 2503,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": "EXPECTED.json",
+      "bytes": 3632,
+      "sha256": "748f1067daf35741eba28075de687c84d810e6716ff2b8b9624acc01dbf843df"
+    },
+    {
+      "path": "README",
+      "bytes": 4893,
+      "sha256": "959d7703e34e98813bdcb695c4c00252dd03fd0c84e0f1e2a96beb2d85ba8545"
+    },
+    {
+      "path": "cde.json",
+      "bytes": 42923,
+      "sha256": "1b96f7ccd428b40c656f70054f19dc60b27de9c55ed6b0088d995f924941cee1"
+    },
+    {
+      "path": "sds/Codelists.csv",
+      "bytes": 1330,
+      "sha256": "600daecc2e5ac92d5ba174dbfab74515f3855b193ff5339811397668db415209",
+      "rows": 35
+    },
+    {
+      "path": "sds/Forms.csv",
+      "bytes": 499,
+      "sha256": "b9e1a03b8e0a75f97544aaea68bdbe5ab5bb9ebd8374b72000585e40f432acbe",
+      "rows": 9
+    },
+    {
+      "path": "sds/ItemGroups.csv",
+      "bytes": 498,
+      "sha256": "e4fa5945fdddb179aa364d1700dd6304cc06b0709c268f3e4abde247ebc85d6e",
+      "rows": 9
+    },
+    {
+      "path": "sds/Items.csv",
+      "bytes": 8923,
+      "sha256": "46db5c5bd3bd2a941d2c1ce453acc30e56414b321706a462bb0d83274ed45255",
+      "rows": 112
+    },
+    {
+      "path": "sds/Rules.csv",
+      "bytes": 382,
+      "sha256": "c3d8ddc121b3a41e24689bedd6e604649f66a8f1d6678935215ed67226590ef8",
+      "rows": 2
+    },
+    {
+      "path": "sds/Schedule.csv",
+      "bytes": 399,
+      "sha256": "211a4efe8ac725c2906127e3d8f22f6fcee5ecddd147694713f4ac06b61a727b",
+      "rows": 4
+    },
+    {
+      "path": "sds/Study.csv",
+      "bytes": 264,
+      "sha256": "0f9eab090c7632b7df726674bab4b4fda944a31ed79821d4ad4552735872d205",
+      "rows": 6
+    },
+    {
+      "path": "sds/UnitCodelists.csv",
+      "bytes": 137,
+      "sha256": "c7840a08639f0539bb9d29e5404f5741f93e0fa4f7ec2fade5257b03d2aae115",
+      "rows": 4
+    },
+    {
+      "path": "seed.json",
+      "bytes": 160,
+      "sha256": "c3a0b9973fb3cd922a584812f30b4a9cecc3ac0b1db7a1db589da1149dbe338b"
+    },
+    {
+      "path": "sites.csv",
+      "bytes": 1041,
+      "sha256": "395104a41eeeea605aa4fa7e501fde73ecb3c9b0552bdb03a29fdcae2b040518",
+      "rows": 25
+    },
+    {
+      "path": "variants/no_sds/cde.json",
+      "bytes": 42923,
+      "sha256": "1b96f7ccd428b40c656f70054f19dc60b27de9c55ed6b0088d995f924941cee1"
+    },
+    {
+      "path": "vault.db",
+      "bytes": 159744,
+      "sha256_canonical_dump": "728e9388456115567de985dc76089d8afcfde788061bcc61158435d2b1f6249e"
+    }
+  ],
+  "upstream": null
+}

@@ -1,0 +1,8 @@
+id          = "ascii-hyphen"
+version     = 1
+class       = "text"
+priority    = 400
+# B_poor BP-04: Unicode hyphens are replaced by U+002D (HYPHEN-MINUS); every replacement is reported.
+detect      = { kind = "regex", pattern = "[\\x{2010}\\x{2011}\\x{2012}\\x{2013}\\x{2014}\\x{2015}\\x{2212}\\x{FE58}\\x{FE63}\\x{FF0D}]" }
+replace     = { with = "-", report = "each" }
+shape_total = true

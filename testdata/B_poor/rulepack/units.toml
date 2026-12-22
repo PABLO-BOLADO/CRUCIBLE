@@ -1,0 +1,35 @@
+# Exact conversions (docs/13 §5.1). Factors are exact decimals, never floats.
+[[unit]]
+canonical = "kg"
+from      = "kg"
+analyte   = "body_weight"
+factor    = "1"
+scale     = 1
+rounding  = "HALF_EVEN"
+
+[[unit]]
+canonical = "kg"
+from      = "LB"
+analyte   = "body_weight"     # B_poor BP-21: site 003 records weight in pounds
+factor    = "0.45359237"
+scale     = 1
+rounding  = "HALF_EVEN"
+
+[[unit]]
+canonical = "cm"
+from      = "cm"
+analyte   = "body_height"
+factor    = "1"
+scale     = 1
+rounding  = "HALF_EVEN"
+
+[[unit]]
+canonical = "cm"
+from      = "IN"
+analyte   = "body_height"     # B_poor BP-21: site 003 records height in inches
+factor    = "2.54"
+scale     = 1
+rounding  = "HALF_EVEN"
+
+# No mmol/L -> mg/dL entry for glucose: B_poor BP-22 (no exact conversion is declared): the unit is added to
+# LBUNIT by the codelist extension DC-B_poor-03 instead.

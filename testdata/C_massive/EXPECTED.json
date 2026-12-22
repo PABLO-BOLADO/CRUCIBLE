@@ -1,0 +1,3623 @@
+{
+  "set": "C_massive",
+  "design_sha256": "e6988b77ebacd7c1120a3675b7ac455c214f29d6bc3bd0a615b81c261b0d1201",
+  "source": {
+    "datasets": {
+      "DM": {
+        "rows": 6000,
+        "columns": 20,
+        "cells": 120000
+      },
+      "SV": {
+        "rows": 61212,
+        "columns": 11,
+        "cells": 673332
+      },
+      "VS": {
+        "rows": 61212,
+        "columns": 23,
+        "cells": 1407876
+      },
+      "LB": {
+        "rows": 1101816,
+        "columns": 12,
+        "cells": 13221792
+      },
+      "LBLOC": {
+        "rows": 12480,
+        "columns": 17,
+        "cells": 212160
+      },
+      "AE": {
+        "rows": 14950,
+        "columns": 20,
+        "cells": 299000
+      },
+      "CM": {
+        "rows": 21330,
+        "columns": 19,
+        "cells": 405270
+      }
+    },
+    "odm": {
+      "item_data": 2904118,
+      "audit_records": 2904118,
+      "signatures": 171350,
+      "subjects": 6000,
+      "study_events": 64800,
+      "forms": 173057,
+      "item_groups": 177184,
+      "by_transaction": {
+        "Insert": 1328243,
+        "Update": 1575875
+      },
+      "inserts": 1328243,
+      "updates": 1575875,
+      "audit_records_by_dataset": {
+        "DM": 130996,
+        "SV": 172817,
+        "VS": 1466163,
+        "LBLOC": 201177,
+        "AE": 417055,
+        "CM": 515910
+      },
+      "inserts_by_dataset": {
+        "DM": 54214,
+        "SV": 61212,
+        "VS": 795756,
+        "LBLOC": 87335,
+        "AE": 147333,
+        "CM": 182393
+      },
+      "signatures_by_dataset": {
+        "DM": 5940,
+        "SV": 60612,
+        "VS": 60612,
+        "LBLOC": 8279,
+        "AE": 14746,
+        "CM": 21161
+      },
+      "signature_level": "FORM",
+      "signed_casebooks": 5940,
+      "unsigned_casebooks": 60,
+      "log_forms_event_oid": "LOGS"
+    },
+    "queries": {
+      "threads": 9870,
+      "messages": 27380,
+      "by_level": {
+        "ITEM": 9301,
+        "EVENT": 257,
+        "FORM": 312
+      },
+      "carried_by_final_status": {
+        "ANSWERED": 236,
+        "CLOSED": 8910,
+        "OPEN": 412
+      }
+    },
+    "attributes": 144021,
+    "total_rows": 1279000,
+    "total_cells": 16339430,
+    "attributes_by_kind": {
+      "SDV": 62054,
+      "FREEZE": 81967,
+      "LOCK": 0
+    }
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 0
+  },
+  "pairs": [
+    {
+      "source": "DM",
+      "form": "DM",
+      "rows": 6000,
+      "profile": {
+        "T1": 6000,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 6000,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 6000,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "SV",
+      "form": "events",
+      "rows": 61212,
+      "profile": {
+        "T1": 61212,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 61212,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 61212,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "VS",
+      "form": "VS",
+      "rows": 61212,
+      "profile": {
+        "T1": 56360,
+        "T2": 0,
+        "T3": 0,
+        "T4": 4852,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 61206,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 6,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 61212,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "profile_after_amendment": {
+        "T1": 56360,
+        "T2": 4852,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      }
+    },
+    {
+      "source": "LB",
+      "form": "LB",
+      "rows": 1101816,
+      "profile": {
+        "T1": 1099612,
+        "T2": 2204,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 1101793,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 23,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 1101816,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "LBLOC",
+      "form": "LB",
+      "rows": 12480,
+      "profile": {
+        "T1": 8321,
+        "T2": 18,
+        "T3": 4104,
+        "T4": 0,
+        "T5": 37
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 12480,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 12480,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "profile_after_decisions": {
+        "T1": 8323,
+        "T2": 53,
+        "T3": 4104,
+        "T4": 0,
+        "T5": 0,
+        "note": "P-026 (amendment amd_1) T5 -> T2 for 35 rows; 2 rows CORRECT (interventions) -> T1"
+      },
+      "placement": {
+        "direct": 12443,
+        "CORRECT": 2,
+        "assign_unscheduled": 35
+      }
+    },
+    {
+      "source": "AE",
+      "form": "AE",
+      "rows": 14950,
+      "profile": {
+        "T1": 14875,
+        "T2": 75,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 14950,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 14950,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "CM",
+      "form": "CM",
+      "rows": 21330,
+      "profile": {
+        "T1": 21223,
+        "T2": 107,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 21330,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "final_row_status_run": "run_2",
+      "final_row_status_after_run_3": {
+        "LOADED_CREATED": 21330,
+        "LOADED_UPDATED": 0,
+        "LOADED_UNCHANGED": 0,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    }
+  ],
+  "manual_review_count": 37,
+  "patterns": [
+    {
+      "id": "P-017",
+      "reason_code": "AMBIGUOUS_FORMAT",
+      "dataset": "LBLOC",
+      "column": "LBDAT",
+      "cells": 4104,
+      "profile": "T3",
+      "decision": "CHANGE_OPS date-dmy",
+      "by_site": {
+        "024": 571,
+        "026": 400,
+        "029": 433,
+        "030": 494,
+        "031": 270,
+        "032": 605,
+        "037": 408,
+        "041": 354,
+        "043": 569
+      }
+    },
+    {
+      "id": "P-024",
+      "reason_code": "CODELIST_CODE_UNKNOWN (convertible unit)",
+      "dataset": "VS",
+      "column": "WEIGHT/WEIGHTU",
+      "cells": 4843,
+      "sites": [
+        "001",
+        "011",
+        "018"
+      ],
+      "profile": "T4 -> T2",
+      "decision": "CHANGE_OPS normalize_unit lb -> kg (amendment amd_1)"
+    },
+    {
+      "id": "P-025",
+      "reason_code": "OUT_OF_RANGE",
+      "dataset": "VS",
+      "column": "WEIGHT",
+      "cells": 9,
+      "profile": "T4 -> T2",
+      "decision": "ACCEPT (amendment amd_1)",
+      "cells_list": [
+        {
+          "dataset": "VS",
+          "xpt_row": 17828,
+          "column": "WEIGHT",
+          "value": "18.4"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 17917,
+          "column": "WEIGHT",
+          "value": "17.9"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 27516,
+          "column": "WEIGHT",
+          "value": "19.6"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 29560,
+          "column": "WEIGHT",
+          "value": "16.8"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 43780,
+          "column": "WEIGHT",
+          "value": "305.2"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 50111,
+          "column": "WEIGHT",
+          "value": "312.0"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 53600,
+          "column": "WEIGHT",
+          "value": "301.5"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 58982,
+          "column": "WEIGHT",
+          "value": "318.7"
+        },
+        {
+          "dataset": "VS",
+          "xpt_row": 60720,
+          "column": "WEIGHT",
+          "value": "309.9"
+        }
+      ]
+    },
+    {
+      "id": "P-026",
+      "reason_code": "HIERARCHY_INCOMPLETE",
+      "dataset": "LBLOC",
+      "column": "EVENTOID",
+      "rows": 35,
+      "profile": "T5 -> T2",
+      "decision": "CHANGE_OPS assign_unscheduled -> UNS (amendment amd_1)",
+      "unscheduled_instances": 35
+    }
+  ],
+  "defects": [
+    {
+      "id": "ORPHANS",
+      "reason_code": "HIERARCHY_INCOMPLETE",
+      "profile": "T5",
+      "cells": [
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 18,
+          "column": "EVENTOID",
+          "value": "WK20",
+          "record_id": "LL-100018",
+          "subject": "XP301-024-0003",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 433,
+          "column": "EVENTOID",
+          "value": "WK20",
+          "record_id": "LL-100433",
+          "subject": "XP301-024-0051",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1475,
+          "column": "EVENTOID",
+          "value": "WK20",
+          "record_id": "LL-101475",
+          "subject": "XP301-024-0172",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1657,
+          "column": "EVENTOID",
+          "value": "WK24",
+          "record_id": "LL-101657",
+          "subject": "XP301-026-0003",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1759,
+          "column": "EVENTOID",
+          "value": "WK20",
+          "record_id": "LL-101759",
+          "subject": "XP301-026-0016",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 2482,
+          "column": "EVENTOID",
+          "value": "W14",
+          "record_id": "LL-102482",
+          "subject": "XP301-026-0104",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 2655,
+          "column": "EVENTOID",
+          "value": "FU",
+          "record_id": "LL-102655",
+          "subject": "XP301-026-0124",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3461,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-103461",
+          "subject": "XP301-029-0080",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3931,
+          "column": "EVENTOID",
+          "value": "W14",
+          "record_id": "LL-103931",
+          "subject": "XP301-029-0137",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3997,
+          "column": "EVENTOID",
+          "value": "UNS",
+          "record_id": "LL-103997",
+          "subject": "XP301-029-0144",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4207,
+          "column": "EVENTOID",
+          "value": "WK24",
+          "record_id": "LL-104207",
+          "subject": "XP301-030-0025",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4796,
+          "column": "EVENTOID",
+          "value": "W14",
+          "record_id": "LL-104796",
+          "subject": "XP301-030-0098",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4993,
+          "column": "EVENTOID",
+          "value": "W06",
+          "record_id": "LL-104993",
+          "subject": "XP301-030-0122",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 5002,
+          "column": "EVENTOID",
+          "value": "W18",
+          "record_id": "LL-105002",
+          "subject": "XP301-030-0123",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 5903,
+          "column": "EVENTOID",
+          "value": "W10",
+          "record_id": "LL-105903",
+          "subject": "XP301-031-0062",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 6678,
+          "column": "EVENTOID",
+          "value": "EOT",
+          "record_id": "LL-106678",
+          "subject": "XP301-032-0073",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 6984,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-106984",
+          "subject": "XP301-032-0113",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7009,
+          "column": "EVENTOID",
+          "value": "W18",
+          "record_id": "LL-107009",
+          "subject": "XP301-032-0115",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7065,
+          "column": "EVENTOID",
+          "value": "W14",
+          "record_id": "LL-107065",
+          "subject": "XP301-032-0122",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7098,
+          "column": "EVENTOID",
+          "value": "W10",
+          "record_id": "LL-107098",
+          "subject": "XP301-032-0127",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7171,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-107171",
+          "subject": "XP301-032-0135",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7702,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-107702",
+          "subject": "XP301-032-0196",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7831,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-107831",
+          "subject": "XP301-037-0002",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8231,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-108231",
+          "subject": "XP301-037-0054",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8347,
+          "column": "EVENTOID",
+          "value": "W06",
+          "record_id": "LL-108347",
+          "subject": "XP301-037-0066",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8369,
+          "column": "EVENTOID",
+          "value": "W22",
+          "record_id": "LL-108369",
+          "subject": "XP301-037-0068",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8766,
+          "column": "EVENTOID",
+          "value": "WK20",
+          "record_id": "LL-108766",
+          "subject": "XP301-037-0121",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "CORRECT",
+          "corrected_event": "WK16",
+          "placed_event_group_seq": null,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 9295,
+          "column": "EVENTOID",
+          "value": "W14",
+          "record_id": "LL-109295",
+          "subject": "XP301-041-0028",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "CORRECT",
+          "corrected_event": "WK12",
+          "placed_event_group_seq": null,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 9947,
+          "column": "EVENTOID",
+          "value": "W18",
+          "record_id": "LL-109947",
+          "subject": "XP301-041-0107",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10225,
+          "column": "EVENTOID",
+          "value": "W10",
+          "record_id": "LL-110225",
+          "subject": "XP301-043-0033",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10385,
+          "column": "EVENTOID",
+          "value": "WK24",
+          "record_id": "LL-110385",
+          "subject": "XP301-043-0054",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10594,
+          "column": "EVENTOID",
+          "value": "UNS",
+          "record_id": "LL-110594",
+          "subject": "XP301-043-0077",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10990,
+          "column": "EVENTOID",
+          "value": "UNS",
+          "record_id": "LL-110990",
+          "subject": "XP301-043-0124",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11352,
+          "column": "EVENTOID",
+          "value": "WK16",
+          "record_id": "LL-111352",
+          "subject": "XP301-043-0167",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11506,
+          "column": "EVENTOID",
+          "value": "W10",
+          "record_id": "LL-111506",
+          "subject": "XP301-043-0185",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11794,
+          "column": "EVENTOID",
+          "value": "W06",
+          "record_id": "LL-111794",
+          "subject": "XP301-044-0026",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11866,
+          "column": "EVENTOID",
+          "value": "UNS",
+          "record_id": "LL-111866",
+          "subject": "XP301-044-0034",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "corrected_event": null,
+          "placed_event_group_seq": 1,
+          "final_row_status": "LOADED_CREATED"
+        }
+      ]
+    },
+    {
+      "id": "ETHNIC_OTHER_TEXT",
+      "reason_code": "NO_TARGET_ITEM",
+      "dataset": "DM",
+      "column": "ETHOTH",
+      "item_oid": "ETHNIC_OTHER_TEXT",
+      "non_empty_cells": 214,
+      "cells_total": 6000,
+      "triage": "CLINICAL",
+      "outcome": "NEW_ITEM",
+      "decision": "design change DC-C-01 (APPROVED, applied)",
+      "carried_to": "DM.ETHOTH",
+      "final": "MAPPED after casebook version 2"
+    }
+  ],
+  "exclusion_register": {
+    "entries": 38,
+    "by_category": {
+      "audit_trail": 1,
+      "data_item": 34,
+      "query": 1,
+      "query_authorship": 1,
+      "signature": 1
+    },
+    "by_source_outcome": {
+      "NO_INFORMATION": 34,
+      "SPONSOR_DECLINED": 0
+    },
+    "by_triage": {
+      "EMPTY": 4,
+      "REDUNDANT": 23,
+      "TECHNICAL": 7
+    },
+    "archived_only_data": 0,
+    "hierarchy_incomplete_skipped": 0,
+    "accept_unloaded": 0,
+    "detail": [
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "DM",
+          "column": "STUDYID"
+        },
+        "count": 6000,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 6000,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 1
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "DM",
+          "column": "FORMOID"
+        },
+        "count": 6000,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'DM' on every row (the legacy form OID of the pair; DM carries one record per occurrence)",
+          "rows_checked": 6000,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 2
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "DM",
+          "column": "IGOID"
+        },
+        "count": 6000,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'DM' on every row (the legacy item group OID of the pair; DM carries one record per occurrence)",
+          "rows_checked": 6000,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 3
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "DM",
+          "column": "RECORDID"
+        },
+        "count": 6000,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 6000
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 4
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "DM",
+          "column": "AGE"
+        },
+        "count": 6000,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "age in completed years at the SCR event date (SV.SVSTDAT) from DM.BRTHDAT",
+          "rows_checked": 6000,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 5
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "STUDYID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 6
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "FORMOID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'SV' on every row (the legacy form OID of the pair; SV carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 7
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "FORMSEQ"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 1 on every row (the legacy form repeat key; SV carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 8
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "IGOID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'SV' on every row (the legacy item group OID of the pair; SV carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 9
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "IGSEQ"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 1 on every row (the legacy item group repeat key; SV carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 10
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "SV",
+          "column": "RECORDID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 61212
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 11
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "VS",
+          "column": "STUDYID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 12
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "VS",
+          "column": "FORMOID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'VS' on every row (the legacy form OID of the pair; VS carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 13
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "VS",
+          "column": "IGOID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'VS' on every row (the legacy item group OID of the pair; VS carries one record per occurrence)",
+          "rows_checked": 61212,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 14
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "VS",
+          "column": "RECORDID"
+        },
+        "count": 61212,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 61212
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 15
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LB",
+          "column": "STUDYID"
+        },
+        "count": 1101816,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 1101816,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 16
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LB",
+          "column": "ACCSNUM"
+        },
+        "count": 1101816,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "central-lab accession number (provenance source_id of the LB item group)",
+          "rows_checked": 1101816
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 17
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LBLOC",
+          "column": "STUDYID"
+        },
+        "count": 12480,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 12480,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 18
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LBLOC",
+          "column": "FORMOID"
+        },
+        "count": 12480,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'LBLOC' on every row (the legacy form OID of the pair; LBLOC carries one record per occurrence)",
+          "rows_checked": 12480,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 19
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LBLOC",
+          "column": "IGOID"
+        },
+        "count": 12480,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'LBLOC' on every row (the legacy item group OID of the pair; LBLOC carries one record per occurrence)",
+          "rows_checked": 12480,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 20
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LBLOC",
+          "column": "IGSEQ"
+        },
+        "count": 12480,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "rank of the row within (SUBJID, EVENTOID) in source row order",
+          "rows_checked": 12480,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 21
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "LBLOC",
+          "column": "RECORDID"
+        },
+        "count": 12480,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 12480
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 22
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "STUDYID"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 14950,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 23
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "EVENTOID"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "EMPTY",
+        "proof_kind": "all_empty",
+        "proof": {
+          "kind": "all_empty",
+          "rows_checked": 14950,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 24
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "EVENTSEQ"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "EMPTY",
+        "proof_kind": "all_empty",
+        "proof": {
+          "kind": "all_empty",
+          "rows_checked": 14950,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 25
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "FORMOID"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'AE' on every row (the legacy form OID of the pair; AE carries one record per occurrence)",
+          "rows_checked": 14950,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 26
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "IGOID"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'AE' on every row (the legacy item group OID of the pair; AE carries one record per occurrence)",
+          "rows_checked": 14950,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 27
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "AE",
+          "column": "RECORDID"
+        },
+        "count": 14950,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 14950
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 28
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "STUDYID"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'XP-301' (the study of the project and of the vault)",
+          "rows_checked": 21330,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 29
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "EVENTOID"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "EMPTY",
+        "proof_kind": "all_empty",
+        "proof": {
+          "kind": "all_empty",
+          "rows_checked": 21330,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 30
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "EVENTSEQ"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "EMPTY",
+        "proof_kind": "all_empty",
+        "proof": {
+          "kind": "all_empty",
+          "rows_checked": 21330,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 31
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "FORMOID"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'CM' on every row (the legacy form OID of the pair; CM carries one record per occurrence)",
+          "rows_checked": 21330,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 32
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "IGOID"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "REDUNDANT",
+        "proof_kind": "function",
+        "proof": {
+          "kind": "function",
+          "function": "constant 'CM' on every row (the legacy item group OID of the pair; CM carries one record per occurrence)",
+          "rows_checked": 21330,
+          "counter_examples": 0
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 33
+      },
+      {
+        "category": "data_item",
+        "reason_code": "INTENTIONAL_DROP",
+        "source": {
+          "dataset": "CM",
+          "column": "RECORDID"
+        },
+        "count": 21330,
+        "source_outcome": "NO_INFORMATION",
+        "triage": "TECHNICAL",
+        "proof_kind": "closed_list",
+        "proof": {
+          "kind": "closed_list",
+          "profile": "generic_odm",
+          "entry": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 21330
+        },
+        "outcome": "dropped",
+        "kept_in": "legacy archive",
+        "entry": 34
+      },
+      {
+        "category": "query",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "source": {
+          "dataset": "queries",
+          "scope": "form_level"
+        },
+        "count": 312,
+        "outcome": "ARCHIVED_ONLY",
+        "decision": "override ACCEPT (REGULATORY)",
+        "kept_in": "legacy archive",
+        "entry": 35
+      },
+      {
+        "category": "audit_trail",
+        "reason_code": null,
+        "source": {
+          "dataset": "odm.xml",
+          "element": "AuditRecord"
+        },
+        "count": 2904118,
+        "outcome": "ARCHIVED_ONLY",
+        "decision": "policy H-228",
+        "kept_in": "crucible.audit_archive.v1 with the join-key index",
+        "entry": 36
+      },
+      {
+        "category": "signature",
+        "reason_code": null,
+        "source": {
+          "dataset": "odm.xml",
+          "element": "Signature (original signer and date)"
+        },
+        "count": 171350,
+        "outcome": "carried_as_attribute",
+        "decision": "policy H-228",
+        "kept_in": "legacy archive (signatures part)",
+        "entry": 37
+      },
+      {
+        "category": "query_authorship",
+        "reason_code": null,
+        "source": {
+          "dataset": "queries",
+          "scope": "original authors and times of carried queries"
+        },
+        "count": 9558,
+        "outcome": "ARCHIVED_ONLY",
+        "decision": "policy (target attributes them to the migration user)",
+        "kept_in": "legacy archive",
+        "entry": 38
+      }
+    ]
+  },
+  "queries": {
+    "carried": 9558,
+    "not_transferable": 312,
+    "carried_item_level": 9301,
+    "carried_event_level": 257
+  },
+  "audit_archive": {
+    "audit_records": 2904118,
+    "gaps": 0,
+    "join_key_index_source_records": 1279000,
+    "join_key_index_with_dno": 1283788,
+    "without_vault_identity_after_run_2": 29,
+    "without_vault_identity_after_run_3": 0
+  },
+  "package": {
+    "per_level": {
+      "subjects": 6000,
+      "events_occurred": 61212,
+      "events_dno": 4788,
+      "events_unscheduled": 35,
+      "events_logs": 3551,
+      "event_dates": 61247,
+      "forms": 164739,
+      "item_groups": 1217788,
+      "item_values": 10818150
+    },
+    "casebook_version": {
+      "standalone": "2",
+      "resident": "8"
+    },
+    "forms_by_form": {
+      "DM": 6000,
+      "VS": 61212,
+      "LB": 61247,
+      "AE": 14950,
+      "CM": 21330
+    },
+    "item_groups_by_form": {
+      "DM": 6000,
+      "VS": 61212,
+      "LB": 1114296,
+      "AE": 14950,
+      "CM": 21330
+    },
+    "unscheduled": {
+      "event_group": "UNS",
+      "instances": 35,
+      "lb_forms": 35,
+      "lb_item_groups": 35,
+      "item_values": 280,
+      "rule": "assign_unscheduled (docs/21 §0.7): one UNS instance per (subject, legacy visit, collection date); event_group_seq per subject by event date; item-group sequences by assign_sequence (docs/21 §0.6 rule 3: LBDAT, LBTESTCD codelist order, natural key, union_tag)",
+      "instances_list": [
+        {
+          "subject": "XP301-024-0003",
+          "event_group_seq": 1,
+          "event_date": "2025-05-14",
+          "legacy_event": "WK20",
+          "xpt_rows": [
+            18
+          ]
+        },
+        {
+          "subject": "XP301-024-0051",
+          "event_group_seq": 1,
+          "event_date": "2024-12-30",
+          "legacy_event": "WK20",
+          "xpt_rows": [
+            433
+          ]
+        },
+        {
+          "subject": "XP301-024-0172",
+          "event_group_seq": 1,
+          "event_date": "2025-07-16",
+          "legacy_event": "WK20",
+          "xpt_rows": [
+            1475
+          ]
+        },
+        {
+          "subject": "XP301-026-0003",
+          "event_group_seq": 1,
+          "event_date": "2025-07-22",
+          "legacy_event": "WK24",
+          "xpt_rows": [
+            1657
+          ]
+        },
+        {
+          "subject": "XP301-026-0016",
+          "event_group_seq": 1,
+          "event_date": "2025-06-16",
+          "legacy_event": "WK20",
+          "xpt_rows": [
+            1759
+          ]
+        },
+        {
+          "subject": "XP301-026-0104",
+          "event_group_seq": 1,
+          "event_date": "2025-03-13",
+          "legacy_event": "W14",
+          "xpt_rows": [
+            2482
+          ]
+        },
+        {
+          "subject": "XP301-026-0124",
+          "event_group_seq": 1,
+          "event_date": "2025-04-22",
+          "legacy_event": "FU",
+          "xpt_rows": [
+            2655
+          ]
+        },
+        {
+          "subject": "XP301-029-0080",
+          "event_group_seq": 1,
+          "event_date": "2025-04-16",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            3461
+          ]
+        },
+        {
+          "subject": "XP301-029-0137",
+          "event_group_seq": 1,
+          "event_date": "2024-11-20",
+          "legacy_event": "W14",
+          "xpt_rows": [
+            3931
+          ]
+        },
+        {
+          "subject": "XP301-029-0144",
+          "event_group_seq": 1,
+          "event_date": "2024-12-13",
+          "legacy_event": "UNS",
+          "xpt_rows": [
+            3997
+          ]
+        },
+        {
+          "subject": "XP301-030-0025",
+          "event_group_seq": 1,
+          "event_date": "2025-03-14",
+          "legacy_event": "WK24",
+          "xpt_rows": [
+            4207
+          ]
+        },
+        {
+          "subject": "XP301-030-0098",
+          "event_group_seq": 1,
+          "event_date": "2024-10-19",
+          "legacy_event": "W14",
+          "xpt_rows": [
+            4796
+          ]
+        },
+        {
+          "subject": "XP301-030-0122",
+          "event_group_seq": 1,
+          "event_date": "2025-03-14",
+          "legacy_event": "W06",
+          "xpt_rows": [
+            4993
+          ]
+        },
+        {
+          "subject": "XP301-030-0123",
+          "event_group_seq": 1,
+          "event_date": "2025-07-20",
+          "legacy_event": "W18",
+          "xpt_rows": [
+            5002
+          ]
+        },
+        {
+          "subject": "XP301-031-0062",
+          "event_group_seq": 1,
+          "event_date": "2025-04-15",
+          "legacy_event": "W10",
+          "xpt_rows": [
+            5903
+          ]
+        },
+        {
+          "subject": "XP301-032-0073",
+          "event_group_seq": 1,
+          "event_date": "2025-07-30",
+          "legacy_event": "EOT",
+          "xpt_rows": [
+            6678
+          ]
+        },
+        {
+          "subject": "XP301-032-0113",
+          "event_group_seq": 1,
+          "event_date": "2025-04-18",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            6984
+          ]
+        },
+        {
+          "subject": "XP301-032-0115",
+          "event_group_seq": 1,
+          "event_date": "2024-11-15",
+          "legacy_event": "W18",
+          "xpt_rows": [
+            7009
+          ]
+        },
+        {
+          "subject": "XP301-032-0122",
+          "event_group_seq": 1,
+          "event_date": "2025-05-14",
+          "legacy_event": "W14",
+          "xpt_rows": [
+            7065
+          ]
+        },
+        {
+          "subject": "XP301-032-0127",
+          "event_group_seq": 1,
+          "event_date": "2025-04-17",
+          "legacy_event": "W10",
+          "xpt_rows": [
+            7098
+          ]
+        },
+        {
+          "subject": "XP301-032-0135",
+          "event_group_seq": 1,
+          "event_date": "2025-03-27",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            7171
+          ]
+        },
+        {
+          "subject": "XP301-032-0196",
+          "event_group_seq": 1,
+          "event_date": "2025-01-27",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            7702
+          ]
+        },
+        {
+          "subject": "XP301-037-0002",
+          "event_group_seq": 1,
+          "event_date": "2024-09-26",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            7831
+          ]
+        },
+        {
+          "subject": "XP301-037-0054",
+          "event_group_seq": 1,
+          "event_date": "2025-06-19",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            8231
+          ]
+        },
+        {
+          "subject": "XP301-037-0066",
+          "event_group_seq": 1,
+          "event_date": "2024-06-21",
+          "legacy_event": "W06",
+          "xpt_rows": [
+            8347
+          ]
+        },
+        {
+          "subject": "XP301-037-0068",
+          "event_group_seq": 1,
+          "event_date": "2025-02-28",
+          "legacy_event": "W22",
+          "xpt_rows": [
+            8369
+          ]
+        },
+        {
+          "subject": "XP301-041-0107",
+          "event_group_seq": 1,
+          "event_date": "2024-08-27",
+          "legacy_event": "W18",
+          "xpt_rows": [
+            9947
+          ]
+        },
+        {
+          "subject": "XP301-043-0033",
+          "event_group_seq": 1,
+          "event_date": "2025-02-25",
+          "legacy_event": "W10",
+          "xpt_rows": [
+            10225
+          ]
+        },
+        {
+          "subject": "XP301-043-0054",
+          "event_group_seq": 1,
+          "event_date": "2024-12-20",
+          "legacy_event": "WK24",
+          "xpt_rows": [
+            10385
+          ]
+        },
+        {
+          "subject": "XP301-043-0077",
+          "event_group_seq": 1,
+          "event_date": "2024-09-24",
+          "legacy_event": "UNS",
+          "xpt_rows": [
+            10594
+          ]
+        },
+        {
+          "subject": "XP301-043-0124",
+          "event_group_seq": 1,
+          "event_date": "2024-04-26",
+          "legacy_event": "UNS",
+          "xpt_rows": [
+            10990
+          ]
+        },
+        {
+          "subject": "XP301-043-0167",
+          "event_group_seq": 1,
+          "event_date": "2024-09-23",
+          "legacy_event": "WK16",
+          "xpt_rows": [
+            11352
+          ]
+        },
+        {
+          "subject": "XP301-043-0185",
+          "event_group_seq": 1,
+          "event_date": "2025-01-27",
+          "legacy_event": "W10",
+          "xpt_rows": [
+            11506
+          ]
+        },
+        {
+          "subject": "XP301-044-0026",
+          "event_group_seq": 1,
+          "event_date": "2024-04-20",
+          "legacy_event": "W06",
+          "xpt_rows": [
+            11794
+          ]
+        },
+        {
+          "subject": "XP301-044-0034",
+          "event_group_seq": 1,
+          "event_date": "2025-03-20",
+          "legacy_event": "UNS",
+          "xpt_rows": [
+            11866
+          ]
+        }
+      ]
+    },
+    "item_values_by_pair": {
+      "DM->DM": 48214,
+      "VS->VS": 428484,
+      "LB->LB": 9911936,
+      "LBLOC->LB": 99790,
+      "AE->AE": 147333,
+      "CM->CM": 182393
+    },
+    "item_values_detail": {
+      "DM.ETHOTH": 214,
+      "LBLOC rows placed in UNS": 280
+    },
+    "item_value_rule": "non-empty mapped values sent in B (template/mapping_template.json + study entry DM.ETHOTH after DC-C-01): DM 9 items (8 + ETHOTH; AGE is NO_INFORMATION / REDUNDANT, set by rule R01); VS VSPERF + 6 results (unit is part of the value); LB LBSRC (constant) + LBDAT + LBTIM (from LBDTM) + LBTESTCD + LBORRES + LBORRESU + LBORNRLO + LBORNRHI + LBNRIND; LBLOC LBSRC + LBDAT + LBTESTCD + LBORRES + LBORRESU + LBORNRLO + LBORNRHI + LBNRIND; sentinels -> NULL (not counted); AE/CM every non-empty item column; all 12,480 LBLOC rows (2 corrected, 35 placed in UNS)",
+    "item_values_mapped_source_cells": {
+      "total": 8602038,
+      "by_pair": {
+        "DM->DM": 48214,
+        "VS->VS": 428484,
+        "LBLOC->LB": 87310,
+        "AE->AE": 147333,
+        "CM->CM": 182393,
+        "LB->LB": 7708304
+      },
+      "rule": "non-empty source cells mapped to an item (LBDTM once; constant LBSRC not counted); the figure comparable to docs/10 §0.3 'item values'. Readback compares item_values (values in B)."
+    },
+    "run_2_loaded": {
+      "item_values": 10817901,
+      "rejected_vs_values": 42,
+      "held_lb_values": 207,
+      "forms": 164733,
+      "lb_item_groups": 1114273
+    },
+    "run_3_loaded": {
+      "rows_sent": 29,
+      "vs_forms": 6,
+      "lb_item_groups": 23,
+      "item_values": 249,
+      "not_resent": 1278971
+    },
+    "at_close": {
+      "item_values": 10818150,
+      "forms": 164739,
+      "item_groups": 1217788
+    }
+  },
+  "readback": {
+    "run": "run_2",
+    "equal": 10817901,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 67206,
+    "rule_effects": {
+      "R01_AGE": 6000,
+      "R01_AGE_equal_legacy": 5988,
+      "R01_AGE_differs": 12,
+      "R01_AGE_differs_subjects": [
+        "XP301-001-0076",
+        "XP301-004-0008",
+        "XP301-015-0016",
+        "XP301-015-0092",
+        "XP301-024-0002",
+        "XP301-028-0107",
+        "XP301-029-0007",
+        "XP301-032-0022",
+        "XP301-032-0164",
+        "XP301-040-0011",
+        "XP301-043-0160",
+        "XP301-047-0103"
+      ],
+      "R02_BMI": 61206,
+      "R03_system_queries": 9,
+      "R05_system_queries": 3,
+      "R04_system_queries": 0,
+      "R06_system_queries": 0
+    },
+    "DEST_REJECTED": 6,
+    "HELD": 23,
+    "only_in_v": {
+      "subjects": 20,
+      "note": "V_vault's 20 pre-existing casebooks (never compared); in the resident run also every earlier migration's casebooks"
+    },
+    "system_queries": 12,
+    "queries_in_v_after_load": 9570
+  },
+  "inject_files": [
+    "inject/reject.json"
+  ],
+  "variants": {},
+  "profile_rule": "row profile = highest tier of its cells at the first pass, before decisions; template map_enum resolutions and allowed partial dates are T1",
+  "final_row_status_total": {
+    "LOADED_CREATED": 1278971,
+    "LOADED_UPDATED": 0,
+    "LOADED_UNCHANGED": 0,
+    "HELD": 23,
+    "DEST_REJECTED": 6,
+    "NOT_SENT": 0,
+    "ARCHIVED_ONLY": 0
+  },
+  "final_row_status_after_run_3": {
+    "LOADED_CREATED": 1279000,
+    "HELD": 0,
+    "DEST_REJECTED": 0,
+    "NOT_SENT": 0,
+    "ARCHIVED_ONLY": 0
+  },
+  "patterns_cells_total": 8956,
+  "patterns_cells_rule": "cells of P-017 + P-024 + P-025 (P-026 is counted in rows)",
+  "background_defects": {
+    "LB_unit_synonym": {
+      "dataset": "LB",
+      "rows": 11018,
+      "resolution": "template map_enum (T1)"
+    },
+    "LB_sentinel": {
+      "dataset": "LB",
+      "rows": 2204,
+      "resolution": "rulepack sentinel MAP_NULL (T2)"
+    },
+    "LBLOC_sentinel": {
+      "dataset": "LBLOC",
+      "rows": 25,
+      "resolution": "rulepack sentinel MAP_NULL (T2)"
+    },
+    "DM_labels": {
+      "dataset": "DM",
+      "sites": [
+        "021",
+        "025"
+      ],
+      "rows": 126,
+      "resolution": "template map_enum"
+    },
+    "AESEV_labels": {
+      "dataset": "AE",
+      "rows": 299,
+      "resolution": "template map_enum"
+    },
+    "partial_dates": {
+      "AE": 449,
+      "CM": 640,
+      "resolution": "allowed by the design (T1)"
+    },
+    "unicode_hyphens": {
+      "AE": 75,
+      "CM": 107,
+      "resolution": "rulepack ascii_hyphen (T2)"
+    },
+    "rows_with_any_defect_by_dataset": {
+      "DM": 337,
+      "SV": 0,
+      "VS": 4852,
+      "LB": 13222,
+      "LBLOC": 4159,
+      "AE": 811,
+      "CM": 744
+    },
+    "rows_with_any_defect": 24125,
+    "ratio_per_mille": 19
+  },
+  "outcomes": {
+    "columns": {
+      "total": 122,
+      "counts": {
+        "MAPPED": 87,
+        "NO_INFORMATION:EMPTY": 4,
+        "NO_INFORMATION:REDUNDANT": 23,
+        "NO_INFORMATION:TECHNICAL": 7,
+        "NEW_ITEM": 1,
+        "SPONSOR_DECLINED": 0
+      },
+      "mapped_via": {
+        "item": 49,
+        "unit": 6,
+        "structure": 32
+      },
+      "list": [
+        {
+          "dataset": "DM",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 6000,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'DM' on every row (the legacy form OID of the pair; DM carries one record per occurrence)",
+            "rows_checked": 6000,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'DM' on every row (the legacy item group OID of the pair; DM carries one record per occurrence)",
+            "rows_checked": 6000,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 6000
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "AGE",
+          "label": "Age",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "age in completed years at the SCR event date (SV.SVSTDAT) from DM.BRTHDAT",
+            "rows_checked": 6000,
+            "counter_examples": 0
+          },
+          "note": "Vault sets AGE by rule R01 at informed consent; the 12 subjects whose two ages differ are rule effects, not migration differences"
+        },
+        {
+          "dataset": "DM",
+          "column": "ETHOTH",
+          "label": "ETHNIC_OTHER_TEXT",
+          "outcome": "NEW_ITEM",
+          "triage": "CLINICAL",
+          "via": "design_change",
+          "target": "DM.ETHOTH",
+          "design_change": "DC-C-01",
+          "item_oid": "ETHNIC_OTHER_TEXT",
+          "checks": {
+            "EMPTY": false,
+            "REDUNDANT": false,
+            "TECHNICAL": false
+          },
+          "non_empty": 214,
+          "rows_checked": 6000,
+          "carried_after": "casebook version 2 (standalone)"
+        },
+        {
+          "dataset": "SV",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'SV' on every row (the legacy form OID of the pair; SV carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "FORMSEQ",
+          "label": "Legacy form repeat key",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 1 on every row (the legacy form repeat key; SV carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'SV' on every row (the legacy item group OID of the pair; SV carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "IGSEQ",
+          "label": "Legacy item group repeat key",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 1 on every row (the legacy item group repeat key; SV carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 61212
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'VS' on every row (the legacy form OID of the pair; VS carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'VS' on every row (the legacy item group OID of the pair; VS carries one record per occurrence)",
+            "rows_checked": 61212,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 61212
+          }
+        },
+        {
+          "dataset": "LB",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 1101816,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LB",
+          "column": "ACCSNUM",
+          "label": "Accession number",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "central-lab accession number (provenance source_id of the LB item group)",
+            "rows_checked": 1101816
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 12480,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'LBLOC' on every row (the legacy form OID of the pair; LBLOC carries one record per occurrence)",
+            "rows_checked": 12480,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'LBLOC' on every row (the legacy item group OID of the pair; LBLOC carries one record per occurrence)",
+            "rows_checked": 12480,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "column": "IGSEQ",
+          "label": "Legacy item group repeat key",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "rank of the row within (SUBJID, EVENTOID) in source row order",
+            "rows_checked": 12480,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 12480
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 14950,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "EVENTOID",
+          "label": "Legacy event OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "EMPTY",
+          "proof": {
+            "kind": "all_empty",
+            "rows_checked": 14950,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "EVENTSEQ",
+          "label": "Legacy event repeat key",
+          "outcome": "NO_INFORMATION",
+          "triage": "EMPTY",
+          "proof": {
+            "kind": "all_empty",
+            "rows_checked": 14950,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'AE' on every row (the legacy form OID of the pair; AE carries one record per occurrence)",
+            "rows_checked": 14950,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'AE' on every row (the legacy item group OID of the pair; AE carries one record per occurrence)",
+            "rows_checked": 14950,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 14950
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "STUDYID",
+          "label": "Study identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'XP-301' (the study of the project and of the vault)",
+            "rows_checked": 21330,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "EVENTOID",
+          "label": "Legacy event OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "EMPTY",
+          "proof": {
+            "kind": "all_empty",
+            "rows_checked": 21330,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "EVENTSEQ",
+          "label": "Legacy event repeat key",
+          "outcome": "NO_INFORMATION",
+          "triage": "EMPTY",
+          "proof": {
+            "kind": "all_empty",
+            "rows_checked": 21330,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "FORMOID",
+          "label": "Legacy form OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'CM' on every row (the legacy form OID of the pair; CM carries one record per occurrence)",
+            "rows_checked": 21330,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "IGOID",
+          "label": "Legacy item group OID",
+          "outcome": "NO_INFORMATION",
+          "triage": "REDUNDANT",
+          "proof": {
+            "kind": "function",
+            "function": "constant 'CM' on every row (the legacy item group OID of the pair; CM carries one record per occurrence)",
+            "rows_checked": 21330,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "RECORDID",
+          "label": "Legacy record identifier",
+          "outcome": "NO_INFORMATION",
+          "triage": "TECHNICAL",
+          "proof": {
+            "kind": "closed_list",
+            "profile": "generic_odm",
+            "entry": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 21330
+          }
+        }
+      ],
+      "mapped": [
+        "DM.SITEID",
+        "DM.SUBJID",
+        "DM.EVENTOID",
+        "DM.EVENTSEQ",
+        "DM.FORMSEQ",
+        "DM.IGSEQ",
+        "DM.RFICDAT",
+        "DM.BRTHDAT",
+        "DM.AGEU",
+        "DM.SEX",
+        "DM.RACE",
+        "DM.ETHNIC",
+        "DM.COUNTRY",
+        "DM.ARMCD",
+        "SV.SITEID",
+        "SV.SUBJID",
+        "SV.EVENTOID",
+        "SV.EVENTSEQ",
+        "SV.SVSTDAT",
+        "VS.SITEID",
+        "VS.SUBJID",
+        "VS.EVENTOID",
+        "VS.EVENTSEQ",
+        "VS.FORMSEQ",
+        "VS.IGSEQ",
+        "VS.VSPERF",
+        "VS.SYSBP",
+        "VS.SYSBPU",
+        "VS.DIABP",
+        "VS.DIABPU",
+        "VS.PULSE",
+        "VS.PULSEU",
+        "VS.TEMP",
+        "VS.TEMPU",
+        "VS.WEIGHT",
+        "VS.WEIGHTU",
+        "VS.HEIGHT",
+        "VS.HEIGHTU",
+        "LB.SITEID",
+        "LB.SUBJID",
+        "LB.VISIT",
+        "LB.LBDTM",
+        "LB.LBTESTCD",
+        "LB.LBORRES",
+        "LB.LBORRESU",
+        "LB.LBORNRLO",
+        "LB.LBORNRHI",
+        "LB.LBNRIND",
+        "LBLOC.SITEID",
+        "LBLOC.SUBJID",
+        "LBLOC.EVENTOID",
+        "LBLOC.EVENTSEQ",
+        "LBLOC.FORMSEQ",
+        "LBLOC.LBDAT",
+        "LBLOC.LBTESTCD",
+        "LBLOC.LBORRES",
+        "LBLOC.LBORRESU",
+        "LBLOC.LBORNRLO",
+        "LBLOC.LBORNRHI",
+        "LBLOC.LBNRIND",
+        "AE.SITEID",
+        "AE.SUBJID",
+        "AE.FORMSEQ",
+        "AE.IGSEQ",
+        "AE.AESPID",
+        "AE.AETERM",
+        "AE.AESTDAT",
+        "AE.AEENDAT",
+        "AE.AEONGO",
+        "AE.AESEV",
+        "AE.AESER",
+        "AE.AEREL",
+        "AE.AEACN",
+        "AE.AEOUT",
+        "CM.SITEID",
+        "CM.SUBJID",
+        "CM.FORMSEQ",
+        "CM.IGSEQ",
+        "CM.CMTRT",
+        "CM.CMINDC",
+        "CM.CMDOSE",
+        "CM.CMDOSU",
+        "CM.CMDOSFRQ",
+        "CM.CMROUTE",
+        "CM.CMSTDAT",
+        "CM.CMENDAT",
+        "CM.CMONGO"
+      ]
+    },
+    "codelist_values": {
+      "AE.AEONGO": {
+        "distinct": 2,
+        "MAPPED": 2,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "AE.AESEV": {
+        "distinct": 6,
+        "MAPPED": 6,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "CM.CMDOSFRQ": {
+        "distinct": 18,
+        "MAPPED": 18,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "CM.CMDOSU": {
+        "distinct": 6,
+        "MAPPED": 6,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "CM.CMONGO": {
+        "distinct": 2,
+        "MAPPED": 2,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "CM.CMROUTE": {
+        "distinct": 8,
+        "MAPPED": 8,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "DM.ETHNIC": {
+        "distinct": 2,
+        "MAPPED": 2,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "DM.RACE": {
+        "distinct": 7,
+        "MAPPED": 7,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "DM.SEX": {
+        "distinct": 4,
+        "MAPPED": 4,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "LBLOC.LBORRESU": {
+        "distinct": 7,
+        "MAPPED": 7,
+        "NEW_ITEM": 0,
+        "SPONSOR_DECLINED": 0
+      }
+    },
+    "rows": {
+      "by_dataset": {
+        "DM": {
+          "LOADED": 6000,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "SV": {
+          "LOADED": 61212,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "VS": {
+          "LOADED": 61212,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "LB": {
+          "LOADED": 1101816,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "LBLOC": {
+          "LOADED": 12480,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "AE": {
+          "LOADED": 14950,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        },
+        "CM": {
+          "LOADED": 21330,
+          "NO_INFORMATION": 0,
+          "SPONSOR_DECLINED": 0
+        }
+      },
+      "total": {
+        "LOADED": 1279000,
+        "NO_INFORMATION": 0,
+        "SPONSOR_DECLINED": 0
+      },
+      "loaded_by": {
+        "direct": 1278963,
+        "CORRECT": 2,
+        "assign_unscheduled": 35
+      },
+      "loaded_in_run": {
+        "run_2": 1278971,
+        "run_3": 29
+      },
+      "skip": 0,
+      "quarantined_at_signoff2": 0,
+      "held_at_close": 0,
+      "dest_rejected_at_close": 0
+    }
+  },
+  "design_changes": {
+    "final_casebook_version": {
+      "standalone": "2",
+      "resident": "8"
+    },
+    "changes": [
+      {
+        "change_id": "DC-C-01",
+        "file": "design_changes/DC-C-01.json",
+        "dataset": "DM",
+        "kind": "new_items",
+        "base_casebook_version": "1",
+        "applied_casebook_version": "2",
+        "items": [
+          {
+            "form": "DM",
+            "item_group": "DM",
+            "item": "ETHOTH",
+            "label": "Ethnicity, other, specify",
+            "type": "text",
+            "length": 24,
+            "required": false,
+            "rules": [],
+            "decision": "APPROVED",
+            "proposer": "DOM\\jbolado (Operator)",
+            "approver": "DOM\\asanz (Supervisor)"
+          }
+        ],
+        "observed": {
+          "non_empty": 214,
+          "distinct": 12,
+          "max_length": 24,
+          "closed_set": false,
+          "subjects": 214,
+          "sites": 46,
+          "rows_checked": 6000
+        },
+        "sponsor_signoff": "DM-XP301-04-DC1",
+        "verification": "EXACT",
+        "vaultsim_summary": {
+          "change_id": "DC-C-01",
+          "base_version": "1",
+          "new_version": "2",
+          "items_added": [
+            "DM.DM.ETHOTH"
+          ],
+          "forms_added": [],
+          "codes_added": [],
+          "skipped": [],
+          "item_count_after": 76
+        },
+        "items_after": 76,
+        "design_sha256_after": "2edb3cf6ba54137b2f4d065a41d2430c5796a9110f949ffb1bda058355d078c0"
+      }
+    ]
+  },
+  "design_gap": {
+    "proposed_items": 1,
+    "max_new_items_per_study": 10,
+    "blocked": false
+  },
+  "load": {
+    "rejected_forms": [
+      {
+        "key": "002|XP301-002-0006|BL|1|BL|VS|1",
+        "subject": "XP301-002-0006",
+        "post_baseline_creat_held": 5
+      },
+      {
+        "key": "019|XP301-019-0039|BL|1|BL|VS|1",
+        "subject": "XP301-019-0039",
+        "post_baseline_creat_held": 4
+      },
+      {
+        "key": "019|XP301-019-0069|BL|1|BL|VS|1",
+        "subject": "XP301-019-0069",
+        "post_baseline_creat_held": 4
+      },
+      {
+        "key": "027|XP301-027-0074|BL|1|BL|VS|1",
+        "subject": "XP301-027-0074",
+        "post_baseline_creat_held": 4
+      },
+      {
+        "key": "035|XP301-035-0073|BL|1|BL|VS|1",
+        "subject": "XP301-035-0073",
+        "post_baseline_creat_held": 3
+      },
+      {
+        "key": "040|XP301-040-0131|BL|1|BL|VS|1",
+        "subject": "XP301-040-0131",
+        "post_baseline_creat_held": 3
+      }
+    ],
+    "dest_rejected": 6,
+    "held_parent_not_loaded": 23,
+    "held_item_groups": [
+      {
+        "subject": "XP301-002-0006",
+        "event": "WK02",
+        "lb_xpt_row": 28125,
+        "key": "002|XP301-002-0006|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-002-0006",
+        "event": "WK04",
+        "lb_xpt_row": 28143,
+        "key": "002|XP301-002-0006|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-002-0006",
+        "event": "WK08",
+        "lb_xpt_row": 28161,
+        "key": "002|XP301-002-0006|WK08|1|WK08|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-002-0006",
+        "event": "WK12",
+        "lb_xpt_row": 28179,
+        "key": "002|XP301-002-0006|WK12|1|WK12|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-002-0006",
+        "event": "WK16",
+        "lb_xpt_row": 28197,
+        "key": "002|XP301-002-0006|WK16|1|WK16|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0039",
+        "event": "WK02",
+        "lb_xpt_row": 442233,
+        "key": "019|XP301-019-0039|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0039",
+        "event": "WK04",
+        "lb_xpt_row": 442251,
+        "key": "019|XP301-019-0039|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0039",
+        "event": "WK08",
+        "lb_xpt_row": 442269,
+        "key": "019|XP301-019-0039|WK08|1|WK08|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0039",
+        "event": "WK12",
+        "lb_xpt_row": 442287,
+        "key": "019|XP301-019-0039|WK12|1|WK12|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0069",
+        "event": "WK02",
+        "lb_xpt_row": 447705,
+        "key": "019|XP301-019-0069|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0069",
+        "event": "WK04",
+        "lb_xpt_row": 447723,
+        "key": "019|XP301-019-0069|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0069",
+        "event": "WK08",
+        "lb_xpt_row": 447741,
+        "key": "019|XP301-019-0069|WK08|1|WK08|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-019-0069",
+        "event": "WK12",
+        "lb_xpt_row": 447759,
+        "key": "019|XP301-019-0069|WK12|1|WK12|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-027-0074",
+        "event": "WK02",
+        "lb_xpt_row": 613917,
+        "key": "027|XP301-027-0074|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-027-0074",
+        "event": "WK04",
+        "lb_xpt_row": 613935,
+        "key": "027|XP301-027-0074|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-027-0074",
+        "event": "WK08",
+        "lb_xpt_row": 613953,
+        "key": "027|XP301-027-0074|WK08|1|WK08|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-027-0074",
+        "event": "WK12",
+        "lb_xpt_row": 613971,
+        "key": "027|XP301-027-0074|WK12|1|WK12|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-035-0073",
+        "event": "WK02",
+        "lb_xpt_row": 804213,
+        "key": "035|XP301-035-0073|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-035-0073",
+        "event": "WK04",
+        "lb_xpt_row": 804231,
+        "key": "035|XP301-035-0073|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-035-0073",
+        "event": "WK08",
+        "lb_xpt_row": 804249,
+        "key": "035|XP301-035-0073|WK08|1|WK08|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-040-0131",
+        "event": "WK02",
+        "lb_xpt_row": 931131,
+        "key": "040|XP301-040-0131|WK02|1|WK02|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-040-0131",
+        "event": "WK04",
+        "lb_xpt_row": 931149,
+        "key": "040|XP301-040-0131|WK04|1|WK04|LB|1|LB|9"
+      },
+      {
+        "subject": "XP301-040-0131",
+        "event": "WK08",
+        "lb_xpt_row": 931167,
+        "key": "040|XP301-040-0131|WK08|1|WK08|LB|1|LB|9"
+      }
+    ],
+    "vaultsim_failed_parent_item_groups": 6,
+    "dependency": "post-Baseline LB item groups with LBTESTCD = CREAT depend on the subject's BL VS form (docs/23 §2.3; declared by the plan, not by vaultsim)",
+    "run_2": {
+      "dest_rejected": 6,
+      "held": 23
+    },
+    "run_3": {
+      "parent_run": "run_2",
+      "sent": 29,
+      "inject": null,
+      "dest_rejected": 0,
+      "held": 0,
+      "loaded": 29
+    },
+    "at_close": {
+      "dest_rejected": 0,
+      "held": 0,
+      "quarantined": 0
+    }
+  },
+  "readback_after_run_3": {
+    "equal": 10818150,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 67212,
+    "rule_effects": {
+      "R01_AGE": 6000,
+      "R02_BMI": 61212,
+      "R03_system_queries": 9,
+      "R05_system_queries": 3
+    },
+    "DEST_REJECTED": 0,
+    "HELD": 0
+  },
+  "lineage": {
+    "a_cells_total": 16339430,
+    "a_cells_by_outcome": {
+      "MAPPED (item)": 8679238,
+      "MAPPED (structure)": 4161088,
+      "MAPPED (unit)": 367272,
+      "NEW_ITEM": 6000,
+      "NO_INFORMATION:EMPTY": 72560,
+      "NO_INFORMATION:REDUNDANT": 1774272,
+      "NO_INFORMATION:TECHNICAL": 1279000
+    },
+    "a_cells_consumed_by_b": 13213598,
+    "a_cells_no_information": 3125832,
+    "a_cells_sponsor_declined": 0,
+    "unexplained_ab": 0,
+    "b_item_values": 10818150,
+    "abv_after_run_2": {
+      "pending_rows": 29,
+      "pending_item_values": 249,
+      "note": "DEST_REJECTED + HELD; the close act is refused until run_3"
+    },
+    "unexplained_abv": 0,
+    "v_values_traced_to_a_after_run_3": 10818150,
+    "rule_effect_values": {
+      "R01_AGE": 6000,
+      "R02_BMI": 61212
+    },
+    "rule_effect_system_queries": 12,
+    "rule": "every cell of A is consumed by B (MAPPED via item, unit or structure, or NEW_ITEM carried after DC-C-01) or has a proven NO_INFORMATION outcome; every value of V written by CRUCIBLE equals readback_normalize(wire_encode(transform(A))) or is a rule effect (R01, R02)"
+  },
+  "modes": {
+    "standalone": {
+      "vault": "fresh copy of V_vault/vault.db",
+      "sites_registered_before": [],
+      "sites_used": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "016",
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "026",
+        "027",
+        "028",
+        "029",
+        "030",
+        "031",
+        "032",
+        "033",
+        "034",
+        "035",
+        "036",
+        "037",
+        "038",
+        "039",
+        "040",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046",
+        "047",
+        "048"
+      ],
+      "base_casebook_version": "1",
+      "final_casebook_version": "2",
+      "casebooks_written": 6000,
+      "casebooks_preexisting_unchanged": 20,
+      "loads": [
+        "run_2: L1 events+DM+VS, L2 LB+AE+CM, L3 queries+attributes",
+        "run_3: L4 corrective (6 VS forms + 23 LB item groups)"
+      ],
+      "loads_this_migration": 4
+    },
+    "resident": {
+      "step": 3,
+      "base_casebook_version": "7",
+      "final_casebook_version": "8",
+      "casebooks_written": 6000,
+      "loads": [
+        "run_2: L1 events+DM+VS, L2 LB+AE+CM, L3 queries+attributes",
+        "run_3: L4 corrective (6 VS forms + 23 LB item groups)"
+      ],
+      "loads_this_migration": 4,
+      "figures": "identical to standalone except the casebook version labels (the S11 budget is per migration, so the plan's 4 loads are used in both modes); resident counts in testdata/RESIDENT_EXPECTED.json"
+    }
+  },
+  "roles": {
+    "lbloc_sites": [
+      "024",
+      "026",
+      "029",
+      "030",
+      "031",
+      "032",
+      "037",
+      "041",
+      "043",
+      "044"
+    ],
+    "iso_date_site": "044",
+    "p024_sites": [
+      "001",
+      "011",
+      "018"
+    ],
+    "label_sites": [
+      "021",
+      "025"
+    ]
+  },
+  "sites": [
+    {
+      "site": "001",
+      "country": "USA",
+      "subjects": 145
+    },
+    {
+      "site": "002",
+      "country": "ESP",
+      "subjects": 198
+    },
+    {
+      "site": "003",
+      "country": "USA",
+      "subjects": 69
+    },
+    {
+      "site": "004",
+      "country": "DEU",
+      "subjects": 185
+    },
+    {
+      "site": "005",
+      "country": "USA",
+      "subjects": 68
+    },
+    {
+      "site": "006",
+      "country": "USA",
+      "subjects": 149
+    },
+    {
+      "site": "007",
+      "country": "USA",
+      "subjects": 163
+    },
+    {
+      "site": "008",
+      "country": "USA",
+      "subjects": 77
+    },
+    {
+      "site": "009",
+      "country": "USA",
+      "subjects": 76
+    },
+    {
+      "site": "010",
+      "country": "USA",
+      "subjects": 81
+    },
+    {
+      "site": "011",
+      "country": "USA",
+      "subjects": 209
+    },
+    {
+      "site": "012",
+      "country": "USA",
+      "subjects": 73
+    },
+    {
+      "site": "013",
+      "country": "USA",
+      "subjects": 183
+    },
+    {
+      "site": "014",
+      "country": "USA",
+      "subjects": 202
+    },
+    {
+      "site": "015",
+      "country": "USA",
+      "subjects": 199
+    },
+    {
+      "site": "016",
+      "country": "USA",
+      "subjects": 107
+    },
+    {
+      "site": "017",
+      "country": "USA",
+      "subjects": 65
+    },
+    {
+      "site": "018",
+      "country": "USA",
+      "subjects": 118
+    },
+    {
+      "site": "019",
+      "country": "CAN",
+      "subjects": 114
+    },
+    {
+      "site": "020",
+      "country": "CAN",
+      "subjects": 94
+    },
+    {
+      "site": "021",
+      "country": "CAN",
+      "subjects": 63
+    },
+    {
+      "site": "022",
+      "country": "CAN",
+      "subjects": 146
+    },
+    {
+      "site": "023",
+      "country": "GBR",
+      "subjects": 87
+    },
+    {
+      "site": "024",
+      "country": "GBR",
+      "subjects": 191
+    },
+    {
+      "site": "025",
+      "country": "GBR",
+      "subjects": 63
+    },
+    {
+      "site": "026",
+      "country": "GBR",
+      "subjects": 143
+    },
+    {
+      "site": "027",
+      "country": "GBR",
+      "subjects": 147
+    },
+    {
+      "site": "028",
+      "country": "GBR",
+      "subjects": 143
+    },
+    {
+      "site": "029",
+      "country": "DEU",
+      "subjects": 144
+    },
+    {
+      "site": "030",
+      "country": "DEU",
+      "subjects": 167
+    },
+    {
+      "site": "031",
+      "country": "DEU",
+      "subjects": 91
+    },
+    {
+      "site": "032",
+      "country": "DEU",
+      "subjects": 206
+    },
+    {
+      "site": "033",
+      "country": "DEU",
+      "subjects": 71
+    },
+    {
+      "site": "034",
+      "country": "DEU",
+      "subjects": 69
+    },
+    {
+      "site": "035",
+      "country": "DEU",
+      "subjects": 215
+    },
+    {
+      "site": "036",
+      "country": "ESP",
+      "subjects": 118
+    },
+    {
+      "site": "037",
+      "country": "ESP",
+      "subjects": 150
+    },
+    {
+      "site": "038",
+      "country": "ESP",
+      "subjects": 78
+    },
+    {
+      "site": "039",
+      "country": "ESP",
+      "subjects": 73
+    },
+    {
+      "site": "040",
+      "country": "ESP",
+      "subjects": 178
+    },
+    {
+      "site": "041",
+      "country": "ESP",
+      "subjects": 109
+    },
+    {
+      "site": "042",
+      "country": "ESP",
+      "subjects": 140
+    },
+    {
+      "site": "043",
+      "country": "POL",
+      "subjects": 195
+    },
+    {
+      "site": "044",
+      "country": "POL",
+      "subjects": 105
+    },
+    {
+      "site": "045",
+      "country": "POL",
+      "subjects": 76
+    },
+    {
+      "site": "046",
+      "country": "POL",
+      "subjects": 84
+    },
+    {
+      "site": "047",
+      "country": "POL",
+      "subjects": 107
+    },
+    {
+      "site": "048",
+      "country": "POL",
+      "subjects": 66
+    }
+  ],
+  "lbloc_date_census": {
+    "iso": 883,
+    "dmy_day_gt_12": 7137,
+    "dmy_day_eq_month": 356,
+    "dmy_ambiguous": 4104,
+    "sentinel": 0,
+    "total": 12480
+  }
+}

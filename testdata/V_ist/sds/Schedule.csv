@@ -1,0 +1,5 @@
+order,event_group,event_group_label,repeating,event,event_label,has_date,window_anchor,window_target_day,window_minus,window_plus,forms
+1,RAND,Randomisation,N,RAND,Randomisation,N,,,,,DM RAND ALLOC
+2,D14,Day 14 / discharge,N,D14,Day 14 / discharge,N,,,,,TRT14 EVT14 DX14 DISCH
+3,M6,Six-month follow-up,N,M6,Six-month follow-up,N,,,,,FU6
+4,ANL,Analysis variables,N,ANL,Analysis variables,N,,,,,DERIV

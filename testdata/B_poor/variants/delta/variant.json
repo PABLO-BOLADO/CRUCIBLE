@@ -1,0 +1,218 @@
+{
+  "variant": "delta",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "source/AE.xpt",
+      "sha256": "d6352df945f5d3bdbf859dba6b432d1ff95a37a9846a3d4c1a5ead5c4cae88ac",
+      "bytes": 58880,
+      "base_sha256": "e5219ee027d85e30e603a316075178b05fa0ca263363559f0f2bcce8ad990d29"
+    },
+    {
+      "path": "source/DM.xpt",
+      "sha256": "83e9bf357b99336d03398faa5db451378c0eb2174a1302f4b0c83a7deb09b9f0",
+      "bytes": 12000,
+      "base_sha256": "e8b164672b172d183e53bd2d087f9e0f48ea1b2314c445ba09c876ac288b0df0"
+    },
+    {
+      "path": "source/LB.xpt",
+      "sha256": "28afb8338c28183f5d962d9e5edbd0926375b8d86fa0bc2edff3795d8f6564ad",
+      "bytes": 864560,
+      "base_sha256": "ee1fb988b7f25c9851cba7e0594d9e7d08cebc58a5d8598ddfb437f5d99a97db"
+    },
+    {
+      "path": "source/SC.xpt",
+      "sha256": "5b5fb746be6b9d1917a13099ec44bd71191f540dab0db6a7062363f4b36f09cb",
+      "bytes": 7520,
+      "base_sha256": "f0a7e694613e9ab6bcaa49c405ee016b75bc635a42dc9b5683d08bd8b9397c0c"
+    },
+    {
+      "path": "source/SV.xpt",
+      "sha256": "e92733a66dd1b5ec39ce1badd6e849c88a18b7fc17e39041c4b933ab67910a90",
+      "bytes": 48640,
+      "base_sha256": "7ad9bf6416f5c5ebd4a32ae98a2908581b919ca1da608cca8ddc62dafc0a9fcc"
+    },
+    {
+      "path": "source/VS.xpt",
+      "sha256": "a8870ccefcd41d0a293881fa686ce140df657d63282c5e3a4765711f2591e2b9",
+      "bytes": 89360,
+      "base_sha256": "008552001005f14723e07902b2aa27ffd2ff654f8dd5397d9febd4f8c46a5267"
+    },
+    {
+      "path": "source/odm.xml",
+      "sha256": "dba5e25ddf94b5f995dee5f132197dbecd1acec70d0f8b3d0a22d30d1a3672f2",
+      "bytes": 5811237,
+      "base_sha256": "1f37a8c21e7c78d501c24151459eaaaa923dca1a99de5a94a1c300ad4c98b67b"
+    },
+    {
+      "path": "source/package.json",
+      "sha256": "97f34a1aad4294d1a43612b37fa7db5ea77d306d872a7e30c9d3af6cb23dddb6",
+      "bytes": 23194,
+      "base_sha256": "b6e5a63e7a1e2f8f925a7db8184e2ec1cb8e950bdcd20a369e4502f727075b01"
+    }
+  ],
+  "adds": [
+    {
+      "path": "edit.json",
+      "sha256": "37d185ef3fb70aed011d56f4018386ce27e6b87102ae5eaf6f898756a1b4c26a",
+      "bytes": 179
+    }
+  ],
+  "defect": "BP-36",
+  "change": "the same study two weeks later: 2 subjects added at site 003 (SCR and BL), 12 VS pulse values changed, 1 AE form removed (ODM TransactionType Remove); after the first load, `vaultsim edit` applies edit.json to the loaded value of the first changed cell",
+  "detail": {
+    "added_subjects": [
+      "XP301-003-8017",
+      "XP301-003-8018"
+    ],
+    "added_rows": {
+      "DM": 2,
+      "LB": 72,
+      "SC": 2,
+      "SV": 4,
+      "VS": 4
+    },
+    "cloned_from": "XP301-003-8003",
+    "changed": [
+      {
+        "dataset": "VS",
+        "record_id": "VS-001-8005-WK20-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "61",
+        "new": "64",
+        "subject": "XP301-001-8005",
+        "event": "WK20"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-001-8007-WK12-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "68",
+        "new": "71",
+        "subject": "XP301-001-8007",
+        "event": "WK12"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-001-8012-WK20-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "67",
+        "new": "70",
+        "subject": "XP301-001-8012",
+        "event": "WK20"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-001-8014-WK04-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "77",
+        "new": "80",
+        "subject": "XP301-001-8014",
+        "event": "WK04"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-001-8014-EOT-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "86",
+        "new": "89",
+        "subject": "XP301-001-8014",
+        "event": "EOT"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8001-WK24-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "76",
+        "new": "79",
+        "subject": "XP301-002-8001",
+        "event": "WK24"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8003-FU-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "69",
+        "new": "72",
+        "subject": "XP301-002-8003",
+        "event": "FU"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8004-FU-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "71",
+        "new": "74",
+        "subject": "XP301-002-8004",
+        "event": "FU"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8009-WK02-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "71",
+        "new": "74",
+        "subject": "XP301-002-8009",
+        "event": "WK02"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8010-WK04-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "73",
+        "new": "76",
+        "subject": "XP301-002-8010",
+        "event": "WK04"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8012-WK08-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "74",
+        "new": "77",
+        "subject": "XP301-002-8012",
+        "event": "WK08"
+      },
+      {
+        "dataset": "VS",
+        "record_id": "VS-002-8015-WK08-1-1",
+        "column": "PULSE",
+        "item": "VSORRES_PULSE",
+        "old": "65",
+        "new": "68",
+        "subject": "XP301-002-8015",
+        "event": "WK08"
+      }
+    ],
+    "removed": {
+      "dataset": "AE",
+      "record_id": "AE-002-8012-LOGS-2-1",
+      "subject": "XP301-002-8012"
+    },
+    "note": "Added subjects copy the data of an existing site 003 subject (new keys, record ids and accession numbers); their VS rows carry BP-21 like every VS row of site 003"
+  },
+  "expected": {
+    "extract_diff": {
+      "ADDED": 84,
+      "ADDED_subjects": 2,
+      "CHANGED": 12,
+      "REMOVED": 1
+    },
+    "edit": {
+      "key": "001|XP301-001-8005|WK20|1|WK20|VS|1|VS|1|VSORRES_PULSE",
+      "corrective_reload": "HELD",
+      "reason_code": "DEST_MODIFIED_SINCE_LOAD"
+    }
+  }
+}

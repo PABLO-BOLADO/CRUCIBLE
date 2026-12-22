@@ -1,0 +1,20 @@
+{
+  "release": "2026-09-25",
+  "package": "SDTM Terminology (NCI EVS, tab-delimited text)",
+  "url": "https://evs.nci.nih.gov/ftp1/CDISC/SDTM/Archive/SDTM/SDTM%20Terminology%202026-09-25.txt",
+  "publication_date_stamp_url": "https://evs.nci.nih.gov/ftp1/CDISC/SDTM/Archive/SDTM/SDTM%20Publication%20Date%20Stamp%202026-09-25.txt",
+  "file": "SDTM_Terminology_2026-09-25.txt",
+  "bytes": 13848826,
+  "sha256": "9e8117a90e28e5aade3ac2d52fe1b60adfcccc92a8894891f04ad05c7cf1f88d",
+  "licence": "CDISC Controlled Terminology, published by NCI EVS (CC BY 4.0 as recorded in docs/25 §9; to be confirmed for this release)",
+  "note": "Pinned to NCI EVS's dated archive copy of the release (CDISC/SDTM/Archive/SDTM/, listed through https://evs.nci.nih.gov/ftp1/folder?folder=CDISC/SDTM/Archive/SDTM/). Verified 2026-12-07: byte-identical to the file served at current_url for release 2026-09-25 (same SHA-256), so the pin no longer breaks when NCI publishes the next quarter. The file is cached in gen/ct/ (not committed). Re-pinning to another release is a reviewed change (new lock, regenerate V_vault).",
+  "verification": [
+    "RACE: docs/25 2.4 names C74457 (RACE); release 2026-09-25 has no C74457. The design uses C128689 (Race As Collected, RACEC), which holds every design term; 'NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER' is now 'NATIVE HAWAIIAN OR PACIFIC ISLANDER' (same concept C41219).",
+    "ETHNIC: docs/25 2.4 names C66790 (ETHNIC); release 2026-09-25 has no C66790. The design uses C128690 (Ethnicity As Collected, ETHNICC), which holds every design term.",
+    "LBTESTCD: BUN is not a submission value of C65047; the design keeps code BUN with CT submission value UREAN (Urea Nitrogen, C125949).",
+    "LBUNIT: 10^3/uL, 10^6/uL, pg/mL and uIU/mL are CT synonyms, not submission values; the design keeps those labels with submission values 10^9/L, 10^12/L, ng/L and mIU/L.",
+    "CMDOSU: the CT submission values are gtt, Tbsp, tsp (lower/mixed case, as in the pilot) and in (the pilot writes IN); % (v/v) is %(v/v) in CT.",
+    "FREQ: the pilot's CMDOSFRQ values include Q3H and QOD (not Q12H and Q2H); EVERY MORNING maps to CT QAM and EVERY NIGHT to CT QN (C139178, 'Every night'); TWICE is a CT term; OTHER, Q4S, QS and TIS are sponsor entries."
+  ],
+  "current_url": "https://evs.nci.nih.gov/ftp1/CDISC/SDTM/SDTM%20Terminology.txt"
+}

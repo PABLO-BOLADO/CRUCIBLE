@@ -1,0 +1,218 @@
+{
+  "set": "N_nhanes",
+  "generator": {
+    "package": "crucible_testdata",
+    "version": "1.0.0",
+    "lock_sha256": "269886a3b7af5408d401dd6380fea44f99479657975cb47292890e1846e392ad"
+  },
+  "seed": 2518,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": "EXPECTED.json",
+      "bytes": 10347,
+      "sha256": "1a98c8f3fec97859cd0d3152761367786d87b316343889a1bd7bdc9da0ab844c"
+    },
+    {
+      "path": "README",
+      "bytes": 5894,
+      "sha256": "133b4615de457639eae41a4b15a31cb2a0f94c5b2374fc0be1f00f2dd2ad7ec5"
+    },
+    {
+      "path": "UPSTREAM.lock.json",
+      "bytes": 2455,
+      "sha256": "c4dd079a12b030d8817430efbc8c14766bb171992ee341e013bac2c2d4ebb878"
+    },
+    {
+      "path": "inspect.db",
+      "bytes": 6201344,
+      "sha256_canonical_dump": "0c1937e3a3291de08c2c11b9e53d1f6124461f9eec6c02496ebd7b56c5048c1f"
+    },
+    {
+      "path": "seed.json",
+      "bytes": 163,
+      "sha256": "1b16eb242af61c5565ae2083cddd88c569e463e75223effca51d7ccbce418d9b"
+    },
+    {
+      "path": "source/CM.xpt",
+      "bytes": 220960,
+      "sha256": "c35a06e3b7a9701384bb2e3161552d93282235f4f161ad6f77a86f4274aa62aa",
+      "rows": 646
+    },
+    {
+      "path": "source/DM.xpt",
+      "bytes": 57760,
+      "sha256": "bb51093aff2baddcb16b3aa5d87168181cc14c2734f1fb633821fe3b0e7f31c6",
+      "rows": 300
+    },
+    {
+      "path": "source/LB.xpt",
+      "bytes": 1560720,
+      "sha256": "5e7915db73846c8f5ce4d2f0864ffed1e805679a6c70f465bbf9d9b3783fe048",
+      "rows": 14431
+    },
+    {
+      "path": "source/MH.xpt",
+      "bytes": 70240,
+      "sha256": "cb5d74ca76f0f56ba45485c663509a829beafdff9d206d575dbc1c0fb7fc2bc7",
+      "rows": 300
+    },
+    {
+      "path": "source/SV.xpt",
+      "bytes": 58400,
+      "sha256": "8ffec6ae60c6e31484173f99065f55a512a48527a98cf71f1b19dea4d46ff77a",
+      "rows": 600
+    },
+    {
+      "path": "source/VS.xpt",
+      "bytes": 55760,
+      "sha256": "92f46d9d3240172aaac3527a143982edd76e5a61af41c447ae8061bed3bf0122",
+      "rows": 300
+    },
+    {
+      "path": "source/attributes.csv",
+      "bytes": 35967,
+      "sha256": "43e3a011d81cd4114856cfd3ee684e333eb3793bd0361629d43e03f5f1f0c58e",
+      "rows": 525
+    },
+    {
+      "path": "source/odm.xml",
+      "bytes": 12358294,
+      "sha256": "7470147ddaa4cb15079daed37fe998e6408f44a0a9bc01e1267a005495e0863f"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 38422,
+      "sha256": "22c81b319cef392de83e2d8035f379630590368fd13da7a6f0e33670d9933735"
+    },
+    {
+      "path": "source/queries.csv",
+      "bytes": 21523,
+      "sha256": "ccf3925baf6974e4f165c989503ab7ed1135212870a2dc91c14efa972a190b27",
+      "rows": 137
+    },
+    {
+      "path": "variants/seeded_defects/defects.json",
+      "bytes": 17615,
+      "sha256": "ac3e82ab6bcece13697976d8597ae89e8e6c0a9c337fe10164f7f6df3e3717d8"
+    },
+    {
+      "path": "variants/seeded_defects/inspect.db",
+      "bytes": 6221824,
+      "sha256_canonical_dump": "7ddec5cae5e9e29a6321af35fdfd8fa5b8ec57ce6c978de335a7e443f815c971"
+    },
+    {
+      "path": "variants/seeded_defects/source/CM.xpt",
+      "bytes": 222960,
+      "sha256": "d6439ff567d07d524768393126cddf8d7ca6da108365760e5ef24867617946da",
+      "rows": 650
+    },
+    {
+      "path": "variants/seeded_defects/source/DM.xpt",
+      "bytes": 57760,
+      "sha256": "04495bcce6a913324ce4a3d0de2d70df9a48631c6e81d45fa78079551b904a50",
+      "rows": 300
+    },
+    {
+      "path": "variants/seeded_defects/source/LB.xpt",
+      "bytes": 1560960,
+      "sha256": "47271ec12833126349d908c1e5cfdef326e93db4208830fb478f519ceea4417c",
+      "rows": 14433
+    },
+    {
+      "path": "variants/seeded_defects/source/MH.xpt",
+      "bytes": 70240,
+      "sha256": "cb5d74ca76f0f56ba45485c663509a829beafdff9d206d575dbc1c0fb7fc2bc7",
+      "rows": 300
+    },
+    {
+      "path": "variants/seeded_defects/source/SV.xpt",
+      "bytes": 58400,
+      "sha256": "cefe6221e35436d24918a052039bc91174f17f2c1857b74253cf23879b9b1e83",
+      "rows": 600
+    },
+    {
+      "path": "variants/seeded_defects/source/VS.xpt",
+      "bytes": 56080,
+      "sha256": "d9ed6109691a133d457c4e07d453518b6da1c23210bfee76a7d70fa35d53d8fe",
+      "rows": 302
+    },
+    {
+      "path": "variants/seeded_defects/source/attributes.csv",
+      "bytes": 35967,
+      "sha256": "43e3a011d81cd4114856cfd3ee684e333eb3793bd0361629d43e03f5f1f0c58e",
+      "rows": 525
+    },
+    {
+      "path": "variants/seeded_defects/source/odm.xml",
+      "bytes": 12365221,
+      "sha256": "45ebdbbdd5aab81bca68e08639547d7e1495510098020aa86f07fde9bef66c6c"
+    },
+    {
+      "path": "variants/seeded_defects/source/package.json",
+      "bytes": 38422,
+      "sha256": "623aed096261fab553bb56e8201527df3587a7c9a912b2a7dcd3889365d656fc"
+    },
+    {
+      "path": "variants/seeded_defects/source/queries.csv",
+      "bytes": 21523,
+      "sha256": "ccf3925baf6974e4f165c989503ab7ed1135212870a2dc91c14efa972a190b27",
+      "rows": 137
+    }
+  ],
+  "upstream": {
+    "source": "https://wwwn.cdc.gov/nchs/nhanes/",
+    "cycle": "2017-2018",
+    "files": [
+      {
+        "name": "DEMO_J",
+        "dataset": "DM",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+        "bytes": 3412720,
+        "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+      },
+      {
+        "name": "BPX_J",
+        "dataset": "VS",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt",
+        "bytes": 1466000,
+        "sha256": "f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423"
+      },
+      {
+        "name": "BMX_J",
+        "dataset": "VS",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+        "bytes": 1466000,
+        "sha256": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a"
+      },
+      {
+        "name": "CBC_J",
+        "dataset": "LB",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/CBC_J.xpt",
+        "bytes": 1476320,
+        "sha256": "00f964098dc91272e415344554cbf1b627ecaeb2eda201518527446a7d81e742"
+      },
+      {
+        "name": "BIOPRO_J",
+        "dataset": "LB",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.xpt",
+        "bytes": 2106080,
+        "sha256": "5bcd5722c1892883b96a9d7fed0befadabacae313f800fadc0133cd5dd00c4c6"
+      },
+      {
+        "name": "RXQ_RX_J",
+        "dataset": "CM",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/RXQ_RX_J.xpt",
+        "bytes": 9627680,
+        "sha256": "6196e6753f9bf23b47456f4fcc2d32de05f89388b512594d02b0735949165545"
+      },
+      {
+        "name": "MCQ_J",
+        "dataset": "MH",
+        "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/MCQ_J.xpt",
+        "bytes": 5420800,
+        "sha256": "79c50c805a377fcd61d44fae8b86a16af0a5741f8b1aeebda918d7d743c68f98"
+      }
+    ]
+  }
+}

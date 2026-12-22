@@ -1,0 +1,19 @@
+# Soft ranges declared by the human (docs/13 §5). Violations form a pattern (T4) until a policy decides.
+[[range]]
+column = "VS.SYSBP"          # item VSORRES_SYSBP
+min    = "60"
+max    = "250"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.PULSE"          # item VSORRES_PULSE
+min    = "30"
+max    = "200"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.WEIGHT"         # item VSORRES_WEIGHT, after conversion to kg
+min    = "20"
+max    = "300"
+unit   = "kg"
+on_violation = "PATTERN"

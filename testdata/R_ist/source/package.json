@@ -1,0 +1,14 @@
+{
+  "format": "crucible.rave_like_odm.v1",
+  "source_profile": "rave",
+  "study": "IST1",
+  "odm": "odm.xml",
+  "namespace": "http://www.mdsol.com/ns/odm/metadata",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "citations": "CITATIONS.json",
+  "files": [
+    "odm.xml",
+    "CITATIONS.json"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "set": "A_control",
+  "format": "crucible-testdata-decisions",
+  "format_version": 1,
+  "note": "Scripted human decisions (docs/25 §4.3). A_control has no T5 rows, so no row-level decision. Design change reviews are one per item (H-249).",
+  "decisions": [
+    {
+      "id": "A-D01",
+      "finding": "A-F1",
+      "kind": "design_change",
+      "decision": "APPROVED",
+      "role": "Supervisor",
+      "text": "QS has no target form: triage CLINICAL, new-form design change DC-A-01 (QSCAT, QSTESTCD, QSORRES) proposed by the Operator, approved item by item by the Supervisor with the sponsor's sign-off, applied as casebook version 2; every QS row is loaded (H-249). QS.QSDAT is not proposed: it equals the visit date of the same legacy event on every row (REDUNDANT, proof in the exclusion register; H-255)."
+    },
+    {
+      "id": "A-D02",
+      "finding": "A-F2",
+      "kind": "triage",
+      "decision": "NO_INFORMATION:REDUNDANT",
+      "role": "Supervisor",
+      "text": "DM.DTHFL has no target item: the declared REDUNDANT rule (DTHFL = Y exactly when the subject has DS.DSDECOD = DEATH) is evaluated on every row; REDUNDANT -> NO_INFORMATION with its proof in the exclusion register, CLINICAL -> item DTHFL in design change DC-A-02."
+    },
+    {
+      "id": "A-D03",
+      "finding": "A-F4",
+      "kind": "policy",
+      "decision": "MAP_NULL",
+      "role": "Supervisor",
+      "text": "Rulepack sentinel 'NO UNITS' in LB.LBORRESU maps to an empty unit (T2)."
+    },
+    {
+      "id": "A-D04",
+      "finding": "A-F5",
+      "kind": "policy",
+      "decision": "normalize_unit",
+      "role": "Supervisor",
+      "text": "VS weight in LB and height in IN converted to KG and CM with exact factors (T2)."
+    },
+    {
+      "id": "A-D05",
+      "finding": "A-F8",
+      "kind": "policy",
+      "decision": "ARCHIVE_NON_DATA",
+      "role": "Supervisor",
+      "text": "Form-level legacy queries cannot be carried (QUERY_NOT_TRANSFERABLE); not data rows, kept in the certified archive with their join keys (H-250)."
+    },
+    {
+      "id": "A-D06",
+      "finding": "A-F9",
+      "kind": "policy",
+      "decision": "ACCEPT",
+      "role": "Supervisor",
+      "text": "Legacy signatures carried as ESIG attributes; original signer and date kept in the archive (H-228)."
+    },
+    {
+      "id": "A-D07",
+      "finding": "A-F10",
+      "kind": "policy",
+      "decision": "ACCEPT",
+      "role": "Supervisor",
+      "text": "Legacy audit trail archived with its join key, not replayed into the target (H-228)."
+    },
+    {
+      "id": "A-D08",
+      "finding": "A-F7",
+      "kind": "template",
+      "decision": "visit_to_event",
+      "role": "Operator",
+      "text": "Visit map of the template bindings; visits outside the schedule go to UNS, sequence by (visit date, VISITNUM, legacy EVENTSEQ)."
+    },
+    {
+      "id": "A-D09",
+      "finding": null,
+      "kind": "plan",
+      "decision": "ABSENT",
+      "role": "Supervisor",
+      "text": "Scheduled events with no pilot visit are left absent, not marked did-not-occur."
+    },
+    {
+      "id": "A-D10",
+      "finding": null,
+      "kind": "plan",
+      "decision": "EOT_FROM_DS",
+      "role": "Supervisor",
+      "text": "Subjects with DS records and no WEEK 26 visit get event EOT dated on their DISPOSITION EVENT date, so that every DS record has its EOT event."
+    },
+    {
+      "id": "A-D11",
+      "finding": null,
+      "kind": "plan",
+      "decision": "SITE_TIME_ZONES",
+      "role": "Operator",
+      "text": "Site time zones declared in the study bindings (the pilot has none)."
+    },
+    {
+      "id": "A-D12",
+      "finding": null,
+      "kind": "template",
+      "decision": "query_status",
+      "role": "Operator",
+      "text": "Legacy query statuses mapped by map_enum OPEN->1, ANSWERED->2, CLOSED->3."
+    },
+    {
+      "id": "A-D13",
+      "finding": "A-F6",
+      "kind": "template",
+      "decision": "parse_date partial=un",
+      "role": "Operator",
+      "text": "Partial dates of items that allow unknown parts loaded as yyyy-MM-UN / yyyy-UN-UN."
+    },
+    {
+      "id": "A-D14",
+      "finding": "A-F3",
+      "kind": "template",
+      "decision": "map_enum",
+      "role": "Operator",
+      "text": "CT submission values, pilot arm codes and unit synonyms mapped to design codes by the template tables."
+    }
+  ],
+  "row_decisions": [],
+  "design_change_reviews": [
+    {
+      "change_id": "DC-A-01",
+      "item": "QS.QS.QSCAT",
+      "source": "QS.QSCAT",
+      "triage_class": "CLINICAL",
+      "proposed_by": "Operator",
+      "decision": "APPROVED",
+      "approved_by": "Supervisor",
+      "reauthenticated": true,
+      "external_signoff_role": "sponsor_data_owner",
+      "external_signoff_ref": "SPONSOR-CDISCPILOT01-QS-DC1"
+    },
+    {
+      "change_id": "DC-A-01",
+      "item": "QS.QS.QSTESTCD",
+      "source": "QS.QSTESTCD",
+      "triage_class": "CLINICAL",
+      "proposed_by": "Operator",
+      "decision": "APPROVED",
+      "approved_by": "Supervisor",
+      "reauthenticated": true,
+      "external_signoff_role": "sponsor_data_owner",
+      "external_signoff_ref": "SPONSOR-CDISCPILOT01-QS-DC1"
+    },
+    {
+      "change_id": "DC-A-01",
+      "item": "QS.QS.QSORRES",
+      "source": "QS.QSORRES",
+      "triage_class": "CLINICAL",
+      "proposed_by": "Operator",
+      "decision": "APPROVED",
+      "approved_by": "Supervisor",
+      "reauthenticated": true,
+      "external_signoff_role": "sponsor_data_owner",
+      "external_signoff_ref": "SPONSOR-CDISCPILOT01-QS-DC1"
+    }
+  ],
+  "triage": [
+    {
+      "dataset": "DM",
+      "column": "DTHFL",
+      "rule": "DTHFL = 'Y' iff the subject has DS.DSDECOD = 'DEATH', empty otherwise",
+      "function_of": [
+        "DS.DSDECOD",
+        "DS.SUBJID"
+      ],
+      "rows_checked": 306,
+      "non_empty": 3,
+      "counter_examples": 0,
+      "triage_class": "REDUNDANT"
+    },
+    {
+      "dataset": "QS",
+      "column": "QSDAT",
+      "rule": "QSDAT = SV.SVSTDAT of the same subject and legacy event (EVENTOID, EVENTSEQ); SV.SVSTDAT is MAPPED to the event date of the mapped event",
+      "function_of": [
+        "SV.SVSTDAT",
+        "SV.SUBJID",
+        "SV.EVENTOID",
+        "SV.EVENTSEQ"
+      ],
+      "rows_checked": 121749,
+      "non_empty": 121749,
+      "counter_examples": 0,
+      "triage_class": "REDUNDANT"
+    }
+  ]
+}

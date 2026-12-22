@@ -1,0 +1,3296 @@
+{
+  "set": "N_nhanes",
+  "format": "crucible.decisions.v1",
+  "format_version": 1,
+  "note": "N_nhanes decisions (the real package, no seeded defect). H-265 settlement of testdata/N_nhanes/TRIAGE.md, 2026-12-14: laboratory codelists extended (DC-N_nhanes-01), clinical columns without a home added (DC-N_nhanes-02/03), columns outside the casebook loaded RAW-exact in their dataset's supplemental form (DC-N_nhanes-04). No column is declined; no seeded-defect policy or amendment applies to the real data. The date policies, the unit amendment and the text rule of the seeded defects are only in the decisions of that variant.",
+  "project_config": {
+    "max_manual_review_records": 50,
+    "max_new_items_per_study": 10
+  },
+  "identities": [
+    {
+      "identity": "test.operator1",
+      "role": "Operator"
+    },
+    {
+      "identity": "test.supervisor1",
+      "role": "Supervisor"
+    },
+    {
+      "identity": "test.auditor1",
+      "role": "Auditor"
+    },
+    {
+      "identity": "test.release1",
+      "role": "Release"
+    },
+    {
+      "identity": "test.supervisor2",
+      "role": "Supervisor"
+    },
+    {
+      "identity": "test.sponsor1",
+      "role": "sponsor_data_owner",
+      "external": true
+    }
+  ],
+  "plan_declarations": {
+    "did_not_occur": [],
+    "did_not_occur_rule": {
+      "scope": "scheduled events with no SV row (docs/04 §2.17.3)",
+      "reason": {
+        "after_dropout": "DISC",
+        "otherwise": "MISSED"
+      }
+    },
+    "load_dependencies": [],
+    "query_status_map": {
+      "table": "legacy_query_status",
+      "OPEN": "1",
+      "ANSWERED": "2",
+      "CLOSED": "3",
+      "not_mapped": [
+        "CANCELLED",
+        "DELETED"
+      ]
+    }
+  },
+  "policies": [],
+  "amendments": [],
+  "rulepack_rules": [],
+  "column_decisions": [],
+  "design_changes": [
+    {
+      "change_id": "DC-N_nhanes-01",
+      "file": "design_changes/DC-N_nhanes-01.json",
+      "dataset": "LB",
+      "kind": "codelist_extensions",
+      "sponsor_signoff_ref": "SPN-DC-NN-01",
+      "applied": true,
+      "base_version": "1",
+      "applied_version": "2"
+    },
+    {
+      "change_id": "DC-N_nhanes-02",
+      "file": "design_changes/DC-N_nhanes-02.json",
+      "dataset": "MH",
+      "kind": "new_form",
+      "sponsor_signoff_ref": "SPN-DC-NN-02",
+      "applied": true,
+      "base_version": "2",
+      "applied_version": "3"
+    },
+    {
+      "change_id": "DC-N_nhanes-03",
+      "file": "design_changes/DC-N_nhanes-03.json",
+      "dataset": "CM",
+      "kind": "new_items",
+      "sponsor_signoff_ref": "SPN-DC-NN-03",
+      "applied": true,
+      "base_version": "3",
+      "applied_version": "4"
+    },
+    {
+      "change_id": "DC-N_nhanes-04",
+      "file": "design_changes/DC-N_nhanes-04.json",
+      "dataset": "CM",
+      "kind": "new_forms",
+      "sponsor_signoff_ref": "SPN-DC-NN-04",
+      "applied": true,
+      "base_version": "4",
+      "applied_version": "5"
+    }
+  ],
+  "row_decisions": [
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 3,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000003",
+      "subject": "93738",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 4,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000004",
+      "subject": "93747",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 14,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000014",
+      "subject": "93833",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 30,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000030",
+      "subject": "93706",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 31,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000031",
+      "subject": "93711",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 42,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000042",
+      "subject": "93804",
+      "reason_code": "OUT_OF_RANGE",
+      "action": "CORRECT",
+      "value": {
+        "CMTRT": "UNKNOWN"
+      },
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "99999 is the NHANES code for 'do not know': a medicine is taken and its name is not known"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 43,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000043",
+      "subject": "93814",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 48,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000048",
+      "subject": "93973",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 53,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000053",
+      "subject": "93991",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 54,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000054",
+      "subject": "93996",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 55,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000055",
+      "subject": "94011",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 56,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000056",
+      "subject": "93736",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 71,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000071",
+      "subject": "93944",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 72,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000072",
+      "subject": "93985",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 73,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000073",
+      "subject": "94012",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 88,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000088",
+      "subject": "93876",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 89,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000089",
+      "subject": "93890",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 91,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000091",
+      "subject": "93988",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 98,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000098",
+      "subject": "93803",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 99,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000099",
+      "subject": "93811",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 104,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000104",
+      "subject": "93908",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 110,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000110",
+      "subject": "94014",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 111,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000111",
+      "subject": "93721",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 112,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000112",
+      "subject": "93739",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 113,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000113",
+      "subject": "93793",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 116,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000116",
+      "subject": "93818",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 119,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000119",
+      "subject": "93902",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 131,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000131",
+      "subject": "93906",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 140,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000140",
+      "subject": "94005",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 141,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000141",
+      "subject": "94008",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 143,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000143",
+      "subject": "94030",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 144,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000144",
+      "subject": "93729",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 156,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000156",
+      "subject": "93775",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 157,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000157",
+      "subject": "93791",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 161,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000161",
+      "subject": "93821",
+      "reason_code": "OUT_OF_RANGE",
+      "action": "CORRECT",
+      "value": {
+        "CMTRT": "UNKNOWN"
+      },
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "99999 is the NHANES code for 'do not know': a medicine is taken and its name is not known"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 162,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000162",
+      "subject": "93840",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 163,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000163",
+      "subject": "93881",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 164,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000164",
+      "subject": "93931",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 168,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000168",
+      "subject": "94004",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 174,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000174",
+      "subject": "93846",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 175,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000175",
+      "subject": "93853",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 176,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000176",
+      "subject": "93866",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 177,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000177",
+      "subject": "93873",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 178,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000178",
+      "subject": "93919",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 180,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000180",
+      "subject": "94026",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 181,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000181",
+      "subject": "93707",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 182,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000182",
+      "subject": "93730",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 183,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000183",
+      "subject": "93745",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 188,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000188",
+      "subject": "93771",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 190,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000190",
+      "subject": "93870",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 192,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000192",
+      "subject": "93914",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 193,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000193",
+      "subject": "93940",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 194,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000194",
+      "subject": "93947",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 195,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000195",
+      "subject": "93992",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 201,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000201",
+      "subject": "93741",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 217,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000217",
+      "subject": "93864",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 219,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000219",
+      "subject": "93928",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 223,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000223",
+      "subject": "93995",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 239,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000239",
+      "subject": "93725",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 241,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000241",
+      "subject": "93848",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 244,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000244",
+      "subject": "93916",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 254,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000254",
+      "subject": "94024",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 271,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000271",
+      "subject": "93841",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 274,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000274",
+      "subject": "93897",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 276,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000276",
+      "subject": "93921",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 277,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000277",
+      "subject": "93927",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 293,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000293",
+      "subject": "93723",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 302,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000302",
+      "subject": "93828",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 314,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000314",
+      "subject": "93888",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 315,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000315",
+      "subject": "93929",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 316,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000316",
+      "subject": "93941",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 317,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000317",
+      "subject": "93953",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 318,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000318",
+      "subject": "94013",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 330,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000330",
+      "subject": "93778",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 338,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000338",
+      "subject": "93809",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 339,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000339",
+      "subject": "93819",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 341,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000341",
+      "subject": "93925",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 342,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000342",
+      "subject": "93954",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 343,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000343",
+      "subject": "93981",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 348,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000348",
+      "subject": "93743",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 349,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000349",
+      "subject": "93744",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 350,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000350",
+      "subject": "93749",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 353,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000353",
+      "subject": "93781",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 354,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000354",
+      "subject": "93783",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 355,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000355",
+      "subject": "93838",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 360,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000360",
+      "subject": "93901",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 372,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000372",
+      "subject": "93946",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 374,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000374",
+      "subject": "93987",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 375,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000375",
+      "subject": "93993",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 376,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000376",
+      "subject": "94009",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 377,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000377",
+      "subject": "93757",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 378,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000378",
+      "subject": "93764",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 381,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000381",
+      "subject": "93802",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 382,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000382",
+      "subject": "93896",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 383,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000383",
+      "subject": "93918",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 389,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000389",
+      "subject": "93979",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 392,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000392",
+      "subject": "93997",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 393,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000393",
+      "subject": "93998",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 394,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000394",
+      "subject": "94020",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 395,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000395",
+      "subject": "93733",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 396,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000396",
+      "subject": "93753",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 397,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000397",
+      "subject": "93765",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 398,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000398",
+      "subject": "93766",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 402,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000402",
+      "subject": "93844",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 403,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000403",
+      "subject": "93845",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 404,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000404",
+      "subject": "93857",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 405,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000405",
+      "subject": "93871",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 409,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000409",
+      "subject": "93885",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 410,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000410",
+      "subject": "93911",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 411,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000411",
+      "subject": "93948",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 412,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000412",
+      "subject": "93704",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 413,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000413",
+      "subject": "93716",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 414,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000414",
+      "subject": "93782",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 415,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000415",
+      "subject": "93799",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 416,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000416",
+      "subject": "93806",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 417,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000417",
+      "subject": "93971",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 444,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000444",
+      "subject": "93779",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 445,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000445",
+      "subject": "93822",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 453,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000453",
+      "subject": "93958",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 454,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000454",
+      "subject": "93986",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 455,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000455",
+      "subject": "94022",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 456,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000456",
+      "subject": "93724",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 457,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000457",
+      "subject": "93737",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 467,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000467",
+      "subject": "93751",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 468,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000468",
+      "subject": "93807",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 469,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000469",
+      "subject": "93810",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 470,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000470",
+      "subject": "93820",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 471,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000471",
+      "subject": "93858",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 477,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000477",
+      "subject": "93900",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 478,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000478",
+      "subject": "93912",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 479,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000479",
+      "subject": "93935",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 482,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000482",
+      "subject": "94001",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 483,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000483",
+      "subject": "94002",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 485,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000485",
+      "subject": "93717",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 513,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000513",
+      "subject": "93937",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 514,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000514",
+      "subject": "93968",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 515,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000515",
+      "subject": "93703",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 523,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000523",
+      "subject": "93784",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 525,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000525",
+      "subject": "93815",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 546,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000546",
+      "subject": "93989",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 551,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000551",
+      "subject": "93808",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 552,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000552",
+      "subject": "93839",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 562,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000562",
+      "subject": "93824",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 563,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000563",
+      "subject": "93880",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 571,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000571",
+      "subject": "93898",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 577,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000577",
+      "subject": "93945",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 579,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000579",
+      "subject": "93752",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 580,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000580",
+      "subject": "93769",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 581,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000581",
+      "subject": "93795",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 596,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000596",
+      "subject": "93842",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 603,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000603",
+      "subject": "93922",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 608,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000608",
+      "subject": "93712",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 616,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000616",
+      "subject": "94021",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 617,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000617",
+      "subject": "94027",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 629,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000629",
+      "subject": "93862",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 630,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000630",
+      "subject": "93905",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 631,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000631",
+      "subject": "93920",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 632,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000632",
+      "subject": "93970",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 636,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000636",
+      "subject": "93756",
+      "reason_code": "OUT_OF_RANGE",
+      "action": "CORRECT",
+      "value": {
+        "CMTRT": "UNKNOWN"
+      },
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "99999 is the NHANES code for 'do not know': a medicine is taken and its name is not known"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 637,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000637",
+      "subject": "93790",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 640,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000640",
+      "subject": "93913",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 641,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000641",
+      "subject": "93950",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 642,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000642",
+      "subject": "93965",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 643,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000643",
+      "subject": "93975",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    },
+    {
+      "cells": [
+        {
+          "dataset": "CM",
+          "xpt_row": 644,
+          "column": "RXDDRUG"
+        }
+      ],
+      "record_id": "CM-000644",
+      "subject": "93978",
+      "form": "CM",
+      "reason_code": "REQUIRED_MISSING",
+      "action": "SKIP",
+      "source_outcome": "NO_INFORMATION",
+      "role": "Supervisor",
+      "identity": "test.supervisor1",
+      "command": "crucible review-rows",
+      "rationale": "The participant takes no prescription medicine: there is no medication to record in CM, and the answer itself is loaded in CMSUPP.RXDUSE"
+    }
+  ],
+  "sponsor_decisions": [
+    {
+      "id": "SPN-DC-NN-01",
+      "decision": "APPROVED",
+      "design_change": "DC-N_nhanes-01",
+      "subject_of_decision": "LB codelist extensions: LBTESTCD 18 new tests, LBUNIT 7 new units",
+      "role": "sponsor_data_owner",
+      "identity": "test.sponsor1",
+      "command": "crucible intervene ATTACH_SIGNOFF",
+      "external": true,
+      "rationale": "Every laboratory result is loaded; the design's codelists are extended to the NHANES tests and units",
+      "simulated": true
+    },
+    {
+      "id": "SPN-DC-NN-02",
+      "decision": "APPROVED",
+      "design_change": "DC-N_nhanes-02",
+      "subject_of_decision": "new form MHQ with the 69 medical-conditions questionnaire items",
+      "role": "sponsor_data_owner",
+      "identity": "test.sponsor1",
+      "command": "crucible intervene ATTACH_SIGNOFF",
+      "external": true,
+      "rationale": "The questionnaire carries clinical information with no home in the design's MH term list; new items are added",
+      "simulated": true
+    },
+    {
+      "id": "SPN-DC-NN-03",
+      "decision": "APPROVED",
+      "design_change": "DC-N_nhanes-03",
+      "subject_of_decision": "new clinical items on CM, DM and VS (50 items)",
+      "role": "sponsor_data_owner",
+      "identity": "test.sponsor1",
+      "command": "crucible intervene ATTACH_SIGNOFF",
+      "external": true,
+      "rationale": "Clinical columns with no home in the design; each one was triaged (testdata/N_nhanes/TRIAGE.md)",
+      "simulated": true
+    },
+    {
+      "id": "SPN-DC-NN-04",
+      "decision": "APPROVED",
+      "design_change": "DC-N_nhanes-04",
+      "subject_of_decision": "supplemental forms CMSUPP, DMSUPP, LBSUPP, SVSUPP and VSSUPP (H-265)",
+      "role": "sponsor_data_owner",
+      "identity": "test.sponsor1",
+      "command": "crucible intervene ATTACH_SIGNOFF",
+      "external": true,
+      "rationale": "Every source column reaches the vault: the columns outside the casebook are loaded RAW-exact into their dataset's supplemental form (H-265); none is declined",
+      "simulated": true
+    }
+  ],
+  "load_holds": [],
+  "signoffs": []
+}

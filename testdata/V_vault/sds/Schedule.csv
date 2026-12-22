@@ -1,0 +1,14 @@
+order,event_group,event_group_label,repeating,event,event_label,has_date,window_anchor,window_target_day,window_minus,window_plus,forms
+1,SCR,Screening,N,SCR,Screening,Y,BL,-1,27,0,DM VS LB
+2,BL,Baseline,N,BL,Baseline,Y,BL,1,0,0,VS LB
+3,WK02,Week 2,N,WK02,Week 2,Y,BL,15,3,3,VS LB
+4,WK04,Week 4,N,WK04,Week 4,Y,BL,29,3,3,VS LB
+5,WK08,Week 8,N,WK08,Week 8,Y,BL,57,5,5,VS LB
+6,WK12,Week 12,N,WK12,Week 12,Y,BL,85,5,5,VS LB
+7,WK16,Week 16,N,WK16,Week 16,Y,BL,113,7,7,VS LB
+8,WK20,Week 20,N,WK20,Week 20,Y,BL,141,7,7,VS LB
+9,WK24,Week 24,N,WK24,Week 24,Y,BL,169,7,7,VS LB
+10,EOT,End of Treatment,N,EOT,End of Treatment,Y,BL,183,182,0,VS LB DS
+11,FU,Follow-up,N,FU,Follow-up,Y,EOT,28,7,7,VS LB
+12,LOGS,Logs,N,LOGS,Logs,N,,,,,AE CM EX MH
+13,UNS,Unscheduled,Y,UNS,Unscheduled,Y,,,,,VS LB

@@ -1,0 +1,3 @@
+rule_id,kind,form,item_group,item,function,params,message
+R01,edit_check,RAND,RAND,RSBP,range_by_unit,"{""item"": ""RSBP"", ""ranges"": {""MMHG"": [""40"", ""300""]}}",Systolic blood pressure outside the plausible range for its unit
+R02,edit_check,DM,DM,AGE,range_by_unit,"{""item"": ""AGE"", ""ranges"": {""YEARS"": [""0"", ""120""]}}",Age outside the plausible range for its unit

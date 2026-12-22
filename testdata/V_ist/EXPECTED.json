@@ -1,0 +1,173 @@
+{
+  "set": "V_ist",
+  "design_sha256": "d81d85d638731ab82598c2eaab2a81aa4d091390886db0cde193340a380d4604",
+  "derived_from": {
+    "set": "R_ist",
+    "odm_sha256": "34b95553b2d4404abcb1c53ba0ef2b9ff251dae1f4ad12e1006c11bd32cdd871"
+  },
+  "design": {
+    "format": "crucible-cde-like",
+    "format_version": 1,
+    "study": "IST-1",
+    "casebook_version": "1",
+    "event_groups": 4,
+    "events": 4,
+    "events_with_date": 0,
+    "repeating_event_groups": [],
+    "forms": 9,
+    "item_groups": 9,
+    "items": 112,
+    "items_by_form": {
+      "DM": 5,
+      "RAND": 18,
+      "ALLOC": 6,
+      "TRT14": 16,
+      "EVT14": 14,
+      "DX14": 5,
+      "DISCH": 9,
+      "FU6": 11,
+      "DERIV": 28
+    },
+    "items_by_type": {
+      "codelist": 57,
+      "date": 1,
+      "float": 3,
+      "integer": 26,
+      "text": 7,
+      "unit": 18
+    },
+    "type_overrides": {
+      "DERIV.NCCODE": "ODM integer, designed as text: the data carries non-numeric values ['11A', '14F']"
+    },
+    "derived_items": [],
+    "codelists": 8,
+    "codelist_entries": 35,
+    "codelist_sizes": {
+      "YN": 3,
+      "YNC": 3,
+      "SEX": 2,
+      "CONSC": 3,
+      "STYPE": 5,
+      "RXHEP": 4,
+      "PLACE": 6,
+      "DCAUSE": 9
+    },
+    "unit_codelists": 4,
+    "unit_items": {
+      "DM.AGE": "UNIT_AGE",
+      "RAND.RDELAY": "UNIT_HOURS",
+      "RAND.RSBP": "UNIT_BP",
+      "TRT14.ONDRUG": "UNIT_DAYS",
+      "EVT14.DMAJNCHD": "UNIT_DAYS",
+      "EVT14.DSIDED": "UNIT_DAYS",
+      "EVT14.DRSISCD": "UNIT_DAYS",
+      "EVT14.DRSHD": "UNIT_DAYS",
+      "EVT14.DRSUNKD": "UNIT_DAYS",
+      "EVT14.DPED": "UNIT_DAYS",
+      "DISCH.DALIVED": "UNIT_DAYS",
+      "DISCH.DDEADD": "UNIT_DAYS",
+      "DISCH.FU1_RECD": "UNIT_DAYS",
+      "DISCH.FU1_COMP": "UNIT_DAYS",
+      "FU6.FLASTD": "UNIT_DAYS",
+      "FU6.FDEADD": "UNIT_DAYS",
+      "FU6.FU2_DONE": "UNIT_DAYS",
+      "DERIV.TD": "UNIT_DAYS"
+    },
+    "rules": 2,
+    "rules_by_kind": {
+      "derivation": 0,
+      "edit_check": 2
+    },
+    "sites": 25,
+    "sites_by_country": {
+      "ARG": 1,
+      "AUS": 1,
+      "AUT": 1,
+      "BRA": 1,
+      "CAN": 1,
+      "CHE": 1,
+      "CHL": 1,
+      "CZE": 1,
+      "DNK": 1,
+      "ESP": 1,
+      "GBR": 1,
+      "GRC": 1,
+      "HKG": 1,
+      "IND": 1,
+      "ITA": 1,
+      "LKA": 1,
+      "NLD": 1,
+      "NOR": 1,
+      "POL": 1,
+      "PRT": 1,
+      "SGP": 1,
+      "SVN": 1,
+      "SWE": 1,
+      "USA": 1,
+      "ZAF": 1
+    }
+  },
+  "sds": {
+    "sheets": [
+      "Study",
+      "Schedule",
+      "Forms",
+      "ItemGroups",
+      "Items",
+      "Codelists",
+      "UnitCodelists",
+      "Rules"
+    ],
+    "rows": {
+      "Study": 6,
+      "Schedule": 4,
+      "Forms": 9,
+      "ItemGroups": 9,
+      "Items": 112,
+      "Codelists": 35,
+      "UnitCodelists": 4,
+      "Rules": 2
+    }
+  },
+  "template_schema": {
+    "version": "crucible-vaultsim-template/1",
+    "sha256": "84d0014f3da704ca5f4f9aa37f02ef9c0a0e8ae9ddee5b3d498c8dde230f6ce3"
+  },
+  "data_findings": {
+    "codes_not_in_codelist": {}
+  },
+  "vault": {
+    "study": "IST-1",
+    "casebooks": 0,
+    "per_level": {
+      "sites": 25,
+      "subjects": 0,
+      "event_groups": 0,
+      "events": 0,
+      "events_occurred": 0,
+      "events_dno": 0,
+      "forms": 0,
+      "item_groups": 0,
+      "item_values": 0
+    },
+    "audit_entries": 0,
+    "loads": 0
+  },
+  "readback": {
+    "only_in_v": {
+      "subjects": 0,
+      "item_values": 0
+    }
+  },
+  "inject_files": [],
+  "variants": {
+    "no_sds": {
+      "files": [
+        "cde.json"
+      ],
+      "cde_identical": true,
+      "sds": false,
+      "rule_effects": "flag_for_review"
+    }
+  }
+}

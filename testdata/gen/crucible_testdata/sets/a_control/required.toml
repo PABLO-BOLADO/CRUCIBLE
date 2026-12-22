@@ -1,0 +1,24 @@
+# Required source columns declared by the human (docs/13 / docs/25 §11): an
+# empty value in one of these holds its row with REQUIRED_MISSING. Only columns
+# that are non-empty on every row of the clean set are listed.
+columns = [
+  "DM.RFICDAT",
+  "DM.AGE",
+  "DM.SEX",
+  "DM.RACE",
+  "DM.ETHNIC",
+  "SV.SVSTDAT",
+  "AE.AETERM",
+  "AE.AESTDAT",
+  "AE.AESEV",
+  "AE.AESDTH",
+  "CM.CMTRT",
+  "EX.EXDOSE",
+  "EX.EXDOSFRM",
+  "EX.EXSTDAT",
+  "MH.MHTERM",
+  "DS.DSTERM",
+  "DS.DSSTDAT",
+  "QS.QSTESTCD",
+  "QS.QSDAT",
+]

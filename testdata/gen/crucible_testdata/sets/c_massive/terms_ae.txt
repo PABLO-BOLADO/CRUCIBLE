@@ -1,0 +1,62 @@
+# Plain-language adverse event phrases written for CRUCIBLE's synthetic test data.
+# They are NOT MedDRA terms and carry no codes (docs/25 §5.2, §9). One phrase per line.
+Headache
+Mild headache in the morning
+Dizziness when standing up
+Light-headedness
+Nausea after breakfast
+Vomiting
+Diarrhoea
+Constipation
+Stomach ache
+Heartburn
+Loss of appetite
+Dry mouth
+Tiredness
+Feeling weak
+Trouble sleeping
+Sleepiness during the day
+Back pain
+Neck pain
+Knee pain
+Muscle cramps in the legs
+Joint stiffness
+Skin rash on the arms
+Itchy skin
+Redness at the patch site
+Itching at the patch site
+Runny nose
+Sore throat
+Cough
+Common cold
+Short-term memory lapse
+Blurred vision
+Dry eyes
+Ringing in the ears
+Fast heartbeat
+Slow heartbeat
+Swollen ankles
+High blood pressure reading
+Low blood pressure reading
+Fall at home
+Bruise on the left leg
+Cut on the hand
+Urinary tract infection
+Frequent urination at night
+Anxiety
+Low mood
+Agitation in the evening
+Confusion in the afternoon
+Tooth pain
+Nosebleed
+Hot flushes
+Excessive sweating
+Chest discomfort, non-cardiac
+Pins-and-needles in the feet
+Flu-like symptoms
+Ear infection
+Weight loss
+Weight gain
+Hair thinning
+Cold sore
+Sunburn

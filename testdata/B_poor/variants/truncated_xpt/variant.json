@@ -1,0 +1,27 @@
+{
+  "variant": "truncated_xpt",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "source/VS.xpt",
+      "sha256": "0f0bd9d4a48a71efa9aa31ea2bbc068828cf0dd1b87a82c04bb4118c70bf49f6",
+      "bytes": 88620,
+      "base_sha256": "008552001005f14723e07902b2aa27ffd2ff654f8dd5397d9febd4f8c46a5267"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-01",
+  "change": "source/VS.xpt loses its last 100 bytes",
+  "detail": {
+    "record_length": 157,
+    "bytes_after_last_whole_record": 65
+  },
+  "expected": {
+    "gate": "GATE 1",
+    "stop": true,
+    "reason_code": "EXTRACT_ABORTED",
+    "defect_class": "structural",
+    "exit_code": 2,
+    "extract_kept": false
+  }
+}

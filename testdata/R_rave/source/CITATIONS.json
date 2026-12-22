@@ -1,0 +1,167 @@
+{
+  "set": "R_rave",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "status_note": "Synthetic test set built from public documentation. No real Medidata Rave export was available; every element and attribute below is 'unverified against a real export' and must be checked against a customer export before a migration.",
+  "profile": "rave",
+  "namespace": "http://www.mdsol.com/ns/odm/metadata",
+  "elements": [
+    {
+      "element": "ODM",
+      "where": "root",
+      "description": "ODM 1.3.2 document element (ODMVersion 1.3.2, FileType Snapshot, Granularity All).",
+      "source": {
+        "title": "CDISC ODM XML v1.3.2 specification",
+        "url": "https://www.cdisc.org/standards/data-exchange/odm-xml/odm-xml-v1-3-2"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "Study / MetaDataVersion / ItemGroupDef / ItemRef",
+      "where": "ODM metadata",
+      "description": "ODM study metadata: ItemGroupDef OID and the ItemRef ItemOID list in CRF order; item OIDs are FORM.FIELD (for example DM.SEX).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "AdminData / User / Location / SignatureDef",
+      "where": "ODM header",
+      "description": "ODM administrative metadata: users, sites and the signature definition.",
+      "source": {
+        "title": "CDISC ODM XML v1.3.2 specification",
+        "url": "https://www.cdisc.org/standards/data-exchange/odm-xml/odm-xml-v1-3-2"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "ClinicalData / SubjectData / StudyEventData / FormData / ItemGroupData / ItemData",
+      "where": "ODM body",
+      "description": "ODM casebook hierarchy carrying the clinical data.",
+      "source": {
+        "title": "CDISC ODM XML v1.3.2 specification",
+        "url": "https://www.cdisc.org/standards/data-exchange/odm-xml/odm-xml-v1-3-2"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "AuditRecord / UserRef / LocationRef / DateTimeStamp / ReasonForChange",
+      "where": "ItemData",
+      "description": "Standard ODM audit record of each ItemData transaction (the only audit record in a Rave ODM export).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "TransactionType / IsNull",
+      "where": "ItemData attributes",
+      "description": "ODM ItemData transaction type (Insert, Update, ...) and IsNull=\"Yes\" for an item cleared or explicitly null (no Value); the snapshot carries the final state.",
+      "source": {
+        "title": "CDISC ODM XML v1.3.2 specification",
+        "url": "https://www.cdisc.org/standards/data-exchange/odm-xml/odm-xml-v1-3-2"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "Signature / UserRef / LocationRef / SignatureRef / DateTimeStamp",
+      "where": "FormData/Signature",
+      "description": "Standard ODM electronic signature on the form, naming the signer (UserRef), the site (LocationRef), the SignatureDef (SignatureRef) and the signing time (DateTimeStamp).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "xmlns:mdsol",
+      "where": "ODM root",
+      "description": "Medidata Rave ODM extension namespace, prefix mdsol (http://www.mdsol.com/ns/odm/metadata).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:SubjectKeyType",
+      "where": "SubjectData/@mdsol:SubjectKeyType",
+      "description": "Rave subject key type attribute (SubjectName).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:RecordId",
+      "where": "ItemGroupData/@mdsol:RecordId",
+      "description": "Rave record identifier of the item group (one legacy record).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:Verify",
+      "where": "ItemData/@mdsol:Verify",
+      "description": "SDV flag of the item (Yes/No; Yes in the set is carried as SDV = Y).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:Freeze",
+      "where": "ItemData/@mdsol:Freeze",
+      "description": "Freeze flag of the item (Yes/No; Yes in the set is carried as FREEZE = Y).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:Lock",
+      "where": "ItemData/@mdsol:Lock",
+      "description": "Lock flag of the item (Yes/No; Yes in the set is carried as LOCK = Y).",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:SpecifyValue",
+      "where": "ItemData/@mdsol:SpecifyValue",
+      "description": "\"If other, specify\" free text of a codelisted item (for example DM.RACE = OTHER); carried in its own column <ItemOID>__SPECIFY.",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "mdsol:Query",
+      "where": "ItemData/mdsol:Query with unprefixed attributes Value, QueryRepeatKey, Recipient, Status, RequiresResponse, Response",
+      "description": "Rave query thread (rwslib MdsolQuery): unprefixed attributes Value (the query text), QueryRepeatKey, Recipient, Status (Open|Answered|Closed|Cancelled|Forwarded), RequiresResponse and Response (the site's answer when present); no child elements.",
+      "source": {
+        "title": "rwslib/builders/clinicaldata.py",
+        "url": "https://github.com/mdsol/rwslib/blob/master/rwslib/builders/clinicaldata.py"
+      },
+      "status": "unverified against a real export"
+    }
+  ]
+}

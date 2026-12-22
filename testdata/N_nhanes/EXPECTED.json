@@ -1,0 +1,448 @@
+{
+  "set": "N_nhanes",
+  "source": {
+    "input_rows": {
+      "BIOPRO_J": 6401,
+      "BMX_J": 8704,
+      "BPX_J": 8704,
+      "CBC_J": 8366,
+      "DEMO_J": 9254,
+      "MCQ_J": 8897,
+      "RXQ_RX_J": 19643
+    },
+    "input_total": 69969,
+    "datasets": {
+      "DM": {
+        "rows": 300
+      },
+      "SV": {
+        "rows": 600
+      },
+      "VS": {
+        "rows": 300
+      },
+      "LB": {
+        "rows": 14431
+      },
+      "CM": {
+        "rows": 646
+      },
+      "MH": {
+        "rows": 300
+      }
+    },
+    "dataset_sources": {
+      "DM": [
+        "DEMO_J"
+      ],
+      "SV": [],
+      "VS": [
+        "BMX_J",
+        "BPX_J"
+      ],
+      "LB": [
+        "BIOPRO_J",
+        "CBC_J"
+      ],
+      "CM": [
+        "RXQ_RX_J"
+      ],
+      "MH": [
+        "MCQ_J"
+      ]
+    },
+    "odm": {
+      "subjects": 300,
+      "study_events": 900,
+      "forms": 2146,
+      "item_groups": 2146,
+      "item_data": 30692,
+      "audit_records": 30692,
+      "inserts": 30192,
+      "updates": 500,
+      "signatures": 225
+    },
+    "queries": {
+      "threads": 60,
+      "messages": 137
+    },
+    "attributes": 525,
+    "inspect_db_tables": {
+      "CM": 646,
+      "DM": 300,
+      "LB": 14431,
+      "MH": 300,
+      "SV": 600,
+      "VS": 300,
+      "attributes": 525,
+      "odm_audit": 30692,
+      "odm_itemdata": 30692,
+      "odm_signature": 225,
+      "queries": 137
+    }
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 0
+  },
+  "pairs": [],
+  "manual_review_count": 0,
+  "patterns": [],
+  "defects": [],
+  "exclusion_register": {
+    "entries": 0,
+    "by_reason": {}
+  },
+  "queries": {
+    "carried": 0,
+    "not_transferable": 0
+  },
+  "audit_archive": {
+    "audit_records": 0,
+    "gaps": 0
+  },
+  "package": {
+    "per_level": {
+      "subjects": 0,
+      "events_occurred": 0,
+      "events_dno": 0,
+      "forms": 0,
+      "item_groups": 0,
+      "item_values": 0
+    }
+  },
+  "readback": {
+    "equal": 0,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 0,
+    "DEST_REJECTED": 0,
+    "HELD": 0,
+    "only_in_v": 0,
+    "system_queries": 0
+  },
+  "inject_files": [],
+  "variants": {
+    "real": {
+      "path": "source",
+      "defects": 0
+    },
+    "seeded_defects": {
+      "path": "variants/seeded_defects/source",
+      "defects_file": "variants/seeded_defects/defects.json",
+      "defect_ids": [
+        "NN-01",
+        "NN-02",
+        "NN-03",
+        "NN-04",
+        "NN-05",
+        "NN-06"
+      ],
+      "instances": 11,
+      "cells": 95,
+      "datasets": {
+        "DM": {
+          "rows": 300
+        },
+        "SV": {
+          "rows": 600
+        },
+        "VS": {
+          "rows": 302
+        },
+        "LB": {
+          "rows": 14433
+        },
+        "CM": {
+          "rows": 650
+        },
+        "MH": {
+          "rows": 300
+        }
+      },
+      "added_rows": {
+        "VS": 2,
+        "LB": 2,
+        "CM": 4
+      },
+      "odm": {
+        "subjects": 302,
+        "study_events": 902,
+        "forms": 2148,
+        "item_groups": 2148,
+        "item_data": 30708,
+        "audit_records": 30708,
+        "inserts": 30208,
+        "updates": 500,
+        "signatures": 225
+      },
+      "date_format_site": "144-1",
+      "unit_site": "138-2",
+      "second_date_format": "MM/DD/YYYY"
+    }
+  },
+  "note": "No target design and no oracle load: N_nhanes is a source set. The engine's findings on the real-data variant are to be recorded from a real run; the defect variant lists what was injected.",
+  "study": {
+    "source": "NHANES_2017_2018",
+    "cycle": "2017-2018",
+    "subjects": 300,
+    "selection": "the first 300 ascending SEQN present in DEMO_J, BPX_J and CBC_J"
+  },
+  "subjects": {
+    "count": 300,
+    "first_seqn": "93703",
+    "last_seqn": "94031",
+    "sites": 30,
+    "per_site": {
+      "134-1": 11,
+      "134-2": 14,
+      "135-1": 8,
+      "135-2": 8,
+      "136-1": 10,
+      "136-2": 15,
+      "137-1": 14,
+      "137-2": 7,
+      "138-1": 12,
+      "138-2": 11,
+      "139-1": 12,
+      "139-2": 12,
+      "140-1": 6,
+      "140-2": 5,
+      "141-1": 10,
+      "141-2": 17,
+      "142-1": 12,
+      "142-2": 13,
+      "143-1": 7,
+      "143-2": 3,
+      "144-1": 11,
+      "144-2": 17,
+      "145-1": 9,
+      "145-2": 11,
+      "146-1": 3,
+      "146-2": 7,
+      "147-1": 10,
+      "147-2": 5,
+      "148-1": 10,
+      "148-2": 10
+    },
+    "site_rule": "pseudo-site = SDMVSTRA-SDMVPSU (masked variance units)"
+  },
+  "real_mess": {
+    "age_top_coded": {
+      "column": "DM.RIDAGEYR",
+      "max": 80,
+      "cells_at_max": 9,
+      "note": "NHANES top-codes age at 80 years"
+    },
+    "sentinel_codes": {
+      "CM.RXDDAYS": {
+        "99999": 3
+      },
+      "CM.RXDDRUG": {
+        "99999": 3
+      },
+      "DM.DMDCITZN": {
+        "7": 1,
+        "9": 1
+      },
+      "DM.DMDEDUC2": {
+        "9": 1
+      },
+      "DM.DMDYRSUS": {
+        "77": 1,
+        "99": 2
+      },
+      "DM.INDFMIN2": {
+        "77": 5,
+        "99": 6
+      },
+      "DM.INDHHIN2": {
+        "77": 4,
+        "99": 5
+      },
+      "MH.MCQ035": {
+        "9": 1
+      },
+      "MH.MCQ092": {
+        "9": 2
+      },
+      "MH.MCQ160B": {
+        "9": 1
+      },
+      "MH.MCQ160F": {
+        "9": 1
+      },
+      "MH.MCQ160K": {
+        "9": 1
+      },
+      "MH.MCQ160L": {
+        "9": 2
+      },
+      "MH.MCQ160M": {
+        "9": 1
+      },
+      "MH.MCQ160N": {
+        "9": 2
+      },
+      "MH.MCQ170L": {
+        "9": 2
+      },
+      "MH.MCQ170M": {
+        "9": 2
+      },
+      "MH.MCQ220": {
+        "9": 1
+      },
+      "MH.MCQ300A": {
+        "9": 5
+      },
+      "MH.MCQ300B": {
+        "9": 5
+      },
+      "MH.MCQ300C": {
+        "9": 5
+      },
+      "MH.MCQ366A": {
+        "9": 1
+      },
+      "MH.MCQ371D": {
+        "9": 1
+      },
+      "MH.MCQ550": {
+        "9": 2
+      },
+      "MH.OSQ230": {
+        "9": 1
+      }
+    },
+    "numeric_coded_categoricals": "every categorical of DM, VS and MH is a numeric code as published (RIAGENDR 1/2, RIDRETH1, DMDEDUC2, MCQ010, ...); no codelist is in the package",
+    "wide_repeated_readings": {
+      "BPXSY1": 220,
+      "BPXSY2": 234,
+      "BPXSY3": 235,
+      "BPXSY4": 21,
+      "BPXDI1": 220,
+      "BPXDI2": 234,
+      "BPXDI3": 235,
+      "BPXDI4": 21
+    },
+    "free_text": {
+      "CM.RXDDRUG": "generic drug names as published (not a dictionary the package carries)",
+      "CM.RXDDRGID": "drug code as published, with the 55555/77777/99999 sentinels"
+    },
+    "units_only_in_labels": "VS and DM carry no unit column; LB.LBORRESU is parsed from the NHANES variable label; SI and conventional units are both published (e.g. LBXSGL mg/dL and LBDSGLSI mmol/L)",
+    "cm_rows_identical_in_every_item_of_one_subject": 0,
+    "lb_same_test_in_two_units": {
+      "Albumin, refrigerated serum": [
+        "g/L",
+        "g/dL"
+      ],
+      "Blood Urea Nitrogen": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Cholesterol, refrigerated serum": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Creatinine, refrigerated serum": [
+        "mg/dL",
+        "umol/L"
+      ],
+      "Globulin": [
+        "g/L",
+        "g/dL"
+      ],
+      "Glucose, refrigerated serum": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Iron, refrigerated serum": [
+        "ug/dL",
+        "umol/L"
+      ],
+      "Phosphorus": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Total Bilirubin": [
+        "mg/dL",
+        "umol/L"
+      ],
+      "Total Calcium": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Total Protein": [
+        "g/L",
+        "g/dL"
+      ],
+      "Triglycerides, refrig serum": [
+        "mg/dL",
+        "mmol/L"
+      ],
+      "Uric acid": [
+        "mg/dL",
+        "umol/L"
+      ]
+    },
+    "structural_missingness": {
+      "DM": {
+        "item_columns": 46,
+        "item_cells": 13800,
+        "empty_cells": 2359,
+        "columns_empty_in_every_row": []
+      },
+      "SV": {
+        "item_columns": 3,
+        "item_cells": 1800,
+        "empty_cells": 0,
+        "columns_empty_in_every_row": []
+      },
+      "VS": {
+        "item_columns": 40,
+        "item_cells": 12000,
+        "empty_cells": 5744,
+        "columns_empty_in_every_row": [
+          "BMIRECUM",
+          "BMXHEAD",
+          "BMIHEAD"
+        ]
+      },
+      "CM": {
+        "item_columns": 12,
+        "item_cells": 7752,
+        "empty_cells": 3641,
+        "columns_empty_in_every_row": []
+      },
+      "MH": {
+        "item_columns": 75,
+        "item_cells": 22500,
+        "empty_cells": 14716,
+        "columns_empty_in_every_row": [
+          "MCQ510B",
+          "MCQ510D",
+          "MCQ510E",
+          "MCQ230C",
+          "MCD240C",
+          "MCQ230D"
+        ]
+      }
+    }
+  },
+  "synthetic_additions": {
+    "what": "NHANES has one examination per person and no calendar date; everything below is invented from the seed. The measured values are the published ones.",
+    "visit_dates": {
+      "subjects": 300,
+      "rule": "screening date in the six-month period RIDEXMON names (1 = Nov-Apr, 2 = May-Oct; years 2017/2018 chosen), exam date 1-28 days later"
+    },
+    "RFICDAT": "DM.RFICDAT = the screening date (no such column in NHANES)",
+    "SV": "600 rows: the two synthetic visits SCREENING and EXAM per subject",
+    "lb_collection_time": "LB.LBDTM = exam date + a deterministic time 08:00-10:59",
+    "audit_updates": 500,
+    "query_threads": 60,
+    "signatures": 225,
+    "users": "role identifiers only (site<id>.crc1, .crc2, .pi, dm.reviewer1, cra.monitor1)",
+    "time_zones": "one US zone per pseudo-site, assigned in site order (NHANES masks the geography)"
+  },
+  "attribution": "N_nhanes is built locally from the National Health and Nutrition Examination Survey (NHANES) 2017-2018 public-use data files, CDC National Center for Health Statistics (https://wwwn.cdc.gov/nchs/nhanes/): real, de-identified survey data, a work of the US federal government in the public domain. The NCHS Data User Agreement applies by use (https://www.cdc.gov/nchs/policy/data-user-agreement.html): statistical use only, no attempt to identify any participant, no linkage. The measured values are the published ones, unchanged; visit dates, the audit trail, signatures, attributes and queries are synthetic and are marked as such. The downloaded files and the packages derived from them are not committed."
+}

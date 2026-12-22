@@ -1,0 +1,179 @@
+{
+  "set": "V_vault",
+  "design_sha256": "e6988b77ebacd7c1120a3675b7ac455c214f29d6bc3bd0a615b81c261b0d1201",
+  "design": {
+    "format": "crucible-cde-like",
+    "format_version": 1,
+    "study": "XP-301",
+    "casebook_version": "1",
+    "event_groups": 13,
+    "events": 13,
+    "scheduled_events": 11,
+    "repeating_event_groups": [
+      "UNS"
+    ],
+    "forms": 8,
+    "item_groups": 8,
+    "items": 75,
+    "items_by_form": {
+      "DM": 9,
+      "VS": 11,
+      "LB": 13,
+      "AE": 16,
+      "CM": 10,
+      "EX": 8,
+      "MH": 4,
+      "DS": 4
+    },
+    "derived_items": [
+      "VS.VSORRES_BMI"
+    ],
+    "codelists": 29,
+    "codelist_entries": 196,
+    "unit_codelists": 5,
+    "rules": 6,
+    "rules_by_kind": {
+      "derivation": 2,
+      "edit_check": 4
+    },
+    "ct_release": "2026-09-25",
+    "nci_codes_filled": 158,
+    "sites": 48,
+    "sites_by_country": {
+      "USA": 16,
+      "CAN": 4,
+      "GBR": 6,
+      "DEU": 8,
+      "ESP": 8,
+      "POL": 6
+    }
+  },
+  "sds": {
+    "sheets": [
+      "Study",
+      "Schedule",
+      "Forms",
+      "ItemGroups",
+      "Items",
+      "Codelists",
+      "UnitCodelists",
+      "Rules"
+    ],
+    "rows": {
+      "Study": 6,
+      "Schedule": 13,
+      "Forms": 8,
+      "ItemGroups": 8,
+      "Items": 75,
+      "Codelists": 196,
+      "UnitCodelists": 6,
+      "Rules": 6
+    }
+  },
+  "template_schema": {
+    "version": "crucible-vaultsim-template/1",
+    "sha256": "299bc26d2985c87617796dfabb04874fa01a5bc0fb87a62ffc712abaa4d38279"
+  },
+  "vault": {
+    "study": "XP-301",
+    "casebooks": 20,
+    "subjects": [
+      "XP301-001-9001",
+      "XP301-001-9002",
+      "XP301-001-9003",
+      "XP301-001-9004",
+      "XP301-001-9005",
+      "XP301-002-9001",
+      "XP301-002-9002",
+      "XP301-002-9003",
+      "XP301-002-9004",
+      "XP301-002-9005",
+      "XP301-003-9001",
+      "XP301-003-9002",
+      "XP301-003-9003",
+      "XP301-003-9004",
+      "XP301-003-9005",
+      "XP301-004-9001",
+      "XP301-004-9002",
+      "XP301-004-9003",
+      "XP301-004-9004",
+      "XP301-004-9005"
+    ],
+    "per_level": {
+      "sites": 48,
+      "subjects": 20,
+      "event_groups": 40,
+      "events": 40,
+      "events_occurred": 40,
+      "events_dno": 0,
+      "forms": 100,
+      "item_groups": 780,
+      "item_values": 7740
+    },
+    "forms_by_name": {
+      "DM": 20,
+      "LB": 40,
+      "VS": 40
+    },
+    "item_groups_by_name": {
+      "DM": 20,
+      "LB": 720,
+      "VS": 40
+    },
+    "item_values_by_written_by": {
+      "rule:R02": 20,
+      "site": 7720
+    },
+    "attributes": {
+      "FREEZE": 24,
+      "LOCK": 6,
+      "SDV": 24
+    },
+    "attribute_casebooks": [
+      "XP301-003-9001",
+      "XP301-003-9003",
+      "XP301-003-9004",
+      "XP301-003-9005",
+      "XP301-004-9001",
+      "XP301-004-9003",
+      "XP301-004-9004",
+      "XP301-004-9005"
+    ],
+    "lock_casebooks": [
+      "XP301-003-9004",
+      "XP301-004-9003"
+    ],
+    "queries_by_origin": {
+      "site": 1
+    },
+    "site_query": {
+      "query_id": "SQ-002-9003-0001",
+      "subject": "XP301-002-9003",
+      "key": "002|XP301-002-9003|BL|1|BL|VS|1|VS|1|VSORRES_PULSE",
+      "status": "open"
+    },
+    "collision_subjects": [
+      "XP301-001-9001",
+      "XP301-001-9002"
+    ],
+    "audit_entries": 7955,
+    "loads": 0
+  },
+  "readback": {
+    "only_in_v": {
+      "subjects": 20,
+      "item_values": 7740
+    }
+  },
+  "inject_files": [],
+  "variants": {
+    "no_sds": {
+      "files": [
+        "cde.json"
+      ],
+      "cde_identical": true,
+      "sds": false,
+      "rule_effects": "flag_for_review"
+    }
+  }
+}

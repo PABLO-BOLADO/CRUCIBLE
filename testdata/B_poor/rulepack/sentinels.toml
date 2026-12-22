@@ -1,0 +1,8 @@
+[global]
+values = []
+
+[global_pending]
+values = []
+
+[per_column]
+"LBLOC.LBORRES" = ["ND", "-99"]   # B_poor BP-25 -> MAP_NULL (T2)

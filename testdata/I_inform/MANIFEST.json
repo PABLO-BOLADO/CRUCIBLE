@@ -1,0 +1,73 @@
+{
+  "set": "I_inform",
+  "generator": {
+    "package": "crucible_testdata",
+    "version": "1.0.0",
+    "lock_sha256": "269886a3b7af5408d401dd6380fea44f99479657975cb47292890e1846e392ad"
+  },
+  "seed": 23261,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": "EXPECTED.json",
+      "bytes": 4409,
+      "sha256": "7d3bfbb1f06d1e06b62d957489f68a36a67a8101370583d00f931f24810ec0bc"
+    },
+    {
+      "path": "README",
+      "bytes": 426,
+      "sha256": "848647beffb6f9ebfc63f1d7ff95a12c72018028a0b1d022e56425b9d6fb8e54"
+    },
+    {
+      "path": "seed.json",
+      "bytes": 164,
+      "sha256": "ca8faf491ec64cb921d374589101d28109964055fba86adcd98b2c34829edb12"
+    },
+    {
+      "path": "source/CITATIONS.json",
+      "bytes": 3751,
+      "sha256": "e81e8dd9ea01ee04379f8ff81bb70e3a498706d5233160fa61de8a448d3f23b5"
+    },
+    {
+      "path": "source/codelists.csv",
+      "bytes": 436,
+      "sha256": "4d60f8b669c4db69e35d216aa175d17c22684d6e1644ec037c6b870955f9bd74",
+      "rows": 21
+    },
+    {
+      "path": "source/data/AE.csv",
+      "bytes": 753,
+      "sha256": "39486904ab0762bb27fbd8f11310fa5b28f5ec73e6624e9fbecab6563e3d7d4b",
+      "rows": 10
+    },
+    {
+      "path": "source/data/DM.csv",
+      "bytes": 822,
+      "sha256": "ce466dea076067a23e092f109dcefaa4001757dc8068dbecac321fcf571d6d01",
+      "rows": 10
+    },
+    {
+      "path": "source/data/VS.csv",
+      "bytes": 1661,
+      "sha256": "9cd139d3f13c6d65d143f968e50eb064bade8049481f46138681ddc0091b7e8b",
+      "rows": 20
+    },
+    {
+      "path": "source/dictionary.csv",
+      "bytes": 3224,
+      "sha256": "afd33b6b5d3aafd541be27954288d8d047b0fefe6c1e4797fdd4a6192b6751ef",
+      "rows": 44
+    },
+    {
+      "path": "source/odm.xml",
+      "bytes": 97157,
+      "sha256": "46224bb13d1316ebaba69159afb098b8a49546a710cbf8f4a0eacc1c8a10921e"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 385,
+      "sha256": "2646eaa4f07c05de15ffdd7c009335263048905467b29be5ef6bd13441c01b4a"
+    }
+  ],
+  "upstream": null
+}

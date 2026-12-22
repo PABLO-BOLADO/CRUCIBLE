@@ -1,0 +1,7 @@
+id          = "sas_datetime_1960"
+version     = 1
+class       = "timestamp"
+priority    = 300
+detect      = { kind = "numeric" }
+parse       = { kind = "sas_datetime", epoch = "1960-01-01T00:00:00", unit = "seconds", zone = "site" }
+shape_total = true

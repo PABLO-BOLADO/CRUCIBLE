@@ -1,0 +1,614 @@
+{
+ "base_casebook_version": 1,
+ "change_id": "DC-N_nhanes-01",
+ "codelist_extensions": [
+  {
+   "cells": 274,
+   "code": "BASOLE",
+   "codelist": "LBTESTCD",
+   "decode": "Basophils/Leukocytes",
+   "nci_code": "C64471",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "BASOLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXBAPCT"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "EOSLE",
+   "codelist": "LBTESTCD",
+   "decode": "Eosinophils/Leukocytes",
+   "nci_code": "C64604",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "EOSLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXEOPCT"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "LYMLE",
+   "codelist": "LBTESTCD",
+   "decode": "Lymphocytes/Leukocytes",
+   "nci_code": "C64820",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "LYMLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXLYPCT"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "MONOLE",
+   "codelist": "LBTESTCD",
+   "decode": "Monocytes/Leukocytes",
+   "nci_code": "C64824",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "MONOLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXMOPCT"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "NEUTSG",
+   "codelist": "LBTESTCD",
+   "decode": "Neutrophils, Segmented",
+   "nci_code": "C81997",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "NEUTSG",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBDNENO"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "NEUTSGLE",
+   "codelist": "LBTESTCD",
+   "decode": "Neutrophils, Segmented/Leukocytes",
+   "nci_code": "C82045",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "NEUTSGLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXNEPCT"
+   ]
+  },
+  {
+   "cells": 434,
+   "code": "GLOBUL",
+   "codelist": "LBTESTCD",
+   "decode": "Globulin",
+   "nci_code": "C74738",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "GLOBUL",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSGB",
+    "LBDSGBSI"
+   ]
+  },
+  {
+   "cells": 434,
+   "code": "IRON",
+   "codelist": "LBTESTCD",
+   "decode": "Iron",
+   "nci_code": "C74679",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "IRON",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSIR",
+    "LBDSIRSI"
+   ]
+  },
+  {
+   "cells": 434,
+   "code": "TRIG",
+   "codelist": "LBTESTCD",
+   "decode": "Triglycerides",
+   "nci_code": "C64812",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "TRIG",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSTR",
+    "LBDSTRSI"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "MPV",
+   "codelist": "LBTESTCD",
+   "decode": "Mean Platelet Volume",
+   "nci_code": "C74730",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "MPV",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXMPSI"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "RBCNUCLE",
+   "codelist": "LBTESTCD",
+   "decode": "Nucleated Erythrocytes/Leukocytes",
+   "nci_code": "C82046",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "RBCNUCLE",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXNRBC"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "RDW",
+   "codelist": "LBTESTCD",
+   "decode": "Erythrocytes Distribution Width",
+   "nci_code": "C64800",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "RDW",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXRDW"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "BICARB",
+   "codelist": "LBTESTCD",
+   "decode": "Bicarbonate",
+   "nci_code": "C74667",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "BICARB",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSC3SI"
+   ]
+  },
+  {
+   "cells": 214,
+   "code": "LDH",
+   "codelist": "LBTESTCD",
+   "decode": "Lactate Dehydrogenase",
+   "nci_code": "C64855",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "LDH",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSLDSI"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "OSMLTY",
+   "codelist": "LBTESTCD",
+   "decode": "Osmolality",
+   "nci_code": "C74801",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "OSMLTY",
+     "rejected_because": "a term of the CDISC test codelist (C65047) that the design does not hold"
+    }
+   ],
+   "source_values": [
+    "LBXSOSSI"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "LBDSATLC",
+   "codelist": "LBTESTCD",
+   "decode": "ALT Comment Code",
+   "nci_code": null,
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "LBDSATLC",
+     "rejected_because": "a comment code of NHANES (the result is at or below the detection limit, or not); the CDISC codelist has no term for it"
+    }
+   ],
+   "source_values": [
+    "LBDSATLC"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "LBDSGTLC",
+   "codelist": "LBTESTCD",
+   "decode": "GGT Comment Code",
+   "nci_code": null,
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "LBDSGTLC",
+     "rejected_because": "a comment code of NHANES (the result is at or below the detection limit, or not); the CDISC codelist has no term for it"
+    }
+   ],
+   "source_values": [
+    "LBDSGTLC"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "LBDSTBLC",
+   "codelist": "LBTESTCD",
+   "decode": "Total Bilirubin Comment Code",
+   "nci_code": null,
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "LBDSTBLC",
+     "rejected_because": "a comment code of NHANES (the result is at or below the detection limit, or not); the CDISC codelist has no term for it"
+    }
+   ],
+   "source_values": [
+    "LBDSTBLC"
+   ]
+  },
+  {
+   "cells": 274,
+   "code": "PER_100WBC",
+   "codelist": "LBUNIT",
+   "decode": "/100 WBC",
+   "nci_code": "C67219",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "PER_100WBC",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "/100 WBC"
+   ]
+  },
+  {
+   "cells": 865,
+   "code": "IU_L",
+   "codelist": "LBUNIT",
+   "decode": "IU/L",
+   "nci_code": "C67376",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "IU_L",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "IU/L"
+   ]
+  },
+  {
+   "cells": 651,
+   "code": "G_L",
+   "codelist": "LBUNIT",
+   "decode": "g/L",
+   "nci_code": "C42576",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "G_L",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "g/L"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "MMOL_KG",
+   "codelist": "LBUNIT",
+   "decode": "mmol/Kg",
+   "nci_code": "C68892",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "MMOL_KG",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "mmol/Kg"
+   ]
+  },
+  {
+   "cells": 2170,
+   "code": "MMOL_L",
+   "codelist": "LBUNIT",
+   "decode": "mmol/L",
+   "nci_code": "C64387",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "MMOL_L",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "mmol/L"
+   ]
+  },
+  {
+   "cells": 217,
+   "code": "UG_DL",
+   "codelist": "LBUNIT",
+   "decode": "ug/dL",
+   "nci_code": "C67305",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "UG_DL",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "ug/dL"
+   ]
+  },
+  {
+   "cells": 868,
+   "code": "UMOL_L",
+   "codelist": "LBUNIT",
+   "decode": "umol/L",
+   "nci_code": "C48508",
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-01"
+   },
+   "search_evidence": [
+    {
+     "code": "UMOL_L",
+     "rejected_because": "no code of LBUNIT names this NHANES unit; no exact conversion declared"
+    }
+   ],
+   "source_values": [
+    "umol/L"
+   ]
+  }
+ ],
+ "items": [],
+ "new_forms": [],
+ "schema": "crucible.design_change.v1",
+ "source_dataset": "LB",
+ "study": "XP-301"
+}

@@ -1,0 +1,42 @@
+{
+  "format": "crucible-upstream-lock",
+  "format_version": 1,
+  "set": "R_ist",
+  "description": "International Stroke Trial database (IST-1), version 2, Edinburgh DataShare doi:10.7488/ds/104, licence ODC-By (attribution; redistribution allowed). Real, de-identified trial data. Fetched at generation time and used unmodified; the committed subset in source/odm.xml is a derived work and carries the attribution (README).",
+  "source": "https://doi.org/10.7488/ds/104",
+  "doi": "10.7488/ds/104",
+  "files": [
+    {
+      "name": "corrected",
+      "path": "upstream/corrected/IST_corrected.csv",
+      "role": "IST version 2, corrected data (IST_corrected.csv)",
+      "url": "https://datashare.ed.ac.uk/bitstreams/eca52b56-6d1b-47b3-814a-0b7089f8c870/download",
+      "bytes": 4798288,
+      "sha256": "a350aed2329bbcde23c05caaa96b9275b44b017adecc2fd02231d590454695d5"
+    },
+    {
+      "name": "original",
+      "path": "upstream/original/IST_original.csv",
+      "role": "IST first release, the Trials 2011 supplementary file (CC BY 2.0), with the date errors v2 corrected",
+      "url": "https://datashare.ed.ac.uk/bitstreams/446b7697-5025-46df-ab3b-bc3933e4bc70/download",
+      "bytes": 4827869,
+      "sha256": "ea525e3ba13061d1a955c1956c100a3cfe16b4f4b522ecad4dd15ea6cdb80af7"
+    },
+    {
+      "name": "variables",
+      "path": "upstream/variables/IST_variables.csv",
+      "role": "variables dictionary (IST_variables.csv)",
+      "url": "https://datashare.ed.ac.uk/bitstreams/069dc665-f3c8-4c95-8ec0-bf6736e0c8ac/download",
+      "bytes": 6129,
+      "sha256": "bab564a5e44328d4c8c1cce534d029366d2847c79548d8a5de5f00f2d1bbcf8c"
+    },
+    {
+      "name": "commentary",
+      "path": "upstream/commentary/IST_v2_commentary.doc",
+      "role": "commentary on the changes of version 2 (Word 97 document)",
+      "url": "https://datashare.ed.ac.uk/bitstreams/9d574180-587d-420b-bfd9-20f6b2295493/download",
+      "bytes": 27136,
+      "sha256": "fb52365a245cada069fd9032d0599f923572998a1b3223df4c99f10577dbcaf4"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# C_massive rulepack: sentinels (docs/13 §4). Columns qualified as object.name (unique in the extract).
+[global]
+values = []
+
+[per_column]
+"LB.LBORRES" = ["ND", "-99"]
+"LBLOC.LBORRES" = ["ND", "-99"]

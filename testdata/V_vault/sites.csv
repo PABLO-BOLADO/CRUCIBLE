@@ -1,0 +1,49 @@
+site,name,country,tz
+001,Lake Perry Clinical Research Site,USA,America/New_York
+002,Las Palmas Clinical Research Site,ESP,Europe/Madrid
+003,North Richardport Clinical Research Site,USA,America/Chicago
+004,Wiedenbrück Clinical Research Site,DEU,Europe/Berlin
+005,North Hunter Clinical Research Site,USA,America/Denver
+006,Rosschester Clinical Research Site,USA,America/Los_Angeles
+007,Jeffreyburgh Clinical Research Site,USA,America/New_York
+008,Danielleport Clinical Research Site,USA,America/Chicago
+009,Roberttown Clinical Research Site,USA,America/Denver
+010,Lorihaven Clinical Research Site,USA,America/Los_Angeles
+011,South Richardview Clinical Research Site,USA,America/New_York
+012,Kirbyfurt Clinical Research Site,USA,America/Chicago
+013,Port Austin Clinical Research Site,USA,America/Denver
+014,Rickfurt Clinical Research Site,USA,America/Los_Angeles
+015,Lawsonshire Clinical Research Site,USA,America/New_York
+016,West Richard Clinical Research Site,USA,America/Chicago
+017,New Elizabeth Clinical Research Site,USA,America/Denver
+018,East Ralphport Clinical Research Site,USA,America/Los_Angeles
+019,South Robertfort Clinical Research Site,CAN,America/Toronto
+020,Hicksland Clinical Research Site,CAN,America/Vancouver
+021,Hendricksburgh Clinical Research Site,CAN,America/Toronto
+022,New Brianburgh Clinical Research Site,CAN,America/Vancouver
+023,Dawnview Clinical Research Site,GBR,Europe/London
+024,East Sandra Clinical Research Site,GBR,Europe/London
+025,Port Eileenview Clinical Research Site,GBR,Europe/London
+026,Macdonaldshire Clinical Research Site,GBR,Europe/London
+027,New Robert Clinical Research Site,GBR,Europe/London
+028,Ellisfort Clinical Research Site,GBR,Europe/London
+029,Bützow Clinical Research Site,DEU,Europe/Berlin
+030,Feuchtwangen Clinical Research Site,DEU,Europe/Berlin
+031,Pößneck Clinical Research Site,DEU,Europe/Berlin
+032,Rochlitz Clinical Research Site,DEU,Europe/Berlin
+033,Worbis Clinical Research Site,DEU,Europe/Berlin
+034,Illertissen Clinical Research Site,DEU,Europe/Berlin
+035,Viersen Clinical Research Site,DEU,Europe/Berlin
+036,Cáceres Clinical Research Site,ESP,Europe/Madrid
+037,Guipúzcoa Clinical Research Site,ESP,Europe/Madrid
+038,Alicante Clinical Research Site,ESP,Europe/Madrid
+039,Málaga Clinical Research Site,ESP,Europe/Madrid
+040,Cantabria Clinical Research Site,ESP,Europe/Madrid
+041,Cuenca Clinical Research Site,ESP,Europe/Madrid
+042,Valladolid Clinical Research Site,ESP,Europe/Madrid
+043,Knurów Clinical Research Site,POL,Europe/Warsaw
+044,Sanok Clinical Research Site,POL,Europe/Warsaw
+045,Polkowice Clinical Research Site,POL,Europe/Warsaw
+046,Legnica Clinical Research Site,POL,Europe/Warsaw
+047,Żary Clinical Research Site,POL,Europe/Warsaw
+048,Bielsk Podlaski Clinical Research Site,POL,Europe/Warsaw

@@ -1,0 +1,7 @@
+rule_id,kind,form,item_group,item,function,params,message
+R01,derivation,DM,DM,AGE,age_years,"{""complete_dates_only"": true, ""from"": ""BRTHDAT"", ""to"": ""RFICDAT""}",
+R02,derivation,VS,VS,VSORRES_BMI,bmi,"{""height"": ""VSORRES_HEIGHT"", ""rounding"": ""HALF_UP"", ""scale"": 1, ""weight"": ""VSORRES_WEIGHT""}",
+R03,edit_check,VS,VS,VSORRES_SYSBP,gt,"{""left"": ""VSORRES_SYSBP"", ""right"": ""VSORRES_DIABP""}",SYSBP must be greater than DIABP
+R04,edit_check,AE,AE,AEENDAT,date_ge,"{""complete_dates_only"": true, ""left"": ""AEENDAT"", ""right"": ""AESTDAT""}",AE end date must be on or after the AE start date
+R05,edit_check,VS,VS,VSORRES_TEMP,range_by_unit,"{""item"": ""VSORRES_TEMP"", ""ranges"": {""C"": [""35.0"", ""42.0""], ""F"": [""95.0"", ""107.6""]}}",Temperature outside the plausible range for its unit
+R06,edit_check,DS,DS,DSSTDAT,date_ge,"{""complete_dates_only"": true, ""left"": ""DSSTDAT"", ""right"": ""DM.RFICDAT""}",Disposition date must be on or after the informed consent date

@@ -1,0 +1,7 @@
+key,value
+format,crucible-sds-like
+format_version,1
+study,IST-1
+casebook_version,1
+label,International Stroke Trial (IST-1): Vault EDC target design (test data on the public IST-1 dataset)
+note,CRUCIBLE's own SDS-like layout (test data); not the vendor's workbook

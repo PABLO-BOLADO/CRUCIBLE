@@ -1,0 +1,217 @@
+{
+  "base_casebook_version": 2,
+  "change_id": "DC-B_poor-02",
+  "codelist_extensions": [],
+  "items": [
+    {
+      "new_codelist": {
+        "entries": [
+          {
+            "code": "PRIMARY",
+            "label": "Primary",
+            "nci_code": null,
+            "order": 1
+          },
+          {
+            "code": "SECONDARY",
+            "label": "Secondary",
+            "nci_code": null,
+            "order": 2
+          },
+          {
+            "code": "VOCATIONAL",
+            "label": "Vocational",
+            "nci_code": null,
+            "order": 3
+          },
+          {
+            "code": "UNIVERSITY",
+            "label": "University",
+            "nci_code": null,
+            "order": 4
+          },
+          {
+            "code": "POSTGRADUATE",
+            "label": "Postgraduate",
+            "nci_code": null,
+            "order": 5
+          }
+        ],
+        "name": "SCEDU",
+        "source": {
+          "kind": "study"
+        }
+      },
+      "observed": {
+        "closed_set": true,
+        "distinct": 5,
+        "non_empty": 50,
+        "rows": 50
+      },
+      "proposal": {
+        "codelist": "SCEDU",
+        "form": "SC",
+        "item": "SCEDU",
+        "item_group": "SC",
+        "label": "Education level",
+        "length": null,
+        "precision": null,
+        "required": false,
+        "type": "codelist"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-02"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHNIC",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "DM.RACE",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "MH.MHTERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "DM.COUNTRY",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "DS.DSTERM",
+          "rejected_because": "form"
+        }
+      ],
+      "source": {
+        "column": "SCEDU",
+        "dataset": "SC"
+      },
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": {
+        "entries": [
+          {
+            "code": "RIGHT",
+            "label": "Right",
+            "nci_code": null,
+            "order": 1
+          },
+          {
+            "code": "LEFT",
+            "label": "Left",
+            "nci_code": null,
+            "order": 2
+          },
+          {
+            "code": "AMBIDEXTROUS",
+            "label": "Ambidextrous",
+            "nci_code": null,
+            "order": 3
+          }
+        ],
+        "name": "SCHAND",
+        "source": {
+          "kind": "study"
+        }
+      },
+      "observed": {
+        "closed_set": true,
+        "distinct": 3,
+        "non_empty": 50,
+        "rows": 50
+      },
+      "proposal": {
+        "codelist": "SCHAND",
+        "form": "SC",
+        "item": "SCHAND",
+        "item_group": "SC",
+        "label": "Handedness",
+        "length": null,
+        "precision": null,
+        "required": false,
+        "type": "codelist"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-02"
+      },
+      "search_evidence": [
+        {
+          "item": "DM.SEX",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "VS.VSPOS",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "MH.MHTERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "DM.RACE",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "DS.DSTERM",
+          "rejected_because": "form"
+        }
+      ],
+      "source": {
+        "column": "SCHAND",
+        "dataset": "SC"
+      },
+      "triage_class": "CLINICAL"
+    }
+  ],
+  "new_forms": [
+    {
+      "event_groups": [
+        "SCR"
+      ],
+      "form": "SC",
+      "item_group": "SC",
+      "items": [
+        {
+          "codelist": "SCEDU",
+          "form": "SC",
+          "item": "SCEDU",
+          "item_group": "SC",
+          "label": "Education level",
+          "length": null,
+          "precision": null,
+          "required": false,
+          "type": "codelist"
+        },
+        {
+          "codelist": "SCHAND",
+          "form": "SC",
+          "item": "SCHAND",
+          "item_group": "SC",
+          "label": "Handedness",
+          "length": null,
+          "precision": null,
+          "required": false,
+          "type": "codelist"
+        }
+      ],
+      "label": "Subject Characteristics",
+      "repeating": false
+    }
+  ],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "SC",
+  "study": "XP-301"
+}

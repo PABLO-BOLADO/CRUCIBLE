@@ -1,0 +1,3198 @@
+{
+  "schema": "crucible.mapping_template.v1",
+  "template": "r_ist_rave",
+  "version": 1,
+  "source_profile": "rave",
+  "form_set": "IST-1",
+  "rulepack": "r_ist@1",
+  "note": "R_ist test template (docs/25 section 2B and 5D): the IST-1 Rave ODM package mapped onto its own Vault design V_ist. Every item column of the nine objects maps to the item of the same name without the form prefix; the unit of an item with a unit codelist is a constant; the site is the hospital number of the LocationOID (SITE.<HOSPNUM>); RDATE is a year-month and stays partial (1993-03-UN).",
+  "source_profile_technical_list": [
+    "LocationOID",
+    "SubjectKey",
+    "StudyEventOID",
+    "StudyEventRepeatKey",
+    "FormOID",
+    "FormRepeatKey",
+    "ItemGroupOID",
+    "ItemGroupRepeatKey"
+  ],
+  "structure": [
+    {
+      "dataset": "DM",
+      "form": "DM",
+      "item_group": "DM",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "RAND",
+      "form": "RAND",
+      "item_group": "RAND",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "ALLOC",
+      "form": "ALLOC",
+      "item_group": "ALLOC",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "TRT14",
+      "form": "TRT14",
+      "item_group": "TRT14",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "EVT14",
+      "form": "EVT14",
+      "item_group": "EVT14",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "DX14",
+      "form": "DX14",
+      "item_group": "DX14",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "DISCH",
+      "form": "DISCH",
+      "item_group": "DISCH",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "FU6",
+      "form": "FU6",
+      "item_group": "FU6",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    },
+    {
+      "dataset": "DERIV",
+      "form": "DERIV",
+      "item_group": "DERIV",
+      "site": {
+        "column": "LocationOID",
+        "ops": [
+          {
+            "op": "regex_extract",
+            "pattern": "^SITE\\.(\\d+)$",
+            "group": 1,
+            "on_no_match": "error"
+          }
+        ]
+      },
+      "subject": {
+        "column": "SubjectKey"
+      },
+      "event": {
+        "column": "StudyEventOID"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "HOSPNUM",
+        "item_oid": "DM.HOSPNUM"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "HOSPNUM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "COUNTRY",
+        "item_oid": "DM.COUNTRY"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "COUNTRY"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "CNTRYNUM",
+        "item_oid": "DM.CNTRYNUM"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "CNTRYNUM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "SEX",
+        "item_oid": "DM.SEX"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "SEX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_sex_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "AGE",
+        "item_oid": "DM.AGE"
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "AGE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDELAY",
+        "item_oid": "RAND.RDELAY"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDELAY"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RCONSC",
+        "item_oid": "RAND.RCONSC"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RCONSC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_consc_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RSLEEP",
+        "item_oid": "RAND.RSLEEP"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RSLEEP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RATRIAL",
+        "item_oid": "RAND.RATRIAL"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RATRIAL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RCT",
+        "item_oid": "RAND.RCT"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RCT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RVISINF",
+        "item_oid": "RAND.RVISINF"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RVISINF"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RHEP24",
+        "item_oid": "RAND.RHEP24"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RHEP24"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RASP3",
+        "item_oid": "RAND.RASP3"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RASP3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RSBP",
+        "item_oid": "RAND.RSBP"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RSBP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF1",
+        "item_oid": "RAND.RDEF1"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF1"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF2",
+        "item_oid": "RAND.RDEF2"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF3",
+        "item_oid": "RAND.RDEF3"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF4",
+        "item_oid": "RAND.RDEF4"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF4"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF5",
+        "item_oid": "RAND.RDEF5"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF5"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF6",
+        "item_oid": "RAND.RDEF6"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF6"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF7",
+        "item_oid": "RAND.RDEF7"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF7"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "RDEF8",
+        "item_oid": "RAND.RDEF8"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDEF8"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_ync_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "RAND",
+        "column": "STYPE",
+        "item_oid": "RAND.STYPE"
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "STYPE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_stype_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "RDATE",
+        "item_oid": "ALLOC.RDATE"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "RDATE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "parse_date",
+          "rules": [
+            "date-ym-un"
+          ],
+          "partial": "un"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "HOURLOCAL",
+        "item_oid": "ALLOC.HOURLOCAL"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "HOURLOCAL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "MINLOCAL",
+        "item_oid": "ALLOC.MINLOCAL"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "MINLOCAL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "DAYLOCAL",
+        "item_oid": "ALLOC.DAYLOCAL"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "DAYLOCAL"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "RXASP",
+        "item_oid": "ALLOC.RXASP"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "RXASP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "ALLOC",
+        "column": "RXHEP",
+        "item_oid": "ALLOC.RXHEP"
+      },
+      "target": {
+        "form": "ALLOC",
+        "item_group": "ALLOC",
+        "item": "RXHEP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_rxhep_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DASP14",
+        "item_oid": "TRT14.DASP14"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DASP14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DASPLT",
+        "item_oid": "TRT14.DASPLT"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DASPLT"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DLH14",
+        "item_oid": "TRT14.DLH14"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DLH14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DMH14",
+        "item_oid": "TRT14.DMH14"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DMH14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DHH14",
+        "item_oid": "TRT14.DHH14"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DHH14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "ONDRUG",
+        "item_oid": "TRT14.ONDRUG"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "ONDRUG"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DSCH",
+        "item_oid": "TRT14.DSCH"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DSCH"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DIVH",
+        "item_oid": "TRT14.DIVH"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DIVH"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DAP",
+        "item_oid": "TRT14.DAP"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DAP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DOAC",
+        "item_oid": "TRT14.DOAC"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DOAC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DGORM",
+        "item_oid": "TRT14.DGORM"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DGORM"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DSTER",
+        "item_oid": "TRT14.DSTER"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DSTER"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DCAA",
+        "item_oid": "TRT14.DCAA"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DCAA"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DHAEMD",
+        "item_oid": "TRT14.DHAEMD"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DHAEMD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DCAREND",
+        "item_oid": "TRT14.DCAREND"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DCAREND"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "TRT14",
+        "column": "DTHROMB",
+        "item_oid": "TRT14.DTHROMB"
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "DTHROMB"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DMAJNCH",
+        "item_oid": "EVT14.DMAJNCH"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DMAJNCH"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DMAJNCHD",
+        "item_oid": "EVT14.DMAJNCHD"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DMAJNCHD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DMAJNCHX",
+        "item_oid": "EVT14.DMAJNCHX"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DMAJNCHX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DSIDE",
+        "item_oid": "EVT14.DSIDE"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DSIDE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DSIDED",
+        "item_oid": "EVT14.DSIDED"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DSIDED"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DSIDEX",
+        "item_oid": "EVT14.DSIDEX"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DSIDEX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSISC",
+        "item_oid": "EVT14.DRSISC"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSISC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSISCD",
+        "item_oid": "EVT14.DRSISCD"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSISCD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSH",
+        "item_oid": "EVT14.DRSH"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSH"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSHD",
+        "item_oid": "EVT14.DRSHD"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSHD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSUNK",
+        "item_oid": "EVT14.DRSUNK"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSUNK"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DRSUNKD",
+        "item_oid": "EVT14.DRSUNKD"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSUNKD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DPE",
+        "item_oid": "EVT14.DPE"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DPE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "EVT14",
+        "column": "DPED",
+        "item_oid": "EVT14.DPED"
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DPED"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DX14",
+        "column": "DDIAGISC",
+        "item_oid": "DX14.DDIAGISC"
+      },
+      "target": {
+        "form": "DX14",
+        "item_group": "DX14",
+        "item": "DDIAGISC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DX14",
+        "column": "DDIAGHA",
+        "item_oid": "DX14.DDIAGHA"
+      },
+      "target": {
+        "form": "DX14",
+        "item_group": "DX14",
+        "item": "DDIAGHA"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DX14",
+        "column": "DDIAGUN",
+        "item_oid": "DX14.DDIAGUN"
+      },
+      "target": {
+        "form": "DX14",
+        "item_group": "DX14",
+        "item": "DDIAGUN"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DX14",
+        "column": "DNOSTRK",
+        "item_oid": "DX14.DNOSTRK"
+      },
+      "target": {
+        "form": "DX14",
+        "item_group": "DX14",
+        "item": "DNOSTRK"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DX14",
+        "column": "DNOSTRKX",
+        "item_oid": "DX14.DNOSTRKX"
+      },
+      "target": {
+        "form": "DX14",
+        "item_group": "DX14",
+        "item": "DNOSTRKX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DALIVE",
+        "item_oid": "DISCH.DALIVE"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DALIVE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DALIVED",
+        "item_oid": "DISCH.DALIVED"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DALIVED"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DPLACE",
+        "item_oid": "DISCH.DPLACE"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DPLACE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_place_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DDEAD",
+        "item_oid": "DISCH.DDEAD"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DDEAD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DDEADD",
+        "item_oid": "DISCH.DDEADD"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DDEADD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DDEADC",
+        "item_oid": "DISCH.DDEADC"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DDEADC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_dcause_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "DDEADX",
+        "item_oid": "DISCH.DDEADX"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DDEADX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "FU1_RECD",
+        "item_oid": "DISCH.FU1_RECD"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "FU1_RECD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DISCH",
+        "column": "FU1_COMP",
+        "item_oid": "DISCH.FU1_COMP"
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "FU1_COMP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FDEAD",
+        "item_oid": "FU6.FDEAD"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDEAD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FLASTD",
+        "item_oid": "FU6.FLASTD"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FLASTD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FDEADD",
+        "item_oid": "FU6.FDEADD"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDEADD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FDEADC",
+        "item_oid": "FU6.FDEADC"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDEADC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_dcause_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FDEADX",
+        "item_oid": "FU6.FDEADX"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDEADX"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FRECOVER",
+        "item_oid": "FU6.FRECOVER"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FRECOVER"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FDENNIS",
+        "item_oid": "FU6.FDENNIS"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDENNIS"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FPLACE",
+        "item_oid": "FU6.FPLACE"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FPLACE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_place_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FAP",
+        "item_oid": "FU6.FAP"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FAP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FOAC",
+        "item_oid": "FU6.FOAC"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FOAC"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "FU6",
+        "column": "FU2_DONE",
+        "item_oid": "FU6.FU2_DONE"
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FU2_DONE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "NCCODE",
+        "item_oid": "DERIV.NCCODE"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "NCCODE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "CMPLASP",
+        "item_oid": "DERIV.CMPLASP"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "CMPLASP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "CMPLHEP",
+        "item_oid": "DERIV.CMPLHEP"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "CMPLHEP"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "map_enum",
+          "table": "ist_yn_to_code",
+          "on_missing": "error",
+          "target": "codelist"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DIED",
+        "item_oid": "DERIV.DIED"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DIED"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "TD",
+        "item_oid": "DERIV.TD"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "TD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 0,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "EXPDD",
+        "item_oid": "DERIV.EXPDD"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "EXPDD"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 4,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "EXPD6",
+        "item_oid": "DERIV.EXPD6"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "EXPD6"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 4,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "EXPD14",
+        "item_oid": "DERIV.EXPD14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "EXPD14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "decimal",
+          "scale": 4,
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "SET14D",
+        "item_oid": "DERIV.SET14D"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "SET14D"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "ID14",
+        "item_oid": "DERIV.ID14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "ID14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "OCCODE",
+        "item_oid": "DERIV.OCCODE"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "OCCODE"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD1",
+        "item_oid": "DERIV.DEAD1"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD1"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD2",
+        "item_oid": "DERIV.DEAD2"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD2"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD3",
+        "item_oid": "DERIV.DEAD3"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD3"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD4",
+        "item_oid": "DERIV.DEAD4"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD4"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD5",
+        "item_oid": "DERIV.DEAD5"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD5"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD6",
+        "item_oid": "DERIV.DEAD6"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD6"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD7",
+        "item_oid": "DERIV.DEAD7"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD7"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DEAD8",
+        "item_oid": "DERIV.DEAD8"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DEAD8"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "H14",
+        "item_oid": "DERIV.H14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "H14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "ISC14",
+        "item_oid": "DERIV.ISC14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "ISC14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "NK14",
+        "item_oid": "DERIV.NK14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "NK14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "STRK14",
+        "item_oid": "DERIV.STRK14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "STRK14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "HTI14",
+        "item_oid": "DERIV.HTI14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "HTI14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "PE14",
+        "item_oid": "DERIV.PE14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "PE14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "DVT14",
+        "item_oid": "DERIV.DVT14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "DVT14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "TRAN14",
+        "item_oid": "DERIV.TRAN14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "TRAN14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "dataset": "DERIV",
+        "column": "NCB14",
+        "item_oid": "DERIV.NCB14"
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "NCB14"
+      },
+      "ops": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "cast",
+          "to": "int",
+          "decimal_sep": ".",
+          "group_sep": "none"
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "AGE",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "YEARS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RDELAY",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "HOURS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RSBP",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "MMHG"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "TRT14",
+        "item_group": "TRT14",
+        "item": "ONDRUG",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DMAJNCHD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DSIDED",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSISCD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSHD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DRSUNKD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "EVT14",
+        "item_group": "EVT14",
+        "item": "DPED",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DALIVED",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "DDEADD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "FU1_RECD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DISCH",
+        "item_group": "DISCH",
+        "item": "FU1_COMP",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FLASTD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FDEADD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "FU6",
+        "item_group": "FU6",
+        "item": "FU2_DONE",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "constant": true
+      },
+      "target": {
+        "form": "DERIV",
+        "item_group": "DERIV",
+        "item": "TD",
+        "component": "unit"
+      },
+      "ops": [
+        {
+          "op": "constant",
+          "value": {
+            "kind": "text",
+            "v": "DAYS"
+          }
+        }
+      ]
+    }
+  ],
+  "enums": {
+    "ist_consc_to_code": {
+      "F": "F",
+      "D": "D",
+      "U": "U"
+    },
+    "ist_dcause_to_code": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "0": "0"
+    },
+    "ist_place_to_code": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "U": "U"
+    },
+    "ist_rxhep_to_code": {
+      "N": "N",
+      "L": "L",
+      "M": "M",
+      "H": "H"
+    },
+    "ist_sex_to_code": {
+      "M": "M",
+      "F": "F"
+    },
+    "ist_stype_to_code": {
+      "TACS": "TACS",
+      "PACS": "PACS",
+      "POCS": "POCS",
+      "LACS": "LACS",
+      "OTH": "OTH"
+    },
+    "ist_yn_to_code": {
+      "Y": "Y",
+      "N": "N",
+      "U": "U",
+      "y": "Y",
+      "n": "N",
+      "u": "U"
+    },
+    "ist_ync_to_code": {
+      "Y": "Y",
+      "N": "N",
+      "C": "C",
+      "y": "Y",
+      "n": "N",
+      "c": "C"
+    }
+  },
+  "not_mapped": [],
+  "not_mapped_design_items": []
+}

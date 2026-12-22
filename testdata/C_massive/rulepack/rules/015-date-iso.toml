@@ -1,0 +1,9 @@
+# ISO dates yyyy-mm-dd (LBLOC at the one site with a newer system, docs/10 §0.3.2)
+id          = "date-iso"
+version     = 1
+class       = "date"
+priority    = 150
+detect      = { kind = "regex", pattern = "^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" }
+parse       = { kind = "date", order = "ymd" }
+locale      = "none"
+shape_total = true

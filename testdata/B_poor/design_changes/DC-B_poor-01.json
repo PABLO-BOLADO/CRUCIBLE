@@ -1,0 +1,71 @@
+{
+  "base_casebook_version": 1,
+  "change_id": "DC-B_poor-01",
+  "codelist_extensions": [],
+  "items": [
+    {
+      "new_codelist": null,
+      "observed": {
+        "closed_set": true,
+        "codelist_match": "NY (CDISC CT C66742)",
+        "distinct": 2,
+        "non_empty": 152,
+        "rows": 152
+      },
+      "proposal": {
+        "codelist": "NY",
+        "form": "AE",
+        "item": "AECONTRT",
+        "item_group": "AE",
+        "label": "Treatment given for the event",
+        "length": null,
+        "precision": null,
+        "required": false,
+        "type": "codelist"
+      },
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "self_approval_attempt": {
+          "identity": "test.operator1",
+          "result": "CAPABILITY_DENIED"
+        },
+        "sponsor_signoff_ref": "SPN-DC-01"
+      },
+      "search_evidence": [
+        {
+          "item": "AE.AEACN",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "CM.CMINDC",
+          "rejected_because": "form"
+        },
+        {
+          "item": "AE.AESER",
+          "rejected_because": "score_below_min"
+        },
+        {
+          "item": "AE.AEOUT",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "CM.CMTRT",
+          "rejected_because": "form"
+        }
+      ],
+      "source": {
+        "column": "AECONTRT",
+        "dataset": "AE"
+      },
+      "triage_class": "CLINICAL"
+    }
+  ],
+  "new_forms": [],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "AE",
+  "study": "XP-301"
+}

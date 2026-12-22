@@ -1,0 +1,37 @@
+{
+  "variant": "mutate",
+  "based_on": "main package (B_poor/)",
+  "replaces": [],
+  "adds": [
+    {
+      "path": "inject/mutate.json",
+      "sha256": "51baacb543ffcdec2dcf1529d46fe8c9a78bb8f7504ebcee10899feac6a2fce9",
+      "bytes": 506
+    }
+  ],
+  "defect": "BP-33",
+  "change": "the run uses inject/mutate.json (in this folder) instead of inject/reject.json",
+  "expected": {
+    "gate": "GATE 5.5",
+    "reason_code": "READBACK_MISMATCH",
+    "incidents": 3,
+    "incidents_changed_values": 2,
+    "incidents_missing_not_reported": 1,
+    "readback": {
+      "equal": 99324,
+      "READBACK_MISMATCH": 11,
+      "RULE_EFFECT": 515,
+      "DEST_REJECTED": 0,
+      "HELD": 0,
+      "only_in_v": 7740,
+      "system_queries": 3
+    },
+    "readback_item_values": {
+      "changed": 2,
+      "missing_not_reported": 9
+    },
+    "missing_item_group": "001|XP301-001-8007|WK02|1|WK02|LB|1|LB|7",
+    "vaultsim_reports_missing_group": false,
+    "main_run_readback_mismatch": 0
+  }
+}

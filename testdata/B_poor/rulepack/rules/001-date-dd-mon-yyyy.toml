@@ -1,0 +1,8 @@
+id          = "date-dd-mon-yyyy"
+version     = 1
+class       = "date"
+priority    = 100
+detect      = { kind = "regex", pattern = "^(0[1-9]|[12][0-9]|3[01]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d{4})$" }
+parse       = { kind = "date", order = "dmy", month_names = "en-upper-3" }
+locale      = "en-GB"
+shape_total = true

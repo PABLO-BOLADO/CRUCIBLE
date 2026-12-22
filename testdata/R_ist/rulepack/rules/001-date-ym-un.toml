@@ -1,0 +1,10 @@
+id          = "date-ym-un"
+version     = 1
+class       = "date"
+priority    = 100
+# R_ist ALLOC.RDATE is a year-month ("1993-03", ODM partialDate). The date reader needs three captured parts, so the
+# rule captures an empty third group for the day and declares the empty token as an unknown day: the result with
+# partial = "un" is 1993-03-UN (docs/21 section 4.1). Nothing is imputed.
+detect      = { kind = "regex", pattern = "^(\\d{4})-(0[1-9]|1[0-2])(\\d{0})$" }
+parse       = { kind = "date", order = "ymd", unknown_tokens = [""], unknown_parts = ["day"] }
+shape_total = true

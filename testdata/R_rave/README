@@ -1,0 +1,11 @@
+R_rave — synthetic Medidata Rave-shaped source set (W3), no real patient data.
+
+ODM 1.3.2 snapshot in the shape of Medidata's public open-source rwslib builders
+(rwslib/builders/clinicaldata.py): MetaDataVersion with ItemGroupDef/ItemRef, FORM.FIELD
+item OIDs, ODM AuditRecord and Signature, IsNull/TransactionType, and the public mdsol:
+extension namespace (http://www.mdsol.com/ns/odm/metadata): Verify/Freeze/Lock,
+SpecifyValue, RecordId, SubjectKeyType and Query (unprefixed attributes Value,
+QueryRepeatKey, Recipient, Status Open|Answered|Closed|Cancelled|Forwarded,
+RequiresResponse, Response). Every element is cited in source/CITATIONS.json and is
+'unverified against a real export'. Generated from the fixed seed by
+`python -m crucible_testdata R_rave` (docs/25 section 5B).

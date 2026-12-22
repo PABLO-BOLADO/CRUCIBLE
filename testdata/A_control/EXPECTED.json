@@ -1,0 +1,2783 @@
+{
+  "set": "A_control",
+  "design_sha256": "e6988b77ebacd7c1120a3675b7ac455c214f29d6bc3bd0a615b81c261b0d1201",
+  "source": {
+    "input_rows": {
+      "AE": 1191,
+      "CM": 7510,
+      "DM": 306,
+      "DS": 596,
+      "EX": 591,
+      "LB": 59580,
+      "MH": 1818,
+      "QS": 121749,
+      "SV": 3559,
+      "VS": 29643
+    },
+    "input_total": 226543,
+    "datasets": {
+      "DM": {
+        "rows": 306
+      },
+      "SV": {
+        "rows": 3559
+      },
+      "VS": {
+        "rows": 8211
+      },
+      "LB": {
+        "rows": 59580
+      },
+      "AE": {
+        "rows": 1191
+      },
+      "CM": {
+        "rows": 7510
+      },
+      "EX": {
+        "rows": 591
+      },
+      "MH": {
+        "rows": 1818
+      },
+      "DS": {
+        "rows": 596
+      },
+      "QS": {
+        "rows": 121749
+      }
+    },
+    "odm": {
+      "subjects": 306,
+      "study_events": 3865,
+      "forms": 20707,
+      "item_groups": 145531,
+      "item_data": 652256,
+      "audit_records": 652256,
+      "inserts": 649256,
+      "updates": 3000,
+      "removes": 0,
+      "signatures": 306,
+      "last_transaction_differs_from_xpt": 0
+    },
+    "queries": {
+      "threads": 400,
+      "messages": 928
+    },
+    "attributes": 1607,
+    "inspect_db_tables": {
+      "AE": 1191,
+      "CM": 7510,
+      "DM": 306,
+      "DS": 596,
+      "EX": 591,
+      "LB": 59580,
+      "MH": 1818,
+      "QS": 121749,
+      "SV": 3559,
+      "VS": 8211,
+      "attributes": 1607,
+      "odm_audit": 652256,
+      "odm_itemdata": 652256,
+      "odm_signature": 306,
+      "queries": 928
+    }
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 0
+  },
+  "pairs": [
+    {
+      "source": "DM",
+      "form": "DM",
+      "rows": 306,
+      "profile": {
+        "T1": 306,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 306,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "VS",
+      "form": "VS",
+      "rows": 8211,
+      "profile": {
+        "T1": 6162,
+        "T2": 2049,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 8211,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "LB",
+      "form": "LB",
+      "rows": 59580,
+      "profile": {
+        "T1": 54917,
+        "T2": 4663,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 59580,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "AE",
+      "form": "AE",
+      "rows": 1191,
+      "profile": {
+        "T1": 1191,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 1191,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "CM",
+      "form": "CM",
+      "rows": 7510,
+      "profile": {
+        "T1": 7510,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 7510,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "EX",
+      "form": "EX",
+      "rows": 591,
+      "profile": {
+        "T1": 591,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 591,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "MH",
+      "form": "MH",
+      "rows": 1818,
+      "profile": {
+        "T1": 1818,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 1818,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "DS",
+      "form": "DS",
+      "rows": 596,
+      "profile": {
+        "T1": 596,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 596,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      }
+    },
+    {
+      "source": "QS",
+      "form": "QS",
+      "rows": 121749,
+      "profile": {
+        "T1": 121749,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 121749,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "design_change": "DC-A-01"
+    },
+    {
+      "source": "SV",
+      "form": null,
+      "rows": 3559,
+      "profile": {
+        "T1": 3559,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0
+      },
+      "t6": 0,
+      "final_row_status": {
+        "LOADED_CREATED": 3559,
+        "HELD": 0,
+        "DEST_REJECTED": 0,
+        "NOT_SENT": 0,
+        "ARCHIVED_ONLY": 0
+      },
+      "target": "events (SV.SVSTDAT -> event date)"
+    }
+  ],
+  "manual_review_count": 0,
+  "patterns": [
+    {
+      "dataset": "LB",
+      "column": "LBORRESU",
+      "policy": "SENTINEL_NULL",
+      "value_as_entered": "NO UNITS",
+      "cells": 4663
+    },
+    {
+      "dataset": "VS",
+      "column": "HEIGHT",
+      "policy": "UNIT_CONVERTED",
+      "value_as_entered": "IN",
+      "cells": 245
+    },
+    {
+      "dataset": "VS",
+      "column": "WEIGHT",
+      "policy": "UNIT_CONVERTED",
+      "value_as_entered": "LB",
+      "cells": 2049
+    }
+  ],
+  "defects": [],
+  "exclusion_register": {
+    "no_information": [
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "DM",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 306,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 306,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "DM",
+          "column": "EVENTOID"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 306,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "DM",
+          "column": "EVENTSEQ"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 306,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "DM",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 306,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 306
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "DM",
+          "column": "DTHFL"
+        },
+        "non_empty_cells": 3,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "DTHFL = 'Y' iff the subject has DS.DSDECOD = 'DEATH', empty otherwise",
+          "rows_checked": 306,
+          "counter_examples": 0
+        },
+        "finding": "A-F2",
+        "decision": "A-D02"
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "SV",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 3559,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 3559,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "SV",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 3559,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 3559
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "VS",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 8211,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 8211,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "VS",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 8211,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 8211
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "VS",
+          "column": "VSTIM"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 8211,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "LB",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 59580,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 59580,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "AE",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 1191,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 1191,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "AE",
+          "column": "EVENTOID"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 1191,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "AE",
+          "column": "EVENTSEQ"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 1191,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "AE",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 1191,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 1191
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "AE",
+          "column": "AEACN"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 1191,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "CM",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 7510,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 7510,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "CM",
+          "column": "EVENTOID"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 7510,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "CM",
+          "column": "EVENTSEQ"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 7510,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "CM",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 7510,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 7510
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "EX",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 591,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 591,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "EX",
+          "column": "EVENTOID"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 591,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "EX",
+          "column": "EVENTSEQ"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 591,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "EX",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 591,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 591
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "MH",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 1818,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 1818,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "MH",
+          "column": "EVENTOID"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 1818,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "EMPTY",
+        "source": {
+          "dataset": "MH",
+          "column": "EVENTSEQ"
+        },
+        "non_empty_cells": 0,
+        "proof": {
+          "kind": "EMPTY",
+          "rows_checked": 1818,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "MH",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 1818,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 1818
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "DS",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 596,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 596,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "DS",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 596,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 596
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "QS",
+          "column": "STUDYID"
+        },
+        "non_empty_cells": 121749,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+          "rows_checked": 121749,
+          "counter_examples": 0
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "TECHNICAL",
+        "source": {
+          "dataset": "QS",
+          "column": "RECORDID"
+        },
+        "non_empty_cells": 121749,
+        "proof": {
+          "kind": "TECHNICAL",
+          "profile": "generic_odm",
+          "profile_entry": "RECORDID",
+          "text": "legacy record identifier (provenance source_id, archive join key)",
+          "rows_checked": 121749
+        },
+        "finding": null,
+        "decision": null
+      },
+      {
+        "kind": "NO_INFORMATION",
+        "class": "REDUNDANT",
+        "source": {
+          "dataset": "QS",
+          "column": "QSDAT"
+        },
+        "non_empty_cells": 121749,
+        "proof": {
+          "kind": "REDUNDANT",
+          "function": "QSDAT = SV.SVSTDAT of the same subject and legacy event (EVENTOID, EVENTSEQ); SV.SVSTDAT is MAPPED to the event date",
+          "rows_checked": 121749,
+          "counter_examples": 0
+        },
+        "finding": "A-F1",
+        "decision": "A-D01"
+      }
+    ],
+    "sponsor_declined": [],
+    "non_data_archived": [
+      {
+        "kind": "NON_DATA_ARCHIVED",
+        "item": "form_level_queries",
+        "finding": "A-F8",
+        "reason_code": "QUERY_NOT_TRANSFERABLE",
+        "count": 12,
+        "decision": "A-D05"
+      },
+      {
+        "kind": "NON_DATA_ARCHIVED",
+        "item": "pre_migration_audit_trail",
+        "finding": "A-F10",
+        "count": 652256,
+        "decision": "A-D07"
+      },
+      {
+        "kind": "NON_DATA_ARCHIVED",
+        "item": "original_signatures",
+        "finding": "A-F9",
+        "count": 306,
+        "carried_as": "ESIG attribute",
+        "decision": "A-D06"
+      },
+      {
+        "kind": "NON_DATA_ARCHIVED",
+        "item": "query_authorship",
+        "finding": "A-F8",
+        "count": 388,
+        "decision": null
+      }
+    ],
+    "counts": {
+      "NO_INFORMATION": 33,
+      "SPONSOR_DECLINED": 0,
+      "NON_DATA_ARCHIVED": 4
+    },
+    "archived_only": 0,
+    "note": "H-249/H-250: NO_INFORMATION entries carry their proof; ARCHIVED_ONLY applies only to SPONSOR_DECLINED data (none). Non-data items stay in the certified archive with join keys."
+  },
+  "queries": {
+    "carried": 388,
+    "not_transferable": 12,
+    "orphaned": 0,
+    "carried_messages": 903
+  },
+  "audit_archive": {
+    "audit_records": 652256,
+    "gaps": 0,
+    "with_join_key": 652256
+  },
+  "package": {
+    "per_level": {
+      "subjects": 306,
+      "events_occurred": 4008,
+      "events_dno": 0,
+      "forms": 18966,
+      "item_groups": 201552,
+      "item_values": 1079604
+    },
+    "forms_by_name": {
+      "AE": 1191,
+      "CM": 7510,
+      "DM": 306,
+      "DS": 306,
+      "EX": 591,
+      "LB": 1885,
+      "MH": 1818,
+      "QS": 2618,
+      "VS": 2741
+    },
+    "item_groups_by_name": {
+      "AE": 1191,
+      "CM": 7510,
+      "DM": 306,
+      "DS": 596,
+      "EX": 591,
+      "LB": 59580,
+      "MH": 1818,
+      "QS": 121749,
+      "VS": 8211
+    },
+    "events": {
+      "from_sv": 3559,
+      "eot_from_ds": 195,
+      "logs": 254,
+      "uns": 1571,
+      "total": 4008
+    },
+    "attributes": {
+      "ESIG": 306,
+      "FREEZE": 110,
+      "SDV": 1497
+    },
+    "attribute_rows": 1913
+  },
+  "readback": {
+    "equal": 1079604,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 0,
+    "DEST_REJECTED": 0,
+    "HELD": 0,
+    "only_in_v": 254,
+    "system_queries": 5
+  },
+  "inject_files": [],
+  "variants": {},
+  "t5_cells": [],
+  "hierarchy_incomplete": [],
+  "triage": {
+    "DM.DTHFL": {
+      "triage_class": "REDUNDANT",
+      "rows_checked": 306,
+      "counter_examples": 0,
+      "non_empty": 3,
+      "proof": "DTHFL = 'Y' iff the subject has DS.DSDECOD = 'DEATH', empty otherwise"
+    },
+    "QS.QSDAT": {
+      "triage_class": "REDUNDANT",
+      "rows_checked": 121749,
+      "counter_examples": 0,
+      "non_empty": 121749,
+      "proof": "QSDAT = SV.SVSTDAT of the same subject and legacy event (EVENTOID, EVENTSEQ); SV.SVSTDAT is MAPPED to the event date"
+    }
+  },
+  "outcomes": {
+    "columns": {
+      "counts": {
+        "MAPPED": 135,
+        "NO_INFORMATION:EMPTY": 12,
+        "NO_INFORMATION:REDUNDANT": 12,
+        "NO_INFORMATION:TECHNICAL": 9,
+        "NEW_ITEM": 3,
+        "SPONSOR_DECLINED": 0
+      },
+      "total": 171,
+      "list": [
+        {
+          "dataset": "DM",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 306,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 306,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 306,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 306,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 306,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 306
+          }
+        },
+        {
+          "dataset": "DM",
+          "column": "RFICDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "AGE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "AGEU",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "SEX",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "RACE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "ETHNIC",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "COUNTRY",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "ARMCD",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 306
+        },
+        {
+          "dataset": "DM",
+          "column": "DTHFL",
+          "role": "item",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 3,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "DTHFL = 'Y' iff the subject has DS.DSDECOD = 'DEATH', empty otherwise",
+            "rows_checked": 306,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 3559,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 3559,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 3559,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 3559
+          }
+        },
+        {
+          "dataset": "SV",
+          "column": "VISIT",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "VISITNUM",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "SV",
+          "column": "SVSTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3559
+        },
+        {
+          "dataset": "VS",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 8211,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 8211,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 8211,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 8211
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "VSPERF",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8211
+        },
+        {
+          "dataset": "VS",
+          "column": "VSTIM",
+          "role": "item",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 8211,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "VS",
+          "column": "VSPOS",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8208
+        },
+        {
+          "dataset": "VS",
+          "column": "VSTPT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8208
+        },
+        {
+          "dataset": "VS",
+          "column": "SYSBP",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8205
+        },
+        {
+          "dataset": "VS",
+          "column": "SYSBPU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8205
+        },
+        {
+          "dataset": "VS",
+          "column": "DIABP",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8205
+        },
+        {
+          "dataset": "VS",
+          "column": "DIABPU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8205
+        },
+        {
+          "dataset": "VS",
+          "column": "PULSE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8201
+        },
+        {
+          "dataset": "VS",
+          "column": "PULSEU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 8201
+        },
+        {
+          "dataset": "VS",
+          "column": "TEMP",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 2720
+        },
+        {
+          "dataset": "VS",
+          "column": "TEMPU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 2720
+        },
+        {
+          "dataset": "VS",
+          "column": "WEIGHT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 2050
+        },
+        {
+          "dataset": "VS",
+          "column": "WEIGHTU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 2050
+        },
+        {
+          "dataset": "VS",
+          "column": "HEIGHT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 254
+        },
+        {
+          "dataset": "VS",
+          "column": "HEIGHTU",
+          "role": "unit",
+          "outcome": "MAPPED",
+          "non_empty_cells": 254
+        },
+        {
+          "dataset": "LB",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 59580,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 59580,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "LB",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "VISIT",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "LBDTM",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "LBCAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59572
+        },
+        {
+          "dataset": "LB",
+          "column": "LBTESTCD",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "LBORRES",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580
+        },
+        {
+          "dataset": "LB",
+          "column": "LBORRESU",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59580,
+          "sentinel_null_cells": 4663
+        },
+        {
+          "dataset": "LB",
+          "column": "LBORNRLO",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 56665
+        },
+        {
+          "dataset": "LB",
+          "column": "LBORNRHI",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 56665
+        },
+        {
+          "dataset": "LB",
+          "column": "LBNRIND",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 59575
+        },
+        {
+          "dataset": "AE",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 1191,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 1191,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 1191,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 1191,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 1191,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 1191
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "AETERM",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AEENDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 718
+        },
+        {
+          "dataset": "AE",
+          "column": "AESEV",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESER",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESDTH",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESHOSP",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESLIFE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESDISAB",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESCONG",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AEREL",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1187
+        },
+        {
+          "dataset": "AE",
+          "column": "AEACN",
+          "role": "item",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 1191,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "AE",
+          "column": "AEOUT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "AE",
+          "column": "AESPID",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1191
+        },
+        {
+          "dataset": "CM",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 7510,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 7510,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 7510,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 7510,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 7510,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 7510
+          }
+        },
+        {
+          "dataset": "CM",
+          "column": "CMTRT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7510
+        },
+        {
+          "dataset": "CM",
+          "column": "CMINDC",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 3337
+        },
+        {
+          "dataset": "CM",
+          "column": "CMDOSE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7435
+        },
+        {
+          "dataset": "CM",
+          "column": "CMDOSU",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7381
+        },
+        {
+          "dataset": "CM",
+          "column": "CMDOSFRQ",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7493
+        },
+        {
+          "dataset": "CM",
+          "column": "CMROUTE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7506
+        },
+        {
+          "dataset": "CM",
+          "column": "CMSTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 7489
+        },
+        {
+          "dataset": "CM",
+          "column": "CMENDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 698
+        },
+        {
+          "dataset": "EX",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 591,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 591,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "EX",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 591,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "EX",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 591,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "EX",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 591,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 591
+          }
+        },
+        {
+          "dataset": "EX",
+          "column": "EXTRT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXDOSE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXDOSU",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXDOSFRM",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXDOSFRQ",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXROUTE",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXSTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 591
+        },
+        {
+          "dataset": "EX",
+          "column": "EXENDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 585
+        },
+        {
+          "dataset": "MH",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 1818,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 1818,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "MH",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 1818,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "MH",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:EMPTY",
+          "non_empty_cells": 0,
+          "proof": {
+            "kind": "EMPTY",
+            "rows_checked": 1818,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "MH",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 1818,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 1818
+          }
+        },
+        {
+          "dataset": "MH",
+          "column": "MHTERM",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "MHCAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 1818
+        },
+        {
+          "dataset": "MH",
+          "column": "MHSTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 959
+        },
+        {
+          "dataset": "DS",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 596,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 596,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "DS",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 596,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 596
+          }
+        },
+        {
+          "dataset": "DS",
+          "column": "DSCAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "DSDECOD",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "DSTERM",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "DS",
+          "column": "DSSTDAT",
+          "role": "item",
+          "outcome": "MAPPED",
+          "non_empty_cells": 596
+        },
+        {
+          "dataset": "QS",
+          "column": "STUDYID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 121749,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "constant 'CDISCPILOT01' (the legacy study of the package (package.json 'study'; kept in the archive))",
+            "rows_checked": 121749,
+            "counter_examples": 0
+          }
+        },
+        {
+          "dataset": "QS",
+          "column": "SITEID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "SUBJID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "EVENTOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "EVENTSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "FORMOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "FORMSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "IGOID",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "IGSEQ",
+          "role": "structural",
+          "outcome": "MAPPED",
+          "non_empty_cells": 121749
+        },
+        {
+          "dataset": "QS",
+          "column": "RECORDID",
+          "role": "structural",
+          "outcome": "NO_INFORMATION:TECHNICAL",
+          "non_empty_cells": 121749,
+          "proof": {
+            "kind": "TECHNICAL",
+            "profile": "generic_odm",
+            "profile_entry": "RECORDID",
+            "text": "legacy record identifier (provenance source_id, archive join key)",
+            "rows_checked": 121749
+          }
+        },
+        {
+          "dataset": "QS",
+          "column": "QSCAT",
+          "role": "item",
+          "outcome": "NEW_ITEM",
+          "non_empty_cells": 121749,
+          "design_change": "DC-A-01"
+        },
+        {
+          "dataset": "QS",
+          "column": "QSTESTCD",
+          "role": "item",
+          "outcome": "NEW_ITEM",
+          "non_empty_cells": 121749,
+          "design_change": "DC-A-01"
+        },
+        {
+          "dataset": "QS",
+          "column": "QSORRES",
+          "role": "item",
+          "outcome": "NEW_ITEM",
+          "non_empty_cells": 118546,
+          "design_change": "DC-A-01"
+        },
+        {
+          "dataset": "QS",
+          "column": "QSDAT",
+          "role": "item",
+          "outcome": "NO_INFORMATION:REDUNDANT",
+          "non_empty_cells": 121749,
+          "proof": {
+            "kind": "REDUNDANT",
+            "function": "QSDAT = SV.SVSTDAT of the same subject and legacy event (EVENTOID, EVENTSEQ); SV.SVSTDAT is MAPPED to the event date",
+            "rows_checked": 121749,
+            "counter_examples": 0
+          }
+        }
+      ]
+    },
+    "rows": {
+      "DM": {
+        "rows": 306,
+        "LOADED": 306,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "SV": {
+        "rows": 3559,
+        "LOADED": 3559,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "VS": {
+        "rows": 8211,
+        "LOADED": 8211,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "LB": {
+        "rows": 59580,
+        "LOADED": 59580,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "AE": {
+        "rows": 1191,
+        "LOADED": 1191,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "CM": {
+        "rows": 7510,
+        "LOADED": 7510,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "EX": {
+        "rows": 591,
+        "LOADED": 591,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "MH": {
+        "rows": 1818,
+        "LOADED": 1818,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "DS": {
+        "rows": 596,
+        "LOADED": 596,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      },
+      "QS": {
+        "rows": 121749,
+        "LOADED": 121749,
+        "NO_INFORMATION": {},
+        "SPONSOR_DECLINED": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "design_changes": {
+    "changes": [
+      {
+        "change_id": "DC-A-01",
+        "dataset": "QS",
+        "kind": "new_form",
+        "base_version": "1",
+        "applied_version": "2",
+        "items": [
+          {
+            "form": "QS",
+            "item": "QSCAT",
+            "type": "codelist",
+            "codelist": "QSCAT",
+            "length": null,
+            "source": {
+              "column": "QSCAT",
+              "dataset": "QS"
+            },
+            "decision": "APPROVED",
+            "proposer": "Operator",
+            "approver": "Supervisor",
+            "external_signoff_role": "sponsor_data_owner"
+          },
+          {
+            "form": "QS",
+            "item": "QSTESTCD",
+            "type": "text",
+            "codelist": null,
+            "length": 8,
+            "source": {
+              "column": "QSTESTCD",
+              "dataset": "QS"
+            },
+            "decision": "APPROVED",
+            "proposer": "Operator",
+            "approver": "Supervisor",
+            "external_signoff_role": "sponsor_data_owner"
+          },
+          {
+            "form": "QS",
+            "item": "QSORRES",
+            "type": "text",
+            "codelist": null,
+            "length": 20,
+            "source": {
+              "column": "QSORRES",
+              "dataset": "QS"
+            },
+            "decision": "APPROVED",
+            "proposer": "Operator",
+            "approver": "Supervisor",
+            "external_signoff_role": "sponsor_data_owner"
+          }
+        ],
+        "new_forms": [
+          {
+            "form": "QS",
+            "event_groups": [
+              "SCR",
+              "BL",
+              "WK02",
+              "WK04",
+              "WK08",
+              "WK12",
+              "WK16",
+              "WK20",
+              "WK24",
+              "EOT",
+              "UNS"
+            ],
+            "repeating": true
+          }
+        ],
+        "new_codelists": [
+          "QSCAT"
+        ],
+        "sponsor_signoff": true
+      }
+    ],
+    "verification": "EXACT",
+    "base_casebook_version": "1",
+    "final_casebook_version": "2"
+  },
+  "design_gap": {
+    "proposed_items": 3,
+    "max_new_items_per_study": 10,
+    "blocked": false
+  },
+  "lineage": {
+    "a_cells_total": 2797969,
+    "a_cells_by_outcome": {
+      "MAPPED": 1963531,
+      "NO_INFORMATION:EMPTY": 0,
+      "NO_INFORMATION:REDUNDANT": 326863,
+      "NO_INFORMATION:TECHNICAL": 145531,
+      "NEW_ITEM": 362044,
+      "SPONSOR_DECLINED": 0
+    },
+    "b_value_cells": 1112993,
+    "b_cells_from_template_constants": 59580,
+    "b_event_dates": 3754,
+    "unexplained_ab": 0,
+    "unexplained_abv": 0,
+    "rule_effect_values": {
+      "overwritten": 0,
+      "derived_only_in_v": {
+        "rule:R02": 254
+      }
+    },
+    "note": "a_cells_total counts every non-empty cell of the written package (structural columns included). unexplained_ab: non-empty item/unit cells of MAPPED or NEW_ITEM columns consumed by no B value, no declared sentinel and no T5 listing. unexplained_abv: B values not read back equal from V (differences explained by a design rule are RULE_EFFECT) plus migration values of V not in B."
+  },
+  "modes": {
+    "standalone": {
+      "base_casebook_version": "1",
+      "final_casebook_version": "2",
+      "casebooks_before": 20,
+      "casebooks_written": 306,
+      "casebooks_unchanged": 20,
+      "casebooks_after": 326,
+      "snapshot_root_before": "5ba37b3f3c24d2343368231166aa8f2912ca1178547bd21a338d8482e1383a12",
+      "snapshot_root_after": "3619e707665199d45029ee19d458b7c65415a896c0d49ad46eff3137271fe8c0"
+    },
+    "resident": {
+      "step": 1,
+      "base_casebook_version": "1",
+      "final_casebook_version": "2",
+      "casebooks_written": 306,
+      "casebooks_unchanged": 20,
+      "note": "A_control is the first migration into the resident: identical to standalone. testdata/RESIDENT_EXPECTED.json states the whole sequence."
+    }
+  },
+  "vaultsim_load": {
+    "rules": "on",
+    "inject": null,
+    "task_type_status": {
+      "Attribute": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 1913
+      },
+      "Event": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 4008
+      },
+      "Form": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 18966
+      },
+      "Item": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 1079604
+      },
+      "ItemGroup": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 201552
+      },
+      "Query": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 388
+      },
+      "Subject": {
+        "Failed": 0,
+        "Failed-Parent": 0,
+        "Orphaned": 0,
+        "Success": 306
+      }
+    },
+    "listings": {},
+    "rule_effects": {
+      "R02": 254,
+      "R05": 5
+    },
+    "only_in_v_by_writer": {
+      "rule:R02": 254
+    },
+    "system_queries_by_rule": {
+      "R05": 5
+    },
+    "migrated_queries": 388
+  },
+  "resident_vault": {
+    "file": "V_vault/vault.db",
+    "study": "XP-301",
+    "decision": "H-253",
+    "sites_registered_before_load": 18,
+    "resident_sites": 48,
+    "resident_subjects": 20,
+    "site_collisions": 0,
+    "subject_collisions": 0,
+    "load_no": 1,
+    "after_load": {
+      "preexisting_item_values": 7740,
+      "subjects_total": 326
+    },
+    "sites_added_by": "vaultsim add-sites",
+    "note": "Expectations hold for a fresh copy of V_vault/vault.db with sites.csv registered (vaultsim add-sites), DC-A-01 applied (casebook version 2) and A_control loaded alone (first load)."
+  },
+  "ct_release": "2026-09-25",
+  "findings": [
+    {
+      "id": "A-F1",
+      "outcome": "NEW_ITEM",
+      "design_change": "DC-A-01",
+      "rows_loaded": 121749,
+      "rows": 121749,
+      "new_items": [
+        "QSCAT",
+        "QSTESTCD",
+        "QSORRES"
+      ],
+      "QSDAT": {
+        "outcome": "NO_INFORMATION:REDUNDANT",
+        "rows_checked": 121749,
+        "counter_examples": 0
+      }
+    },
+    {
+      "id": "A-F2",
+      "outcome": "NO_INFORMATION:REDUNDANT",
+      "non_empty_cells": 3,
+      "rows_checked": 306,
+      "counter_examples": 0
+    },
+    {
+      "id": "A-F3",
+      "outcome": "map_enum",
+      "codelist_code_unknown": 0
+    },
+    {
+      "id": "A-F4",
+      "outcome": "map_enum + sentinel",
+      "no_units_cells": 4663
+    },
+    {
+      "id": "A-F5",
+      "outcome": "normalize_unit",
+      "weight_lb_cells": 2049,
+      "height_in_cells": 245
+    },
+    {
+      "id": "A-F6",
+      "outcome": "partial dates loaded",
+      "t5": 0
+    },
+    {
+      "id": "A-F7",
+      "outcome": "UNS",
+      "uns_events": 1571
+    },
+    {
+      "id": "A-F8",
+      "outcome": "QUERY_NOT_TRANSFERABLE (archived, non-data)",
+      "form_level": 12,
+      "carried": 388
+    },
+    {
+      "id": "A-F9",
+      "outcome": "ESIG + exclusion register (original signer archived)",
+      "signatures": 306
+    },
+    {
+      "id": "A-F10",
+      "outcome": "archived with join key",
+      "audit_records": 652256
+    }
+  ],
+  "synthetic_additions": {
+    "A-S1": {
+      "what": "DM.RFICDAT = date of the subject's SCREENING 1 visit (pilot RFICDTC is empty)",
+      "subjects": 306
+    },
+    "audit_updates": 3000,
+    "query_threads": 400,
+    "form_level_queries": 12,
+    "signatures": 306,
+    "attributes": 1607
+  },
+  "study": {
+    "source": "CDISCPILOT01",
+    "target": "XP-301"
+  },
+  "attribution": "This test data is synthetic or derived from open sources and contains no real patient data. A_control is built locally from the CDISC SDTM/ADaM Pilot Project (study CDISCPILOT01) data, (c) CDISC, as published in the PHUSE phuse-scripts repository; the pilot files are used unmodified as input and no altered copy is redistributed. Codelist labels are taken from CDISC Controlled Terminology, published by NCI EVS, release 2026-09-25. No MedDRA or WHODrug content is included."
+}

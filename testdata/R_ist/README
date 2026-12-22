@@ -1,0 +1,104 @@
+R_ist - the International Stroke Trial (IST-1) as a Medidata Rave ODM export
+==============================================================================
+
+REAL participant data in the shape of a Rave snapshot. Normative text: docs/25-test-datasets.md section 5D.
+Generator: testdata/gen/crucible_testdata/sets/r_ist/ (python -m crucible_testdata R_ist).
+
+What it is for
+--------------
+A real, messy, public clinical-trial dataset that the `rave` source reader
+(crates/crucible-pipeline/src/source/rave.rs, package format crucible.rave_like_odm.v1) can ingest, to be set
+beside the synthetic R_rave. The export shapes follow Medidata's public rwslib builders and CDISC ODM 1.3.2 and are
+marked "unverified against a real export" (source/CITATIONS.json): this is NOT a Medidata product file.
+
+Provenance, licence, attribution (required)
+-------------------------------------------
+Source: International Stroke Trial database (IST-1), version 2. Edinburgh DataShare, doi:10.7488/ds/104
+(https://doi.org/10.7488/ds/104). Licence: Open Data Commons Attribution License (ODC-By) v1.0 - attribution is
+required, redistribution of the data and of derived works is allowed. The first release (the original CSV) is the
+Trials 2011 supplementary file, CC BY 2.0. Four files, SHA-256-locked in the generator (upstream.py, mirrored in
+UPSTREAM.lock.json), downloaded into upstream/ (not committed, git-ignored):
+
+  corrected/IST_corrected.csv        version 2, the values used
+  original/IST_original.csv          first release, used only for the real audit trail
+  variables/IST_variables.csv        the variables dictionary
+  commentary/IST_v2_commentary.doc   what version 2 changed (read, never opened by code beyond hashing)
+
+Attribution text (keep it with any redistribution of source/odm.xml or of a copy of its data):
+
+  Contains the International Stroke Trial database (IST-1), version 2: Sandercock PAG, Niewada M, Czlonkowska A,
+  et al. (International Stroke Trial Collaborative Group), University of Edinburgh, Edinburgh DataShare,
+  doi:10.7488/ds/104, made available under the Open Data Commons Attribution License (ODC-By) v1.0
+  (https://opendatacommons.org/licenses/by/1-0/). The participant values are the published ones; the export shell
+  around them is synthetic.
+
+IST is a trial of 19,435 patients with acute ischaemic stroke in 466 hospitals of 36 countries (aspirin and
+heparin, 1991-1996). The data are de-identified; no linkage or re-identification attempt is permitted or made.
+
+Real versus synthetic
+---------------------
+REAL: every participant value (all 112 columns of the corrected CSV, as published, oddities included: lowercase
+y/n/u, U in Y/N fields, 99 for an unknown local time, comments in capitals), the hospital and country of every
+patient, and the audit trail of the first-release -> version 2 corrections (below).
+
+SYNTHETIC, from a fixed seed (seed.json, master 19911, one named stream per patient and per hospital):
+  * the calendar: randomisation date = IST's year-month + a seeded day of the month whose weekday matches the
+    recorded DAYLOCAL (assumed 1 = Sunday), at the recorded local time; the relative "days elapsed" fields give
+    the dates of the discharge and six-month visits;
+  * the users per hospital (crc, cra, pi), the data manager DM.V2 and the derivation job SYS.DERIVE;
+  * the entry timestamps (always after the visit), the SDV (mdsol:Verify), freeze and lock flags, the investigator
+    signatures (forms RAND, DISCH, FU6), 34 extra queries (Open, Answered, Cancelled, Forwarded);
+  * the timestamp (April 2011) and the user of the version 2 corrections, and their Closed queries.
+Times are written as UTC with a Z: the local-time shift is not modelled.
+
+The real audit trail
+--------------------
+IST_original.csv and IST_corrected.csv have the same 19,435 rows in the same order (no patient id exists; the
+generator refuses the pair unless every column version 2 did not touch is identical row by row). They differ in
+13 date-of-event columns (days elapsed from randomisation) that version 2 re-derived. For each differing cell the
+ODM carries an Insert with the original value, then an Update with the corrected value, a ReasonForChange ("IST
+v2 correction (doi:10.7488/ds/104) ...") and a Closed mdsol:Query. In the committed subset: 1,474 corrections
+(1,454 value-to-value, 20 where the first release had two blanks and version 2 has none). In the full dataset:
+36,195 (36,082 + 112 + 1 empty-to-value).
+RDATE differs in every row only because the corrected file spells the month in Polish (sty-91, paz-95 with z-acute,
+Windows-1250): a spreadsheet-locale artefact, not a correction. R_ist stores the ISO year-month (1991-01) and the
+generator verifies the mapping on all 19,435 rows; RDATE has no audit history.
+
+Layout and forms
+----------------
+Events RAND (forms DM, RAND, ALLOC), D14 (TRT14, EVT14, DX14, DISCH), M6 (FU6) and ANL (DERIV, the derived and
+analysis-only variables: compliance codes, predicted risks, death indicators, 14-day event indicators, OCCODE).
+Every one of the 112 CSV columns is an ItemData FORM.COLUMN (for example RAND.RSBP); the variable -> form table
+with the ODM type, the code list and whether a missing value is IsNull or simply not entered is MAPPING.md
+(generated from the generator's single table). Dictionary names that differ from the CSV (ID = DIED,
+STR14 = STRK14) and dictionary variables the CSV lacks (RTIME, FMETHOD, FSOURCE, SETASPLT, TICH, TMAJH) are listed
+there. mdsol:SpecifyValue is not used: IST has no "other, specify" text (the "comment" columns are items of
+their own). SubjectKey = IST-<HOSPNUM>-<row>, where <row> is the 1-based data row of IST_corrected.csv, so
+every subject is traceable to the published file. LocationOID = SITE.<HOSPNUM>.
+
+The committed subset
+--------------------
+source/odm.xml holds 759 patients of 25 whole hospitals (one per country, 25 countries), 19.9 MB, 72,177 ItemData
+(70,703 Insert + 1,474 Update). Rule (deterministic, in EXPECTED.json "selection"): one hospital per country, the
+one with the smallest sha256("<seed>:select:hosp:<HOSPNUM>") among the hospitals of that country with 20-60
+patients; countries in ascending sha256("<seed>:select:country:<code>") order while the running total stays <= 760.
+The full dataset (19,435 patients, 466 hospitals, about 510 MB, 1.84 million ItemData) is rebuilt, not committed,
+into a work folder:
+
+  testdata\.venv\Scripts\python.exe -m crucible_testdata.sets.r_ist --full [--out DIR]   (default testdata/work/R_ist_full)
+
+Regenerate: testdata\.venv\Scripts\python.exe -m crucible_testdata R_ist ; check: ... -m crucible_testdata verify R_ist
+(the build downloads the four files once and refuses any whose SHA-256 differs).
+
+Other real sources that were checked and NOT used
+-------------------------------------------------
+  * NIDA CTN Data Share: access paused / behind a data-access-committee review at the time of checking.
+  * PRO-ACT (ALS) and Project Data Sphere: their terms forbid redistribution of the data.
+  * CRASH trials (freeBIRD, LSHTM): no redistribution.
+  * MIMIC demo: real but a hospital EHR demo, not a clinical trial (no CRF, no visits, no randomisation).
+IST is the largest trial dataset whose licence (ODC-By) allows a committed derived subset.
+
+Files
+-----
+README, MAPPING.md, UPSTREAM.lock.json, seed.json, EXPECTED.json (facts only), MANIFEST.json,
+source/{package.json, odm.xml, CITATIONS.json}. upstream/ is never committed.

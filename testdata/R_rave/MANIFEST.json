@@ -1,0 +1,43 @@
+{
+  "set": "R_rave",
+  "generator": {
+    "package": "crucible_testdata",
+    "version": "1.0.0",
+    "lock_sha256": "269886a3b7af5408d401dd6380fea44f99479657975cb47292890e1846e392ad"
+  },
+  "seed": 23260,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "files": [
+    {
+      "path": "EXPECTED.json",
+      "bytes": 4411,
+      "sha256": "1d47c18fcd9d71a4a263bcc378a666f07f75999223077389709c75d128bd89e1"
+    },
+    {
+      "path": "README",
+      "bytes": 787,
+      "sha256": "473db3ab1fceb0952df0653d4390d90c62aeb0c510fdf4545d2b21f50e410d6b"
+    },
+    {
+      "path": "seed.json",
+      "bytes": 162,
+      "sha256": "d4f4241bf825ad519a99093ae39c6767eab7f90c65d1e341a13c4d63da36b180"
+    },
+    {
+      "path": "source/CITATIONS.json",
+      "bytes": 7502,
+      "sha256": "86618f8b13a309753debf812c232b75221e27f7b6dd1efd214d3b48e3a527c9f"
+    },
+    {
+      "path": "source/odm.xml",
+      "bytes": 99675,
+      "sha256": "6aa81edb991bb0461f945ecf729a7a220b3d8381c5f7c7490fec7f3eb75bb0f8"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 326,
+      "sha256": "388cb16addf8dc6adb2f782c04b086d60e0136e8bea68913d79987e6f6e5e05d"
+    }
+  ],
+  "upstream": null
+}

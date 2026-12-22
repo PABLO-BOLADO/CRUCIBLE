@@ -1,0 +1,23 @@
+{
+  "variant": "no_date_policy",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "decisions.json",
+      "sha256": "8075f894e954f9c34f090859802f143fb092b881272fc62cb4ff52eb728292b6",
+      "bytes": 386466,
+      "base_sha256": "1f272708ec6cb3d4d4fade85770791c870de9fb2fd183e00df2cc01459f998aa"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-17",
+  "change": "decisions.json without the per-site LBLOC date policies (POL-DATE-002, POL-DATE-003)",
+  "expected": {
+    "manual_review_count": 59,
+    "added_t5": 14,
+    "reason_code": "AMBIGUOUS_FORMAT",
+    "gate2": "NOT_PASSED",
+    "max_manual_review_records": 50,
+    "gate2_passes": false
+  }
+}

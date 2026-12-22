@@ -1,0 +1,6 @@
+I_inform — synthetic Oracle InForm-style export (W3), no real patient data.
+
+ODM 1.3.2 (source/odm.xml) and one CSV per form (source/data/*.csv) with a data dictionary
+(source/dictionary.csv) and codelists (source/codelists.csv). Every element and file is
+cited in source/CITATIONS.json and is 'unverified against a real export'. Generated from
+the fixed seed by `python -m crucible_testdata I_inform` (docs/25 section 5C).

@@ -1,0 +1,33 @@
+{
+  "variant": "no_sponsor_signoff",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "decisions.json",
+      "sha256": "7aa7107ed24b28c12b0f6bd9fc4754da3bcdb8551bb26a8c61b151616e5caefb",
+      "bytes": 343091,
+      "base_sha256": "1f272708ec6cb3d4d4fade85770791c870de9fb2fd183e00df2cc01459f998aa"
+    },
+    {
+      "path": "template/b_poor_generic_odm.json",
+      "sha256": "0889e6b2a0e00a6a903c350dd85707f0e73301628c6747ea085a311526438989",
+      "bytes": 36071,
+      "base_sha256": "4bf4c8acca2067726a88381c44c135f5fd4e178f8dac88607134ccc32975bf0c"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-26",
+  "change": "decisions.json without the sponsor's external sign-off SPN-01 (BP-26, DM.ETHOTH SPONSOR_DECLINED, DC-B_poor-04 reviewed SPONSOR_DECLINED) and the pre-H-265 template that does not map DM.ETHOTH to DMSUPP",
+  "expected": {
+    "signoff2": "REFUSED",
+    "pending": [
+      {
+        "defect": "BP-26",
+        "dataset": "DM",
+        "column": "ETHOTH",
+        "waiting_for": "sponsor_data_owner external sign-off"
+      }
+    ],
+    "close_act": "REFUSED"
+  }
+}

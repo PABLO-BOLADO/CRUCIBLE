@@ -1,0 +1,8 @@
+# Exact conversions (docs/13 §5.1). XP-301 pattern P-024: weight recorded in pounds at 3 sites.
+[[unit]]
+canonical = "kg"
+from      = "lb"
+analyte   = "body_weight"
+factor    = "0.45359237"
+scale     = 1
+rounding  = "HALF_EVEN"

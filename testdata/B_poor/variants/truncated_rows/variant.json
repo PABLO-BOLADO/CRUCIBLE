@@ -1,0 +1,33 @@
+{
+  "variant": "truncated_rows",
+  "based_on": "main package (B_poor/)",
+  "replaces": [
+    {
+      "path": "source/AE.xpt",
+      "sha256": "c303dc946382ac5c497b7530c926b0bd9c805d489fac01a77ffed090b63e5e59",
+      "bytes": 57440,
+      "base_sha256": "e5219ee027d85e30e603a316075178b05fa0ca263363559f0f2bcce8ad990d29"
+    }
+  ],
+  "adds": [],
+  "defect": "BP-02",
+  "change": "the last 5 rows of source/AE.xpt are removed at a record boundary; odm.xml is intact",
+  "detail": {
+    "rows_main": 152,
+    "rows_variant": 147,
+    "removed_record_ids": [
+      "AE-003-8015-LOGS-6-1",
+      "AE-003-8016-LOGS-1-1",
+      "AE-003-8016-LOGS-2-1",
+      "AE-003-8016-LOGS-3-1",
+      "AE-003-8016-LOGS-4-1"
+    ]
+  },
+  "expected": {
+    "gate": "GATE 1",
+    "stop": true,
+    "reason_code": "EXTRACT_MISMATCH",
+    "odm_records_without_xpt_row": 5,
+    "exit_code": 2
+  }
+}

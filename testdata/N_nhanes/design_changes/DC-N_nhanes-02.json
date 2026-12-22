@@ -1,0 +1,4096 @@
+{
+ "base_casebook_version": 2,
+ "change_id": "DC-N_nhanes-02",
+ "codelist_extensions": [],
+ "items": [
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ010",
+    "item_group": "MHQ",
+    "label": "Ever been told you have asthma",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ010",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 28,
+    "max_length": 5,
+    "non_empty": 41,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ025",
+    "item_group": "MHQ",
+    "label": "Age when first had asthma",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ025",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 41,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ035",
+    "item_group": "MHQ",
+    "label": "Still have asthma",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ035",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 24,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ040",
+    "item_group": "MHQ",
+    "label": "Had asthma attack in past year",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ040",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 24,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ050",
+    "item_group": "MHQ",
+    "label": "Emergency care visit for asthma/past yr",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ050",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 24,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "AGQ030",
+    "item_group": "MHQ",
+    "label": "Did SP have episode of hay fever/past yr",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "AGQ030",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 300,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ053",
+    "item_group": "MHQ",
+    "label": "Taking treatment for anemia/past 3 mos",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ053",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ080",
+    "item_group": "MHQ",
+    "label": "Doctor ever said you were overweight",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ080",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 270,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ092",
+    "item_group": "MHQ",
+    "label": "Ever receive blood transfusion",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ092",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 1,
+    "non_empty": 18,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD093",
+    "item_group": "MHQ",
+    "label": "Year receive blood transfusion",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD093",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 13,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ149",
+    "item_group": "MHQ",
+    "label": "Menstrual periods started yet?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ149",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 2,
+    "non_empty": 4,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ151",
+    "item_group": "MHQ",
+    "label": "Age in years at first menstrual period",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ151",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 4,
+    "max_length": 4,
+    "non_empty": 4,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "RHD018",
+    "item_group": "MHQ",
+    "label": "Estimated age in months at menarche",
+    "length": 4,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "RHD018",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160A",
+    "item_group": "MHQ",
+    "label": "Doctor ever said you had arthritis",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 32,
+    "max_length": 5,
+    "non_empty": 59,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180A",
+    "item_group": "MHQ",
+    "label": "Age when told you had arthritis",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 5,
+    "max_length": 1,
+    "non_empty": 59,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ195",
+    "item_group": "MHQ",
+    "label": "Which type of arthritis was it?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ195",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160N",
+    "item_group": "MHQ",
+    "label": "Doctor ever told you that you had gout?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160N",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 7,
+    "max_length": 2,
+    "non_empty": 10,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180N",
+    "item_group": "MHQ",
+    "label": "Age when told you had gout",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180N",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160B",
+    "item_group": "MHQ",
+    "label": "Ever told had congestive heart failure",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 8,
+    "max_length": 2,
+    "non_empty": 8,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180B",
+    "item_group": "MHQ",
+    "label": "Age when told you had heart failure",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160C",
+    "item_group": "MHQ",
+    "label": "Ever told you had coronary heart disease",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 8,
+    "max_length": 2,
+    "non_empty": 8,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180C",
+    "item_group": "MHQ",
+    "label": "Age when told had coronary heart disease",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160D",
+    "item_group": "MHQ",
+    "label": "Ever told you had angina/angina pectoris",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160D",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 6,
+    "max_length": 5,
+    "non_empty": 6,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180D",
+    "item_group": "MHQ",
+    "label": "Age when told you had angina pectoris",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180D",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160E",
+    "item_group": "MHQ",
+    "label": "Ever told you had heart attack",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160E",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 8,
+    "max_length": 2,
+    "non_empty": 10,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180E",
+    "item_group": "MHQ",
+    "label": "Age when told you had heart attack",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180E",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160F",
+    "item_group": "MHQ",
+    "label": "Ever told you had a stroke",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160F",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 16,
+    "max_length": 5,
+    "non_empty": 17,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180F",
+    "item_group": "MHQ",
+    "label": "Age when told you had a stroke",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180F",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160M",
+    "item_group": "MHQ",
+    "label": "Ever told you had thyroid problem",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160M",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 25,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ170M",
+    "item_group": "MHQ",
+    "label": "Do you still have thyroid problem",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ170M",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 17,
+    "max_length": 5,
+    "non_empty": 25,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180M",
+    "item_group": "MHQ",
+    "label": "Age when told you had thyroid problem",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180M",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160G",
+    "item_group": "MHQ",
+    "label": "Ever told you had emphysema",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160G",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 5,
+    "non_empty": 3,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180G",
+    "item_group": "MHQ",
+    "label": "Age when told you had emphysema",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180G",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160K",
+    "item_group": "MHQ",
+    "label": "Ever told you had chronic bronchitis",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160K",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 12,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ170K",
+    "item_group": "MHQ",
+    "label": "Do you still have chronic bronchitis",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ170K",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 11,
+    "max_length": 5,
+    "non_empty": 12,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180K",
+    "item_group": "MHQ",
+    "label": "Age when told you had chronic bronchitis",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180K",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160O",
+    "item_group": "MHQ",
+    "label": "Ever told you had COPD?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160O",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ160L",
+    "item_group": "MHQ",
+    "label": "Ever told you had any liver condition",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ160L",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 8,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ170L",
+    "item_group": "MHQ",
+    "label": "Do you still have a liver condition",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ170L",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 8,
+    "max_length": 5,
+    "non_empty": 8,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD180L",
+    "item_group": "MHQ",
+    "label": "Age when told you had a liver condition",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD180L",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 33,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ500",
+    "item_group": "MHQ",
+    "label": "Ever told you had any liver condition",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ500",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 2,
+    "non_empty": 3,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ510A",
+    "item_group": "MHQ",
+    "label": "Liver condition: Fatty liver",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ510A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 1,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ510C",
+    "item_group": "MHQ",
+    "label": "Liver condition: Liver cirrhosis",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ510C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 1,
+    "non_empty": 4,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ510F",
+    "item_group": "MHQ",
+    "label": "Liver condition: Other liver disease",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ510F",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ520",
+    "item_group": "MHQ",
+    "label": "Abdominal pain during past 12 months?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ520",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 42,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ530",
+    "item_group": "MHQ",
+    "label": "Where was the most uncomfortable pain",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ530",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 42,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ540",
+    "item_group": "MHQ",
+    "label": "Ever seen a DR about this pain",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ540",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ550",
+    "item_group": "MHQ",
+    "label": "Has DR ever said you have gallstones",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ550",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ560",
+    "item_group": "MHQ",
+    "label": "Ever had gallbladder surgery?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ560",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 14,
+    "max_length": 5,
+    "non_empty": 19,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ570",
+    "item_group": "MHQ",
+    "label": "Age when 1st had gallbladder surgery?",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ570",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 270,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ203",
+    "item_group": "MHQ",
+    "label": "Ever been told you have jaundice?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ203",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 6,
+    "max_length": 2,
+    "non_empty": 6,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ206",
+    "item_group": "MHQ",
+    "label": "Age when told you have jaundice?",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ206",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ220",
+    "item_group": "MHQ",
+    "label": "Ever told you had cancer or malignancy",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ220",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 12,
+    "max_length": 2,
+    "non_empty": 17,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ230A",
+    "item_group": "MHQ",
+    "label": "1st cancer - what kind was it?",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ230A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 13,
+    "max_length": 5,
+    "non_empty": 17,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD240A",
+    "item_group": "MHQ",
+    "label": "Age 1st cancer (MCQ230a) diagnosed",
+    "length": 5,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD240A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 1,
+    "max_length": 2,
+    "non_empty": 2,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ230B",
+    "item_group": "MHQ",
+    "label": "2nd cancer - what kind was it?",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ230B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 2,
+    "non_empty": 2,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCD240B",
+    "item_group": "MHQ",
+    "label": "Age 2nd cancer (MCQ230b) diagnosed",
+    "length": 2,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCD240B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 270,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ300B",
+    "item_group": "MHQ",
+    "label": "Close relative had asthma?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ300B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ300C",
+    "item_group": "MHQ",
+    "label": "Close relative had diabetes?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ300C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 203,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ300A",
+    "item_group": "MHQ",
+    "label": "Close relative had heart attack?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ300A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ366A",
+    "item_group": "MHQ",
+    "label": "Doctor told you to control/lose weight",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ366A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ366B",
+    "item_group": "MHQ",
+    "label": "Doctor told you to exercise",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ366B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ366C",
+    "item_group": "MHQ",
+    "label": "Doctor told you to reduce salt in diet",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ366C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ366D",
+    "item_group": "MHQ",
+    "label": "Doctor told you to reduce fat/calories",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ366D",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ371A",
+    "item_group": "MHQ",
+    "label": "Are you now controlling or losing weight",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ371A",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ371B",
+    "item_group": "MHQ",
+    "label": "Are you now increasing exercise",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ371B",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 2,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ371C",
+    "item_group": "MHQ",
+    "label": "Are you now reducing salt in diet",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ371C",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 214,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "MCQ371D",
+    "item_group": "MHQ",
+    "label": "Are you now reducing fat in diet",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "MCQ371D",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  },
+  {
+   "new_codelist": null,
+   "observed": {
+    "closed_set": false,
+    "distinct": 3,
+    "max_length": 1,
+    "non_empty": 143,
+    "rows": 300
+   },
+   "proposal": {
+    "codelist": null,
+    "form": "MHQ",
+    "item": "OSQ230",
+    "item_group": "MHQ",
+    "label": "Any metal objects inside your body?",
+    "length": 1,
+    "precision": null,
+    "required": false,
+    "type": "text"
+   },
+   "review": {
+    "approver_identity": "test.supervisor2",
+    "approver_role": "Supervisor",
+    "decision": "APPROVED",
+    "external_signoff_role": "sponsor_data_owner",
+    "proposer_role": "Operator",
+    "sponsor_signoff_ref": "SPN-DC-NN-02"
+   },
+   "search_evidence": [
+    {
+     "item": "MH.MHTERM",
+     "rejected_because": "meaning: an item of the design exists for this source? no: no item of the design carries this column"
+    },
+    {
+     "item": "MH.MHCAT",
+     "rejected_because": "type"
+    },
+    {
+     "item": "MH.MHSTDAT",
+     "rejected_because": "codelist"
+    }
+   ],
+   "source": {
+    "column": "OSQ230",
+    "dataset": "MH"
+   },
+   "triage_class": "CLINICAL"
+  }
+ ],
+ "new_forms": [
+  {
+   "event_groups": [
+    "LOGS"
+   ],
+   "form": "MHQ",
+   "item_group": "MHQ",
+   "label": "Medical conditions questionnaire (NHANES MCQ)",
+   "repeating": true,
+   "form_repeating": true,
+   "item_group_repeating": false,
+   "items": [
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ010",
+     "item_group": "MHQ",
+     "label": "Ever been told you have asthma",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ025",
+     "item_group": "MHQ",
+     "label": "Age when first had asthma",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ035",
+     "item_group": "MHQ",
+     "label": "Still have asthma",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ040",
+     "item_group": "MHQ",
+     "label": "Had asthma attack in past year",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ050",
+     "item_group": "MHQ",
+     "label": "Emergency care visit for asthma/past yr",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "AGQ030",
+     "item_group": "MHQ",
+     "label": "Did SP have episode of hay fever/past yr",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ053",
+     "item_group": "MHQ",
+     "label": "Taking treatment for anemia/past 3 mos",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ080",
+     "item_group": "MHQ",
+     "label": "Doctor ever said you were overweight",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ092",
+     "item_group": "MHQ",
+     "label": "Ever receive blood transfusion",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD093",
+     "item_group": "MHQ",
+     "label": "Year receive blood transfusion",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ149",
+     "item_group": "MHQ",
+     "label": "Menstrual periods started yet?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ151",
+     "item_group": "MHQ",
+     "label": "Age in years at first menstrual period",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "RHD018",
+     "item_group": "MHQ",
+     "label": "Estimated age in months at menarche",
+     "length": 4,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160A",
+     "item_group": "MHQ",
+     "label": "Doctor ever said you had arthritis",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180A",
+     "item_group": "MHQ",
+     "label": "Age when told you had arthritis",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ195",
+     "item_group": "MHQ",
+     "label": "Which type of arthritis was it?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160N",
+     "item_group": "MHQ",
+     "label": "Doctor ever told you that you had gout?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180N",
+     "item_group": "MHQ",
+     "label": "Age when told you had gout",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160B",
+     "item_group": "MHQ",
+     "label": "Ever told had congestive heart failure",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180B",
+     "item_group": "MHQ",
+     "label": "Age when told you had heart failure",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160C",
+     "item_group": "MHQ",
+     "label": "Ever told you had coronary heart disease",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180C",
+     "item_group": "MHQ",
+     "label": "Age when told had coronary heart disease",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160D",
+     "item_group": "MHQ",
+     "label": "Ever told you had angina/angina pectoris",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180D",
+     "item_group": "MHQ",
+     "label": "Age when told you had angina pectoris",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160E",
+     "item_group": "MHQ",
+     "label": "Ever told you had heart attack",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180E",
+     "item_group": "MHQ",
+     "label": "Age when told you had heart attack",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160F",
+     "item_group": "MHQ",
+     "label": "Ever told you had a stroke",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180F",
+     "item_group": "MHQ",
+     "label": "Age when told you had a stroke",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160M",
+     "item_group": "MHQ",
+     "label": "Ever told you had thyroid problem",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ170M",
+     "item_group": "MHQ",
+     "label": "Do you still have thyroid problem",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180M",
+     "item_group": "MHQ",
+     "label": "Age when told you had thyroid problem",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160G",
+     "item_group": "MHQ",
+     "label": "Ever told you had emphysema",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180G",
+     "item_group": "MHQ",
+     "label": "Age when told you had emphysema",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160K",
+     "item_group": "MHQ",
+     "label": "Ever told you had chronic bronchitis",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ170K",
+     "item_group": "MHQ",
+     "label": "Do you still have chronic bronchitis",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180K",
+     "item_group": "MHQ",
+     "label": "Age when told you had chronic bronchitis",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160O",
+     "item_group": "MHQ",
+     "label": "Ever told you had COPD?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ160L",
+     "item_group": "MHQ",
+     "label": "Ever told you had any liver condition",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ170L",
+     "item_group": "MHQ",
+     "label": "Do you still have a liver condition",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD180L",
+     "item_group": "MHQ",
+     "label": "Age when told you had a liver condition",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ500",
+     "item_group": "MHQ",
+     "label": "Ever told you had any liver condition",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ510A",
+     "item_group": "MHQ",
+     "label": "Liver condition: Fatty liver",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ510C",
+     "item_group": "MHQ",
+     "label": "Liver condition: Liver cirrhosis",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ510F",
+     "item_group": "MHQ",
+     "label": "Liver condition: Other liver disease",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ520",
+     "item_group": "MHQ",
+     "label": "Abdominal pain during past 12 months?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ530",
+     "item_group": "MHQ",
+     "label": "Where was the most uncomfortable pain",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ540",
+     "item_group": "MHQ",
+     "label": "Ever seen a DR about this pain",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ550",
+     "item_group": "MHQ",
+     "label": "Has DR ever said you have gallstones",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ560",
+     "item_group": "MHQ",
+     "label": "Ever had gallbladder surgery?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ570",
+     "item_group": "MHQ",
+     "label": "Age when 1st had gallbladder surgery?",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ203",
+     "item_group": "MHQ",
+     "label": "Ever been told you have jaundice?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ206",
+     "item_group": "MHQ",
+     "label": "Age when told you have jaundice?",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ220",
+     "item_group": "MHQ",
+     "label": "Ever told you had cancer or malignancy",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ230A",
+     "item_group": "MHQ",
+     "label": "1st cancer - what kind was it?",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD240A",
+     "item_group": "MHQ",
+     "label": "Age 1st cancer (MCQ230a) diagnosed",
+     "length": 5,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ230B",
+     "item_group": "MHQ",
+     "label": "2nd cancer - what kind was it?",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCD240B",
+     "item_group": "MHQ",
+     "label": "Age 2nd cancer (MCQ230b) diagnosed",
+     "length": 2,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ300B",
+     "item_group": "MHQ",
+     "label": "Close relative had asthma?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ300C",
+     "item_group": "MHQ",
+     "label": "Close relative had diabetes?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ300A",
+     "item_group": "MHQ",
+     "label": "Close relative had heart attack?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ366A",
+     "item_group": "MHQ",
+     "label": "Doctor told you to control/lose weight",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ366B",
+     "item_group": "MHQ",
+     "label": "Doctor told you to exercise",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ366C",
+     "item_group": "MHQ",
+     "label": "Doctor told you to reduce salt in diet",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ366D",
+     "item_group": "MHQ",
+     "label": "Doctor told you to reduce fat/calories",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ371A",
+     "item_group": "MHQ",
+     "label": "Are you now controlling or losing weight",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ371B",
+     "item_group": "MHQ",
+     "label": "Are you now increasing exercise",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ371C",
+     "item_group": "MHQ",
+     "label": "Are you now reducing salt in diet",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "MCQ371D",
+     "item_group": "MHQ",
+     "label": "Are you now reducing fat in diet",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    },
+    {
+     "codelist": null,
+     "form": "MHQ",
+     "item": "OSQ230",
+     "item_group": "MHQ",
+     "label": "Any metal objects inside your body?",
+     "length": 1,
+     "precision": null,
+     "required": false,
+     "type": "text"
+    }
+   ]
+  }
+ ],
+ "schema": "crucible.design_change.v1",
+ "source_dataset": "MH",
+ "study": "XP-301"
+}

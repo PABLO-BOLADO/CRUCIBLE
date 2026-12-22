@@ -1,0 +1,22 @@
+codelist,code,decode
+AESEV,MILD,Mild
+AESEV,MOD,Moderate
+AESEV,SEV,Severe
+COUNTRY,USA,United States
+COUNTRY,CAN,Canada
+COUNTRY,GBR,United Kingdom
+COUNTRY,DEU,Germany
+COUNTRY,ESP,Spain
+COUNTRY,POL,Poland
+ETHNIC,HISP,Hispanic or Latino
+ETHNIC,NOTHISP,Not Hispanic or Latino
+ETHNIC,UNK,Unknown
+NY,Y,Yes
+NY,N,No
+RACE,WHITE,White
+RACE,BLACK,Black or African American
+RACE,ASIAN,Asian
+RACE,OTHER,Other
+RACE,UNK,Unknown
+SEX,M,Male
+SEX,F,Female

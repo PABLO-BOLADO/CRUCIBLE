@@ -1,0 +1,45 @@
+dataset,variable,label,type,length,codelist,role,origin,citations
+AE,SITE,Site identifier,text,40,,key,system,citations:in_form_export
+AE,SUBJECT,Subject identifier,text,40,,key,system,citations:in_form_export
+AE,EVENTOID,Visit OID,text,40,,key,system,citations:in_form_export
+AE,EVENTSEQ,Visit repeat key,text,40,,key,system,citations:in_form_export
+AE,FORMOID,Form OID,text,40,,key,system,citations:in_form_export
+AE,FORMSEQ,Form repeat key,text,40,,key,system,citations:in_form_export
+AE,IGOID,Item group OID,text,40,,key,system,citations:in_form_export
+AE,IGSEQ,Item group repeat key,text,40,,key,system,citations:in_form_export
+AE,RECORDID,Record identifier,text,40,,key,system,citations:in_form_export
+AE,AETERM,Adverse event term,text,100,,item,CRF,citations:in_form_dictionary
+AE,AESEV,Severity,codelist,10,AESEV,item,CRF,citations:in_form_dictionary
+AE,AESER,Serious,codelist,10,NY,item,CRF,citations:in_form_dictionary
+AE,AESTDAT,Start date,date,10,,item,CRF,citations:in_form_dictionary
+DM,SITE,Site identifier,text,40,,key,system,citations:in_form_export
+DM,SUBJECT,Subject identifier,text,40,,key,system,citations:in_form_export
+DM,EVENTOID,Visit OID,text,40,,key,system,citations:in_form_export
+DM,EVENTSEQ,Visit repeat key,text,40,,key,system,citations:in_form_export
+DM,FORMOID,Form OID,text,40,,key,system,citations:in_form_export
+DM,FORMSEQ,Form repeat key,text,40,,key,system,citations:in_form_export
+DM,IGOID,Item group OID,text,40,,key,system,citations:in_form_export
+DM,IGSEQ,Item group repeat key,text,40,,key,system,citations:in_form_export
+DM,RECORDID,Record identifier,text,40,,key,system,citations:in_form_export
+DM,SEX,Sex,codelist,10,SEX,item,CRF,citations:in_form_dictionary
+DM,AGE,Age in years,integer,3,,item,CRF,citations:in_form_dictionary
+DM,RACE,Race,codelist,20,RACE,item,CRF,citations:in_form_dictionary
+DM,ETHNIC,Ethnicity,codelist,20,ETHNIC,item,CRF,citations:in_form_dictionary
+DM,COUNTRY,Country,codelist,10,COUNTRY,item,CRF,citations:in_form_dictionary
+DM,RFICDAT,Date of informed consent,date,10,,item,CRF,citations:in_form_dictionary
+VS,SITE,Site identifier,text,40,,key,system,citations:in_form_export
+VS,SUBJECT,Subject identifier,text,40,,key,system,citations:in_form_export
+VS,EVENTOID,Visit OID,text,40,,key,system,citations:in_form_export
+VS,EVENTSEQ,Visit repeat key,text,40,,key,system,citations:in_form_export
+VS,FORMOID,Form OID,text,40,,key,system,citations:in_form_export
+VS,FORMSEQ,Form repeat key,text,40,,key,system,citations:in_form_export
+VS,IGOID,Item group OID,text,40,,key,system,citations:in_form_export
+VS,IGSEQ,Item group repeat key,text,40,,key,system,citations:in_form_export
+VS,RECORDID,Record identifier,text,40,,key,system,citations:in_form_export
+VS,VSDAT,Vital signs date,date,10,,item,CRF,citations:in_form_dictionary
+VS,SYSBP,Systolic blood pressure,integer,3,,item,CRF,citations:in_form_dictionary
+VS,DIABP,Diastolic blood pressure,integer,3,,item,CRF,citations:in_form_dictionary
+VS,PULSE,Pulse,integer,3,,item,CRF,citations:in_form_dictionary
+VS,TEMP,Temperature,decimal,4,,item,CRF,citations:in_form_dictionary
+VS,WEIGHT,Weight,decimal,5,,item,CRF,citations:in_form_dictionary
+VS,HEIGHT,Height,decimal,5,,item,CRF,citations:in_form_dictionary

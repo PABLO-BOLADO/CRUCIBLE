@@ -1,0 +1,24 @@
+{"layer":"raw","in":{"kind":"null"},"digest":"b3:4DWN1Xci-T_GU355i67OZqdmq2PxM0FaYmu1UuGqhn8"}
+{"layer":"raw","in":{"kind":"text","v":""},"digest":"b3:a2JFozVgOzKdWMRwtjt8TGHhbvHlGrokHnzRKV7i50g"}
+{"layer":"raw","in":{"kind":"text","v":"   "},"digest":"b3:WYL05qOtFy-C5Jk97GkrzvgDceb8J2F8bRyx-7YjrQ8"}
+{"layer":"raw","in":{"kind":"text","v":"999"},"digest":"b3:VQZzG034joQ4YAw1tYw9lO2iygElB1LJZcK4FKNwYkQ"}
+{"layer":"raw","in":{"kind":"text","v":"14/03/1987"},"digest":"b3:VmOyH3xXoNM6E26NC0bGE-Wt8IaVy17rVwOgM9lHwlg"}
+{"layer":"raw","in":{"kind":"text","v":"José","form":"NFD"},"digest":"b3:ygjw6JmgMvNus2g9S1EjJcEXiJY0SFnVJQjgnheOWlQ"}
+{"layer":"raw","in":{"kind":"text","v":"José","form":"NFC"},"digest":"b3:R20HDIv676y8LOD1_gyPAriScf0u0ZCLxK2siu3NoZo"}
+{"layer":"raw","in":{"kind":"int","v":42},"digest":"b3:lubqBAZWHTi5r8Xv3WSaIb-tMBl8br7QcLEyfmJ9szk"}
+{"layer":"raw","in":{"kind":"float","v":7.2},"digest":"b3:iXongu8mg5G9gTWGm8F5H_SuxUO8ZYmPTMR87PvJkyI"}
+{"layer":"raw","in":{"kind":"date","v":"1987-03-14"},"digest":"b3:ZCnIJqvUB8j8UqltPB1r6oSurNeSLOd-L2oFKrvoL3U"}
+{"layer":"raw","in":{"kind":"time","v":"12:00:00"},"digest":"b3:-TRICjruDvVjnmwH8XlvNradneItw1kMLzIjnqgdPzY"}
+{"layer":"raw","in":{"kind":"bigdec","v":"-1.5"},"digest":"b3:Qw7R3BMOOK4HxEaGo2HJY780WrJd2C_foO4Bv0YwK5o"}
+{"layer":"interp","in":{"kind":"null"},"digest":"b3:wnakbhdlfhPWmZSqvx3APWxgt4rhdRqo91gxtWaCpdw"}
+{"layer":"interp","in":{"kind":"empty"},"digest":"b3:hwh6y2l92No-UNAq3hlde4tuGKF9r7tMyE9HdXU99n0"}
+{"layer":"interp","in":{"kind":"space","v":"   "},"digest":"b3:cHsbBoh6buRjEd6TjeV4jfJsT705Foqex0Rs-xcjjHU"}
+{"layer":"interp","in":{"kind":"sentinel"},"digest":"b3:jKUewywBAVjtCRONlRkdsee-VWZ4A_ieF13PQFeXblQ"}
+{"layer":"interp","in":{"kind":"text","v":"14/03/1987"},"digest":"b3:dEkqvmPRf6yZ43ACVcMG9GB4sqXBQexiTwNGUS1Cu6w"}
+{"layer":"interp","in":{"kind":"text","v":"José","form":"NFD"},"digest":"b3:Q_7rYz1OyG_96GlTyYr0R22ca_MApFk2vUU_2-DcA7I"}
+{"layer":"interp","in":{"kind":"int","v":42},"digest":"b3:cBs832c17sfJiLln4w5Z3qUzJDykfpHLxqWQH7w1zBQ"}
+{"layer":"interp","in":{"kind":"decimal","v":"7.2","scale":1},"digest":"b3:INlZuuI5CzLMqvlEasYKZ-ZpGJPPRFdwyNTo2ht2IRU"}
+{"layer":"interp","in":{"kind":"date","v":"1987-03-14"},"digest":"b3:NkssMj6G7B36aC7ojDJVUMqNXL_GS-ZN7nGYLZU2umM"}
+{"layer":"interp","in":{"kind":"bool","v":true},"digest":"b3:v6FLCNZNFsmIaCe9ENM7KkC6cvE4SbSTBtvF-4yjmmI"}
+{"layer":"interp","in":{"kind":"error"},"digest":"b3:mkZmgUbrgTZziQx1PQIM9WLG5UUVW1tFA4PfYK7IYoc"}
+{"layer":"interp","in":{"kind":"list","v":["b","a"]},"digest":"b3:5q6fD9au_v3YiXeK3iqZB2Ooeok1iFPW4lsQwb30gvM"}

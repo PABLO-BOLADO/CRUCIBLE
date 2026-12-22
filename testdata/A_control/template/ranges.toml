@@ -1,0 +1,411 @@
+# Ranges declared by the human for A_control (docs/13 §5).
+
+[[range]]
+column = "DM.RFICDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "SV.SVSTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "AE.AESTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "AE.AEENDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "CM.CMSTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "CM.CMENDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "EX.EXSTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "EX.EXENDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "MH.MHSTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "DS.DSSTDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "QS.QSDAT"
+min    = "1901-01-01"
+max    = "2026-12-31"
+on_violation = "PATTERN"
+
+[[range]]
+column = "DM.AGE"
+min    = "0"
+max    = "120"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.SYSBP"
+min    = "30"
+max    = "300"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.DIABP"
+min    = "20"
+max    = "200"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.PULSE"
+min    = "20"
+max    = "250"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.WEIGHT"
+min    = "20"
+max    = "300"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.HEIGHT"
+min    = "20"
+max    = "250"
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.TEMP"
+min    = "75"
+max    = "115"
+when   = { TEMPU = "F" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "VS.TEMP"
+min    = "25"
+max    = "45"
+when   = { TEMPU = "C" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "2.6"
+max    = "5.1"
+when   = { LBTESTCD = "ALB" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "26"
+max    = "686"
+when   = { LBTESTCD = "ALP" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "3"
+max    = "129"
+when   = { LBTESTCD = "ALT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1"
+max    = "1"
+when   = { LBTESTCD = "ANISO" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "9"
+max    = "168"
+when   = { LBTESTCD = "AST" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.00"
+max    = "0.23"
+when   = { LBTESTCD = "BASO" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.2"
+max    = "7.3"
+when   = { LBTESTCD = "BILI" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "4"
+max    = "40"
+when   = { LBTESTCD = "BUN" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "8.0"
+max    = "10.9"
+when   = { LBTESTCD = "CA" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "114"
+max    = "397"
+when   = { LBTESTCD = "CHOL" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "18"
+max    = "1860"
+when   = { LBTESTCD = "CK" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "91"
+max    = "115"
+when   = { LBTESTCD = "CL" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.7"
+max    = "2.0"
+when   = { LBTESTCD = "CREAT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.00"
+max    = "1.51"
+when   = { LBTESTCD = "EOS" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "3"
+max    = "481"
+when   = { LBTESTCD = "GGT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "48"
+max    = "475"
+when   = { LBTESTCD = "GLUC" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "5.40"
+max    = "10.20"
+when   = { LBTESTCD = "HBA1C" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "30.0"
+max    = "54.0"
+when   = { LBTESTCD = "HCT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "9.8"
+max    = "17.6"
+when   = { LBTESTCD = "HGB" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "3.1"
+max    = "5.9"
+when   = { LBTESTCD = "K" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0"
+max    = "1"
+when   = { LBTESTCD = "KETONES" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.46"
+max    = "4.86"
+when   = { LBTESTCD = "LYM" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1"
+max    = "1"
+when   = { LBTESTCD = "MACROCY" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "21"
+max    = "37"
+when   = { LBTESTCD = "MCH" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "28"
+max    = "38"
+when   = { LBTESTCD = "MCHC" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "67"
+max    = "112"
+when   = { LBTESTCD = "MCV" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1"
+max    = "1"
+when   = { LBTESTCD = "MICROCY" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0.00"
+max    = "1.17"
+when   = { LBTESTCD = "MONO" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "5.0"
+max    = "8.0"
+when   = { LBTESTCD = "PH" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1.7"
+max    = "5.6"
+when   = { LBTESTCD = "PHOS" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "92"
+max    = "582"
+when   = { LBTESTCD = "PLAT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1"
+max    = "1"
+when   = { LBTESTCD = "POIKILO" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1"
+max    = "1"
+when   = { LBTESTCD = "POLYCHR" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "5.8"
+max    = "9.2"
+when   = { LBTESTCD = "PROT" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "3.10"
+max    = "5.90"
+when   = { LBTESTCD = "RBC" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "129"
+max    = "154"
+when   = { LBTESTCD = "SODIUM" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1.003"
+max    = "1.044"
+when   = { LBTESTCD = "SPGRAV" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0"
+max    = "17.93"
+when   = { LBTESTCD = "TSH" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "1.7"
+max    = "10.4"
+when   = { LBTESTCD = "URATE" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "0"
+max    = "1"
+when   = { LBTESTCD = "UROBIL" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "129"
+max    = "2482"
+when   = { LBTESTCD = "VITB12" }
+on_violation = "PATTERN"
+
+[[range]]
+column = "LB.LBORRES"
+min    = "2.51"
+max    = "14.77"
+when   = { LBTESTCD = "WBC" }
+on_violation = "PATTERN"

@@ -1,0 +1,2860 @@
+{
+  "format": "crucible-cde-like",
+  "format_version": 1,
+  "study": {
+    "name": "XP-301",
+    "casebook_version": "1",
+    "label": "Synthetic phase III study (test data)"
+  },
+  "event_groups": [
+    {
+      "name": "SCR",
+      "label": "Screening",
+      "order": 1,
+      "repeating": false,
+      "events": [
+        {
+          "name": "SCR",
+          "label": "Screening",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": -1,
+            "minus": 27,
+            "plus": 0
+          },
+          "forms": [
+            "DM",
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BL",
+      "label": "Baseline",
+      "order": 2,
+      "repeating": false,
+      "events": [
+        {
+          "name": "BL",
+          "label": "Baseline",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 1,
+            "minus": 0,
+            "plus": 0
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK02",
+      "label": "Week 2",
+      "order": 3,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK02",
+          "label": "Week 2",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 15,
+            "minus": 3,
+            "plus": 3
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK04",
+      "label": "Week 4",
+      "order": 4,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK04",
+          "label": "Week 4",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 29,
+            "minus": 3,
+            "plus": 3
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK08",
+      "label": "Week 8",
+      "order": 5,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK08",
+          "label": "Week 8",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 57,
+            "minus": 5,
+            "plus": 5
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK12",
+      "label": "Week 12",
+      "order": 6,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK12",
+          "label": "Week 12",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 85,
+            "minus": 5,
+            "plus": 5
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK16",
+      "label": "Week 16",
+      "order": 7,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK16",
+          "label": "Week 16",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 113,
+            "minus": 7,
+            "plus": 7
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK20",
+      "label": "Week 20",
+      "order": 8,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK20",
+          "label": "Week 20",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 141,
+            "minus": 7,
+            "plus": 7
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WK24",
+      "label": "Week 24",
+      "order": 9,
+      "repeating": false,
+      "events": [
+        {
+          "name": "WK24",
+          "label": "Week 24",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 169,
+            "minus": 7,
+            "plus": 7
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EOT",
+      "label": "End of Treatment",
+      "order": 10,
+      "repeating": false,
+      "events": [
+        {
+          "name": "EOT",
+          "label": "End of Treatment",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "BL",
+            "target_day": 183,
+            "minus": 182,
+            "plus": 0
+          },
+          "forms": [
+            "VS",
+            "LB",
+            "DS"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FU",
+      "label": "Follow-up",
+      "order": 11,
+      "repeating": false,
+      "events": [
+        {
+          "name": "FU",
+          "label": "Follow-up",
+          "order": 1,
+          "has_date": true,
+          "window": {
+            "anchor": "EOT",
+            "target_day": 28,
+            "minus": 7,
+            "plus": 7
+          },
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LOGS",
+      "label": "Logs",
+      "order": 12,
+      "repeating": false,
+      "events": [
+        {
+          "name": "LOGS",
+          "label": "Logs",
+          "order": 1,
+          "has_date": false,
+          "window": null,
+          "forms": [
+            "AE",
+            "CM",
+            "EX",
+            "MH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UNS",
+      "label": "Unscheduled",
+      "order": 13,
+      "repeating": true,
+      "events": [
+        {
+          "name": "UNS",
+          "label": "Unscheduled",
+          "order": 1,
+          "has_date": true,
+          "window": null,
+          "forms": [
+            "VS",
+            "LB"
+          ]
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "name": "DM",
+      "label": "Demographics",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DM",
+          "label": "Demographics",
+          "repeating": false,
+          "items": [
+            {
+              "name": "RFICDAT",
+              "label": "Informed consent date",
+              "type": "date",
+              "allow_unknown": [],
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "BRTHDAT",
+              "label": "Birth date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AGE",
+              "label": "Age",
+              "type": "integer",
+              "length": 3,
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "AGEU",
+              "label": "Age unit",
+              "type": "codelist",
+              "codelist": "AGEU",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "SEX",
+              "label": "Sex",
+              "type": "codelist",
+              "codelist": "SEX",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "RACE",
+              "label": "Race",
+              "type": "codelist",
+              "codelist": "RACE",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "ETHNIC",
+              "label": "Ethnicity",
+              "type": "codelist",
+              "codelist": "ETHNIC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "COUNTRY",
+              "label": "Country",
+              "type": "codelist",
+              "codelist": "COUNTRY",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "ARMCD",
+              "label": "Planned arm code",
+              "type": "codelist",
+              "codelist": "ARMCD",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "VS",
+      "label": "Vital Signs",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "VS",
+          "label": "Vital Signs",
+          "repeating": true,
+          "items": [
+            {
+              "name": "VSPERF",
+              "label": "Vital signs performed",
+              "type": "codelist",
+              "codelist": "NY",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "VSTIM",
+              "label": "Time of measurements",
+              "type": "time",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSPOS",
+              "label": "Position",
+              "type": "codelist",
+              "codelist": "VSPOS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSTPT",
+              "label": "Planned time point",
+              "type": "codelist",
+              "codelist": "VSTPT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_SYSBP",
+              "label": "Systolic blood pressure",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_BP",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_DIABP",
+              "label": "Diastolic blood pressure",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_BP",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_PULSE",
+              "label": "Pulse rate",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_PULSE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_TEMP",
+              "label": "Temperature",
+              "type": "unit",
+              "length": 4,
+              "precision": 1,
+              "unit_codelist": "UNIT_TEMP",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_WEIGHT",
+              "label": "Weight",
+              "type": "unit",
+              "length": 4,
+              "precision": 1,
+              "unit_codelist": "UNIT_WEIGHT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_HEIGHT",
+              "label": "Height",
+              "type": "unit",
+              "length": 4,
+              "precision": 1,
+              "unit_codelist": "UNIT_HEIGHT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "VSORRES_BMI",
+              "label": "BMI",
+              "type": "float",
+              "length": 4,
+              "precision": 1,
+              "required": false,
+              "derived_by": "R02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LB",
+      "label": "Laboratory",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "LB",
+          "label": "Laboratory",
+          "repeating": true,
+          "items": [
+            {
+              "name": "LBSRC",
+              "label": "Laboratory source",
+              "type": "codelist",
+              "codelist": "LBSRC",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "LBDAT",
+              "label": "Collection date",
+              "type": "date",
+              "allow_unknown": [],
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "LBTIM",
+              "label": "Collection time",
+              "type": "time",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBCAT",
+              "label": "Category",
+              "type": "codelist",
+              "codelist": "LBCAT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBTESTCD",
+              "label": "Test code",
+              "type": "codelist",
+              "codelist": "LBTESTCD",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "LBORRES",
+              "label": "Result",
+              "type": "text",
+              "length": 20,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBORRESU",
+              "label": "Unit",
+              "type": "codelist",
+              "codelist": "LBUNIT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBORNRLO",
+              "label": "Normal range lower limit",
+              "type": "text",
+              "length": 20,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBORNRHI",
+              "label": "Normal range upper limit",
+              "type": "text",
+              "length": 20,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBNRIND",
+              "label": "Reference range indicator",
+              "type": "codelist",
+              "codelist": "NRIND",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBCLSIG",
+              "label": "Clinically significant",
+              "type": "codelist",
+              "codelist": "NY",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBSTAT",
+              "label": "Completion status",
+              "type": "codelist",
+              "codelist": "ND",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "LBREASND",
+              "label": "Reason not done",
+              "type": "text",
+              "length": 200,
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AE",
+      "label": "Adverse Events",
+      "repeating": true,
+      "item_groups": [
+        {
+          "name": "AE",
+          "label": "Adverse Events",
+          "repeating": false,
+          "items": [
+            {
+              "name": "AETERM",
+              "label": "Adverse event term",
+              "type": "text",
+              "length": 200,
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "AESTDAT",
+              "label": "Start date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "AEENDAT",
+              "label": "End date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AEONGO",
+              "label": "Ongoing",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESEV",
+              "label": "Severity",
+              "type": "codelist",
+              "codelist": "AESEV",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESER",
+              "label": "Serious",
+              "type": "codelist",
+              "codelist": "NY",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "AESDTH",
+              "label": "Results in death",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESHOSP",
+              "label": "Requires or prolongs hospitalization",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESLIFE",
+              "label": "Life threatening",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESDISAB",
+              "label": "Persistent or significant disability",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESCONG",
+              "label": "Congenital anomaly or birth defect",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESMIE",
+              "label": "Other medically important event",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AEREL",
+              "label": "Relationship to study treatment",
+              "type": "codelist",
+              "codelist": "AEREL",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AEACN",
+              "label": "Action taken with study treatment",
+              "type": "codelist",
+              "codelist": "ACN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AEOUT",
+              "label": "Outcome",
+              "type": "codelist",
+              "codelist": "OUT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AESPID",
+              "label": "Sponsor-defined identifier",
+              "type": "integer",
+              "length": 4,
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CM",
+      "label": "Concomitant Medications",
+      "repeating": true,
+      "item_groups": [
+        {
+          "name": "CM",
+          "label": "Concomitant Medications",
+          "repeating": false,
+          "items": [
+            {
+              "name": "CMTRT",
+              "label": "Medication name",
+              "type": "text",
+              "length": 200,
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "CMINDC",
+              "label": "Indication",
+              "type": "text",
+              "length": 200,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMDOSE",
+              "label": "Dose",
+              "type": "float",
+              "length": 8,
+              "precision": 3,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMDOSU",
+              "label": "Dose unit",
+              "type": "codelist",
+              "codelist": "CMDOSU",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMDOSFRQ",
+              "label": "Frequency",
+              "type": "codelist",
+              "codelist": "FREQ",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMROUTE",
+              "label": "Route",
+              "type": "codelist",
+              "codelist": "ROUTE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMSTDAT",
+              "label": "Start date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMENDAT",
+              "label": "End date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMONGO",
+              "label": "Ongoing",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMPRIOR",
+              "label": "Taken before the study",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EX",
+      "label": "Exposure",
+      "repeating": true,
+      "item_groups": [
+        {
+          "name": "EX",
+          "label": "Exposure",
+          "repeating": false,
+          "items": [
+            {
+              "name": "EXTRT",
+              "label": "Study treatment",
+              "type": "codelist",
+              "codelist": "EXTRT",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "EXDOSE",
+              "label": "Dose",
+              "type": "float",
+              "length": 6,
+              "precision": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXDOSU",
+              "label": "Dose unit",
+              "type": "codelist",
+              "codelist": "EXDOSU",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXDOSFRM",
+              "label": "Dose form",
+              "type": "codelist",
+              "codelist": "FRM",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXDOSFRQ",
+              "label": "Frequency",
+              "type": "codelist",
+              "codelist": "FREQ",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXROUTE",
+              "label": "Route",
+              "type": "codelist",
+              "codelist": "ROUTE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXSTDAT",
+              "label": "Start date",
+              "type": "date",
+              "allow_unknown": [],
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "EXENDAT",
+              "label": "End date",
+              "type": "date",
+              "allow_unknown": [],
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MH",
+      "label": "Medical History",
+      "repeating": true,
+      "item_groups": [
+        {
+          "name": "MH",
+          "label": "Medical History",
+          "repeating": false,
+          "items": [
+            {
+              "name": "MHTERM",
+              "label": "Medical history term",
+              "type": "text",
+              "length": 200,
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "MHCAT",
+              "label": "Category",
+              "type": "codelist",
+              "codelist": "MHCAT",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "MHSTDAT",
+              "label": "Start date",
+              "type": "date",
+              "allow_unknown": [
+                "day",
+                "month"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "MHONGO",
+              "label": "Ongoing",
+              "type": "checkbox",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DS",
+      "label": "Disposition",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DS",
+          "label": "Disposition",
+          "repeating": true,
+          "items": [
+            {
+              "name": "DSCAT",
+              "label": "Category",
+              "type": "codelist",
+              "codelist": "DSCAT",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "DSDECOD",
+              "label": "Disposition event",
+              "type": "codelist",
+              "codelist": "DSDECOD",
+              "required": true,
+              "derived_by": null
+            },
+            {
+              "name": "DSTERM",
+              "label": "Reported term",
+              "type": "text",
+              "length": 200,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSSTDAT",
+              "label": "Disposition date",
+              "type": "date",
+              "allow_unknown": [],
+              "required": true,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "codelists": [
+    {
+      "name": "AGEU",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66781",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "YEARS",
+          "label": "Years",
+          "ct_submission_value": "YEARS",
+          "nci_code": "C29848",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "SEX",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66731",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "M",
+          "label": "Male",
+          "ct_submission_value": "M",
+          "nci_code": "C20197",
+          "order": 1
+        },
+        {
+          "code": "F",
+          "label": "Female",
+          "ct_submission_value": "F",
+          "nci_code": "C16576",
+          "order": 2
+        },
+        {
+          "code": "U",
+          "label": "Unknown",
+          "ct_submission_value": "U",
+          "nci_code": "C17998",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "RACE",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C128689",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "AIAN",
+          "label": "American Indian or Alaska Native",
+          "ct_submission_value": "AMERICAN INDIAN OR ALASKA NATIVE",
+          "nci_code": "C41259",
+          "order": 1
+        },
+        {
+          "code": "ASIAN",
+          "label": "Asian",
+          "ct_submission_value": "ASIAN",
+          "nci_code": "C41260",
+          "order": 2
+        },
+        {
+          "code": "BLACK",
+          "label": "Black or African American",
+          "ct_submission_value": "BLACK OR AFRICAN AMERICAN",
+          "nci_code": "C16352",
+          "order": 3
+        },
+        {
+          "code": "NHPI",
+          "label": "Native Hawaiian or Other Pacific Islander",
+          "ct_submission_value": "NATIVE HAWAIIAN OR PACIFIC ISLANDER",
+          "nci_code": "C41219",
+          "order": 4
+        },
+        {
+          "code": "WHITE",
+          "label": "White",
+          "ct_submission_value": "WHITE",
+          "nci_code": "C41261",
+          "order": 5
+        },
+        {
+          "code": "NOTREP",
+          "label": "Not Reported",
+          "ct_submission_value": "NOT REPORTED",
+          "nci_code": "C43234",
+          "order": 6
+        },
+        {
+          "code": "UNK",
+          "label": "Unknown",
+          "ct_submission_value": "UNKNOWN",
+          "nci_code": "C17998",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "name": "ETHNIC",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C128690",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "HISP",
+          "label": "Hispanic or Latino",
+          "ct_submission_value": "HISPANIC OR LATINO",
+          "nci_code": "C17459",
+          "order": 1
+        },
+        {
+          "code": "NOTHISP",
+          "label": "Not Hispanic or Latino",
+          "ct_submission_value": "NOT HISPANIC OR LATINO",
+          "nci_code": "C41222",
+          "order": 2
+        },
+        {
+          "code": "NOTREP",
+          "label": "Not Reported",
+          "ct_submission_value": "NOT REPORTED",
+          "nci_code": "C43234",
+          "order": 3
+        },
+        {
+          "code": "UNK",
+          "label": "Unknown",
+          "ct_submission_value": "UNKNOWN",
+          "nci_code": "C17998",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "name": "COUNTRY",
+      "source": {
+        "kind": "iso_3166_1_alpha3"
+      },
+      "entries": [
+        {
+          "code": "USA",
+          "label": "United States of America",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "CAN",
+          "label": "Canada",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "GBR",
+          "label": "United Kingdom of Great Britain and Northern Ireland",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "DEU",
+          "label": "Germany",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        },
+        {
+          "code": "ESP",
+          "label": "Spain",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        },
+        {
+          "code": "POL",
+          "label": "Poland",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "ARMCD",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "PBO",
+          "label": "Placebo",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "XANL",
+          "label": "Xanomeline Low Dose",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "XANH",
+          "label": "Xanomeline High Dose",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "SCRNFAIL",
+          "label": "Screen Failure",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "name": "NY",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66742",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "Y",
+          "label": "Yes",
+          "ct_submission_value": "Y",
+          "nci_code": "C49488",
+          "order": 1
+        },
+        {
+          "code": "N",
+          "label": "No",
+          "ct_submission_value": "N",
+          "nci_code": "C49487",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "VSPOS",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C71148",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "SUP",
+          "label": "Supine",
+          "ct_submission_value": "SUPINE",
+          "nci_code": "C62167",
+          "order": 1
+        },
+        {
+          "code": "STD",
+          "label": "Standing",
+          "ct_submission_value": "STANDING",
+          "nci_code": "C62166",
+          "order": 2
+        },
+        {
+          "code": "SIT",
+          "label": "Sitting",
+          "ct_submission_value": "SITTING",
+          "nci_code": "C62122",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "VSTPT",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "SUP5",
+          "label": "After lying down for 5 minutes",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "STD1",
+          "label": "After standing for 1 minute",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "STD3",
+          "label": "After standing for 3 minutes",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "LBSRC",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "CENTRAL",
+          "label": "Central laboratory",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "LOCAL",
+          "label": "Local laboratory",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "LBCAT",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "CHEM",
+          "label": "Chemistry",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "HEMA",
+          "label": "Hematology",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "URIN",
+          "label": "Urinalysis",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "OTHER",
+          "label": "Other",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "name": "LBTESTCD",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C65047",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "ALB",
+          "label": "Albumin",
+          "ct_submission_value": "ALB",
+          "nci_code": "C64431",
+          "order": 1
+        },
+        {
+          "code": "ALP",
+          "label": "Alkaline Phosphatase",
+          "ct_submission_value": "ALP",
+          "nci_code": "C64432",
+          "order": 2
+        },
+        {
+          "code": "ALT",
+          "label": "Alanine Aminotransferase",
+          "ct_submission_value": "ALT",
+          "nci_code": "C64433",
+          "order": 3
+        },
+        {
+          "code": "ANISO",
+          "label": "Anisocytes",
+          "ct_submission_value": "ANISO",
+          "nci_code": "C74797",
+          "order": 4
+        },
+        {
+          "code": "AST",
+          "label": "Aspartate Aminotransferase",
+          "ct_submission_value": "AST",
+          "nci_code": "C64467",
+          "order": 5
+        },
+        {
+          "code": "BASO",
+          "label": "Basophils",
+          "ct_submission_value": "BASO",
+          "nci_code": "C64470",
+          "order": 6
+        },
+        {
+          "code": "BILI",
+          "label": "Bilirubin",
+          "ct_submission_value": "BILI",
+          "nci_code": "C38037",
+          "order": 7
+        },
+        {
+          "code": "BUN",
+          "label": "Blood Urea Nitrogen",
+          "ct_submission_value": "UREAN",
+          "nci_code": "C125949",
+          "order": 8
+        },
+        {
+          "code": "CA",
+          "label": "Calcium",
+          "ct_submission_value": "CA",
+          "nci_code": "C64488",
+          "order": 9
+        },
+        {
+          "code": "CHOL",
+          "label": "Cholesterol",
+          "ct_submission_value": "CHOL",
+          "nci_code": "C105586",
+          "order": 10
+        },
+        {
+          "code": "CK",
+          "label": "Creatine Kinase",
+          "ct_submission_value": "CK",
+          "nci_code": "C64489",
+          "order": 11
+        },
+        {
+          "code": "CL",
+          "label": "Chloride",
+          "ct_submission_value": "CL",
+          "nci_code": "C64495",
+          "order": 12
+        },
+        {
+          "code": "COLOR",
+          "label": "Color",
+          "ct_submission_value": "COLOR",
+          "nci_code": "C64546",
+          "order": 13
+        },
+        {
+          "code": "CREAT",
+          "label": "Creatinine",
+          "ct_submission_value": "CREAT",
+          "nci_code": "C64547",
+          "order": 14
+        },
+        {
+          "code": "EOS",
+          "label": "Eosinophils",
+          "ct_submission_value": "EOS",
+          "nci_code": "C64550",
+          "order": 15
+        },
+        {
+          "code": "GGT",
+          "label": "Gamma Glutamyl Transferase",
+          "ct_submission_value": "GGT",
+          "nci_code": "C64847",
+          "order": 16
+        },
+        {
+          "code": "GLUC",
+          "label": "Glucose",
+          "ct_submission_value": "GLUC",
+          "nci_code": "C105585",
+          "order": 17
+        },
+        {
+          "code": "HBA1C",
+          "label": "Hemoglobin A1C",
+          "ct_submission_value": "HBA1C",
+          "nci_code": "C64849",
+          "order": 18
+        },
+        {
+          "code": "HCT",
+          "label": "Hematocrit",
+          "ct_submission_value": "HCT",
+          "nci_code": "C64796",
+          "order": 19
+        },
+        {
+          "code": "HGB",
+          "label": "Hemoglobin",
+          "ct_submission_value": "HGB",
+          "nci_code": "C64848",
+          "order": 20
+        },
+        {
+          "code": "K",
+          "label": "Potassium",
+          "ct_submission_value": "K",
+          "nci_code": "C64853",
+          "order": 21
+        },
+        {
+          "code": "KETONES",
+          "label": "Ketones",
+          "ct_submission_value": "KETONES",
+          "nci_code": "C64854",
+          "order": 22
+        },
+        {
+          "code": "LYM",
+          "label": "Lymphocytes",
+          "ct_submission_value": "LYM",
+          "nci_code": "C51949",
+          "order": 23
+        },
+        {
+          "code": "MACROCY",
+          "label": "Macrocytes",
+          "ct_submission_value": "MACROCY",
+          "nci_code": "C64821",
+          "order": 24
+        },
+        {
+          "code": "MCH",
+          "label": "Ery. Mean Corpuscular Hemoglobin",
+          "ct_submission_value": "MCH",
+          "nci_code": "C64797",
+          "order": 25
+        },
+        {
+          "code": "MCHC",
+          "label": "Ery. Mean Corpuscular HGB Concentration",
+          "ct_submission_value": "MCHC",
+          "nci_code": "C64798",
+          "order": 26
+        },
+        {
+          "code": "MCV",
+          "label": "Ery. Mean Corpuscular Volume",
+          "ct_submission_value": "MCV",
+          "nci_code": "C64799",
+          "order": 27
+        },
+        {
+          "code": "MICROCY",
+          "label": "Microcytes",
+          "ct_submission_value": "MICROCY",
+          "nci_code": "C64822",
+          "order": 28
+        },
+        {
+          "code": "MONO",
+          "label": "Monocytes",
+          "ct_submission_value": "MONO",
+          "nci_code": "C64823",
+          "order": 29
+        },
+        {
+          "code": "PH",
+          "label": "pH",
+          "ct_submission_value": "PH",
+          "nci_code": "C45997",
+          "order": 30
+        },
+        {
+          "code": "PHOS",
+          "label": "Phosphate",
+          "ct_submission_value": "PHOS",
+          "nci_code": "C64857",
+          "order": 31
+        },
+        {
+          "code": "PLAT",
+          "label": "Platelets",
+          "ct_submission_value": "PLAT",
+          "nci_code": "C51951",
+          "order": 32
+        },
+        {
+          "code": "POIKILO",
+          "label": "Poikilocytes",
+          "ct_submission_value": "POIKILO",
+          "nci_code": "C79602",
+          "order": 33
+        },
+        {
+          "code": "POLYCHR",
+          "label": "Polychromasia",
+          "ct_submission_value": "POLYCHR",
+          "nci_code": "C64803",
+          "order": 34
+        },
+        {
+          "code": "PROT",
+          "label": "Protein",
+          "ct_submission_value": "PROT",
+          "nci_code": "C64858",
+          "order": 35
+        },
+        {
+          "code": "RBC",
+          "label": "Erythrocytes",
+          "ct_submission_value": "RBC",
+          "nci_code": "C51946",
+          "order": 36
+        },
+        {
+          "code": "SODIUM",
+          "label": "Sodium",
+          "ct_submission_value": "SODIUM",
+          "nci_code": "C64809",
+          "order": 37
+        },
+        {
+          "code": "SPGRAV",
+          "label": "Specific Gravity",
+          "ct_submission_value": "SPGRAV",
+          "nci_code": "C64832",
+          "order": 38
+        },
+        {
+          "code": "TSH",
+          "label": "Thyrotropin",
+          "ct_submission_value": "TSH",
+          "nci_code": "C64813",
+          "order": 39
+        },
+        {
+          "code": "URATE",
+          "label": "Urate",
+          "ct_submission_value": "URATE",
+          "nci_code": "C64814",
+          "order": 40
+        },
+        {
+          "code": "UROBIL",
+          "label": "Urobilinogen",
+          "ct_submission_value": "UROBIL",
+          "nci_code": "C64816",
+          "order": 41
+        },
+        {
+          "code": "VITB12",
+          "label": "Vitamin B12",
+          "ct_submission_value": "VITB12",
+          "nci_code": "C64817",
+          "order": 42
+        },
+        {
+          "code": "WBC",
+          "label": "Leukocytes",
+          "ct_submission_value": "WBC",
+          "nci_code": "C51948",
+          "order": 43
+        }
+      ]
+    },
+    {
+      "name": "LBUNIT",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C71620",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "G_DL",
+          "label": "g/dL",
+          "ct_submission_value": "g/dL",
+          "nci_code": "C64783",
+          "order": 1
+        },
+        {
+          "code": "U_L",
+          "label": "U/L",
+          "ct_submission_value": "U/L",
+          "nci_code": "C67456",
+          "order": 2
+        },
+        {
+          "code": "MG_DL",
+          "label": "mg/dL",
+          "ct_submission_value": "mg/dL",
+          "nci_code": "C67015",
+          "order": 3
+        },
+        {
+          "code": "MEQ_L",
+          "label": "mEq/L",
+          "ct_submission_value": "mEq/L",
+          "nci_code": "C67474",
+          "order": 4
+        },
+        {
+          "code": "PCT",
+          "label": "%",
+          "ct_submission_value": "%",
+          "nci_code": "C25613",
+          "order": 5
+        },
+        {
+          "code": "E3_UL",
+          "label": "10^3/uL",
+          "ct_submission_value": "10^9/L",
+          "nci_code": "C67255",
+          "order": 6
+        },
+        {
+          "code": "E6_UL",
+          "label": "10^6/uL",
+          "ct_submission_value": "10^12/L",
+          "nci_code": "C67308",
+          "order": 7
+        },
+        {
+          "code": "PG",
+          "label": "pg",
+          "ct_submission_value": "pg",
+          "nci_code": "C64551",
+          "order": 8
+        },
+        {
+          "code": "FL",
+          "label": "fL",
+          "ct_submission_value": "fL",
+          "nci_code": "C64780",
+          "order": 9
+        },
+        {
+          "code": "PG_ML",
+          "label": "pg/mL",
+          "ct_submission_value": "ng/L",
+          "nci_code": "C67327",
+          "order": 10
+        },
+        {
+          "code": "UIU_ML",
+          "label": "uIU/mL",
+          "ct_submission_value": "mIU/L",
+          "nci_code": "C67405",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "name": "NRIND",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C78736",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "N",
+          "label": "Normal",
+          "ct_submission_value": "NORMAL",
+          "nci_code": "C78727",
+          "order": 1
+        },
+        {
+          "code": "L",
+          "label": "Low",
+          "ct_submission_value": "LOW",
+          "nci_code": "C78801",
+          "order": 2
+        },
+        {
+          "code": "H",
+          "label": "High",
+          "ct_submission_value": "HIGH",
+          "nci_code": "C78800",
+          "order": 3
+        },
+        {
+          "code": "ABN",
+          "label": "Abnormal",
+          "ct_submission_value": "ABNORMAL",
+          "nci_code": "C78802",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "name": "ND",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66789",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "ND",
+          "label": "Not done",
+          "ct_submission_value": "NOT DONE",
+          "nci_code": "C49484",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "AESEV",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66769",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "MILD",
+          "label": "Mild",
+          "ct_submission_value": "MILD",
+          "nci_code": "C41338",
+          "order": 1
+        },
+        {
+          "code": "MOD",
+          "label": "Moderate",
+          "ct_submission_value": "MODERATE",
+          "nci_code": "C41339",
+          "order": 2
+        },
+        {
+          "code": "SEV",
+          "label": "Severe",
+          "ct_submission_value": "SEVERE",
+          "nci_code": "C41340",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "AEREL",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "NONE",
+          "label": "Not related",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "REM",
+          "label": "Remote",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "POSS",
+          "label": "Possible",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "PROB",
+          "label": "Probable",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        },
+        {
+          "code": "DEF",
+          "label": "Definite",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        }
+      ]
+    },
+    {
+      "name": "ACN",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66767",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "DNC",
+          "label": "Dose not changed",
+          "ct_submission_value": "DOSE NOT CHANGED",
+          "nci_code": "C49504",
+          "order": 1
+        },
+        {
+          "code": "RED",
+          "label": "Dose reduced",
+          "ct_submission_value": "DOSE REDUCED",
+          "nci_code": "C49505",
+          "order": 2
+        },
+        {
+          "code": "INT",
+          "label": "Drug interrupted",
+          "ct_submission_value": "DRUG INTERRUPTED",
+          "nci_code": "C49501",
+          "order": 3
+        },
+        {
+          "code": "WD",
+          "label": "Drug withdrawn",
+          "ct_submission_value": "DRUG WITHDRAWN",
+          "nci_code": "C49502",
+          "order": 4
+        },
+        {
+          "code": "NA",
+          "label": "Not applicable",
+          "ct_submission_value": "NOT APPLICABLE",
+          "nci_code": "C48660",
+          "order": 5
+        },
+        {
+          "code": "UNK",
+          "label": "Unknown",
+          "ct_submission_value": "UNKNOWN",
+          "nci_code": "C17998",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "OUT",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66768",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "REC",
+          "label": "Recovered/resolved",
+          "ct_submission_value": "RECOVERED/RESOLVED",
+          "nci_code": "C49498",
+          "order": 1
+        },
+        {
+          "code": "RECG",
+          "label": "Recovering/resolving",
+          "ct_submission_value": "RECOVERING/RESOLVING",
+          "nci_code": "C49496",
+          "order": 2
+        },
+        {
+          "code": "NREC",
+          "label": "Not recovered/not resolved",
+          "ct_submission_value": "NOT RECOVERED/NOT RESOLVED",
+          "nci_code": "C49494",
+          "order": 3
+        },
+        {
+          "code": "RECSEQ",
+          "label": "Recovered/resolved with sequelae",
+          "ct_submission_value": "RECOVERED/RESOLVED WITH SEQUELAE",
+          "nci_code": "C49495",
+          "order": 4
+        },
+        {
+          "code": "FATAL",
+          "label": "Fatal",
+          "ct_submission_value": "FATAL",
+          "nci_code": "C48275",
+          "order": 5
+        },
+        {
+          "code": "UNK",
+          "label": "Unknown",
+          "ct_submission_value": "UNKNOWN",
+          "nci_code": "C17998",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "CMDOSU",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C71620",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "MG",
+          "label": "mg",
+          "ct_submission_value": "mg",
+          "nci_code": "C28253",
+          "order": 1
+        },
+        {
+          "code": "TAB",
+          "label": "TABLET",
+          "ct_submission_value": "TABLET",
+          "nci_code": "C48542",
+          "order": 2
+        },
+        {
+          "code": "IU",
+          "label": "IU",
+          "ct_submission_value": "IU",
+          "nci_code": "C48579",
+          "order": 3
+        },
+        {
+          "code": "PCT",
+          "label": "%",
+          "ct_submission_value": "%",
+          "nci_code": "C25613",
+          "order": 4
+        },
+        {
+          "code": "GTT",
+          "label": "gtt",
+          "ct_submission_value": "gtt",
+          "nci_code": "C48491",
+          "order": 5
+        },
+        {
+          "code": "VIAL",
+          "label": "VIAL",
+          "ct_submission_value": "VIAL",
+          "nci_code": "C48551",
+          "order": 6
+        },
+        {
+          "code": "CAP",
+          "label": "CAPSULE",
+          "ct_submission_value": "CAPSULE",
+          "nci_code": "C48480",
+          "order": 7
+        },
+        {
+          "code": "TBSP",
+          "label": "Tbsp",
+          "ct_submission_value": "Tbsp",
+          "nci_code": "C48541",
+          "order": 8
+        },
+        {
+          "code": "TSP",
+          "label": "tsp",
+          "ct_submission_value": "tsp",
+          "nci_code": "C48544",
+          "order": 9
+        },
+        {
+          "code": "PUFF",
+          "label": "PUFF",
+          "ct_submission_value": "PUFF",
+          "nci_code": "C65060",
+          "order": 10
+        },
+        {
+          "code": "UG",
+          "label": "ug",
+          "ct_submission_value": "ug",
+          "nci_code": "C48152",
+          "order": 11
+        },
+        {
+          "code": "CM",
+          "label": "cm",
+          "ct_submission_value": "cm",
+          "nci_code": "C49668",
+          "order": 12
+        },
+        {
+          "code": "G",
+          "label": "g",
+          "ct_submission_value": "g",
+          "nci_code": "C48155",
+          "order": 13
+        },
+        {
+          "code": "IN",
+          "label": "IN",
+          "ct_submission_value": "in",
+          "nci_code": "C48500",
+          "order": 14
+        },
+        {
+          "code": "SPRAY",
+          "label": "SPRAY",
+          "ct_submission_value": "SPRAY",
+          "nci_code": "C48537",
+          "order": 15
+        },
+        {
+          "code": "ML",
+          "label": "mL",
+          "ct_submission_value": "mL",
+          "nci_code": "C28254",
+          "order": 16
+        },
+        {
+          "code": "MEQ",
+          "label": "mEq",
+          "ct_submission_value": "mEq",
+          "nci_code": "C48512",
+          "order": 17
+        },
+        {
+          "code": "PCTVV",
+          "label": "% (v/v)",
+          "ct_submission_value": "%(v/v)",
+          "nci_code": "C48571",
+          "order": 18
+        },
+        {
+          "code": "OZ",
+          "label": "oz",
+          "ct_submission_value": "oz",
+          "nci_code": "C48519",
+          "order": 19
+        },
+        {
+          "code": "NG",
+          "label": "ng",
+          "ct_submission_value": "ng",
+          "nci_code": "C48516",
+          "order": 20
+        }
+      ]
+    },
+    {
+      "name": "FREQ",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C71113",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "BID",
+          "label": "BID",
+          "ct_submission_value": "BID",
+          "nci_code": "C64496",
+          "order": 1
+        },
+        {
+          "code": "QAM",
+          "label": "EVERY MORNING",
+          "ct_submission_value": "QAM",
+          "nci_code": "C64595",
+          "order": 2
+        },
+        {
+          "code": "QPM",
+          "label": "EVERY NIGHT",
+          "ct_submission_value": "QN",
+          "nci_code": "C139178",
+          "order": 3
+        },
+        {
+          "code": "ONCE",
+          "label": "ONCE",
+          "ct_submission_value": "ONCE",
+          "nci_code": "C64576",
+          "order": 4
+        },
+        {
+          "code": "OTH",
+          "label": "OTHER",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        },
+        {
+          "code": "PRN",
+          "label": "PRN",
+          "ct_submission_value": "PRN",
+          "nci_code": "C64499",
+          "order": 6
+        },
+        {
+          "code": "Q3H",
+          "label": "Q3H",
+          "ct_submission_value": "Q3H",
+          "nci_code": "C64517",
+          "order": 7
+        },
+        {
+          "code": "Q4H",
+          "label": "Q4H",
+          "ct_submission_value": "Q4H",
+          "nci_code": "C64518",
+          "order": 8
+        },
+        {
+          "code": "Q4S",
+          "label": "Q4S",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 9
+        },
+        {
+          "code": "Q6H",
+          "label": "Q6H",
+          "ct_submission_value": "Q6H",
+          "nci_code": "C64520",
+          "order": 10
+        },
+        {
+          "code": "QD",
+          "label": "QD",
+          "ct_submission_value": "QD",
+          "nci_code": "C25473",
+          "order": 11
+        },
+        {
+          "code": "QID",
+          "label": "QID",
+          "ct_submission_value": "QID",
+          "nci_code": "C64530",
+          "order": 12
+        },
+        {
+          "code": "QM",
+          "label": "QM",
+          "ct_submission_value": "QM",
+          "nci_code": "C64498",
+          "order": 13
+        },
+        {
+          "code": "QOD",
+          "label": "QOD",
+          "ct_submission_value": "QOD",
+          "nci_code": "C64525",
+          "order": 14
+        },
+        {
+          "code": "QS",
+          "label": "QS",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 15
+        },
+        {
+          "code": "TID",
+          "label": "TID",
+          "ct_submission_value": "TID",
+          "nci_code": "C64527",
+          "order": 16
+        },
+        {
+          "code": "TIS",
+          "label": "TIS",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 17
+        },
+        {
+          "code": "TWICE",
+          "label": "TWICE",
+          "ct_submission_value": "TWICE",
+          "nci_code": "C65134",
+          "order": 18
+        }
+      ]
+    },
+    {
+      "name": "ROUTE",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66729",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "ORAL",
+          "label": "ORAL",
+          "ct_submission_value": "ORAL",
+          "nci_code": "C38288",
+          "order": 1
+        },
+        {
+          "code": "TOPICAL",
+          "label": "TOPICAL",
+          "ct_submission_value": "TOPICAL",
+          "nci_code": "C38304",
+          "order": 2
+        },
+        {
+          "code": "OPHTHALMIC",
+          "label": "OPHTHALMIC",
+          "ct_submission_value": "OPHTHALMIC",
+          "nci_code": "C38287",
+          "order": 3
+        },
+        {
+          "code": "INHAL",
+          "label": "RESPIRATORY (INHALATION)",
+          "ct_submission_value": "RESPIRATORY (INHALATION)",
+          "nci_code": "C38216",
+          "order": 4
+        },
+        {
+          "code": "IM",
+          "label": "INTRAMUSCULAR",
+          "ct_submission_value": "INTRAMUSCULAR",
+          "nci_code": "C28161",
+          "order": 5
+        },
+        {
+          "code": "TD",
+          "label": "TRANSDERMAL",
+          "ct_submission_value": "TRANSDERMAL",
+          "nci_code": "C38305",
+          "order": 6
+        },
+        {
+          "code": "SC",
+          "label": "SUBCUTANEOUS",
+          "ct_submission_value": "SUBCUTANEOUS",
+          "nci_code": "C38299",
+          "order": 7
+        },
+        {
+          "code": "NASAL",
+          "label": "NASAL",
+          "ct_submission_value": "NASAL",
+          "nci_code": "C38284",
+          "order": 8
+        },
+        {
+          "code": "VAGINAL",
+          "label": "VAGINAL",
+          "ct_submission_value": "VAGINAL",
+          "nci_code": "C38313",
+          "order": 9
+        },
+        {
+          "code": "SL",
+          "label": "SUBLINGUAL",
+          "ct_submission_value": "SUBLINGUAL",
+          "nci_code": "C38300",
+          "order": 10
+        },
+        {
+          "code": "IV",
+          "label": "INTRAVENOUS",
+          "ct_submission_value": "INTRAVENOUS",
+          "nci_code": "C38276",
+          "order": 11
+        },
+        {
+          "code": "OTIC",
+          "label": "AURICULAR (OTIC)",
+          "ct_submission_value": "AURICULAR (OTIC)",
+          "nci_code": "C38192",
+          "order": 12
+        },
+        {
+          "code": "RECTAL",
+          "label": "RECTAL",
+          "ct_submission_value": "RECTAL",
+          "nci_code": "C38295",
+          "order": 13
+        }
+      ]
+    },
+    {
+      "name": "EXTRT",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "XAN",
+          "label": "Xanomeline",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "PBO",
+          "label": "Placebo",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "EXDOSU",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C71620",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "MG",
+          "label": "mg",
+          "ct_submission_value": "mg",
+          "nci_code": "C28253",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "FRM",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66726",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "PATCH",
+          "label": "Patch",
+          "ct_submission_value": "PATCH",
+          "nci_code": "C42968",
+          "order": 1
+        },
+        {
+          "code": "TABLET",
+          "label": "Tablet",
+          "ct_submission_value": "TABLET",
+          "nci_code": "C42998",
+          "order": 2
+        },
+        {
+          "code": "CAPSULE",
+          "label": "Capsule",
+          "ct_submission_value": "CAPSULE",
+          "nci_code": "C25158",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "MHCAT",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "PRIM",
+          "label": "Primary diagnosis",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "SIGPRE",
+          "label": "Significant pre-existing condition",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "HIST",
+          "label": "Historical diagnosis",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "DSCAT",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C74558",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "DISP",
+          "label": "Disposition event",
+          "ct_submission_value": "DISPOSITION EVENT",
+          "nci_code": "C74590",
+          "order": 1
+        },
+        {
+          "code": "MILE",
+          "label": "Protocol milestone",
+          "ct_submission_value": "PROTOCOL MILESTONE",
+          "nci_code": "C74588",
+          "order": 2
+        },
+        {
+          "code": "OTHER",
+          "label": "Other event",
+          "ct_submission_value": "OTHER EVENT",
+          "nci_code": "C150824",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "DSDECOD",
+      "source": {
+        "kind": "cdisc_ct",
+        "codelist_code": "C66727",
+        "release": "2026-09-25"
+      },
+      "entries": [
+        {
+          "code": "COMP",
+          "label": "Completed",
+          "ct_submission_value": "COMPLETED",
+          "nci_code": "C25250",
+          "order": 1
+        },
+        {
+          "code": "AE",
+          "label": "Adverse event",
+          "ct_submission_value": "ADVERSE EVENT",
+          "nci_code": "C41331",
+          "order": 2
+        },
+        {
+          "code": "SF",
+          "label": "Screen failure",
+          "ct_submission_value": "SCREEN FAILURE",
+          "nci_code": "C49628",
+          "order": 3
+        },
+        {
+          "code": "WBS",
+          "label": "Withdrawal by subject",
+          "ct_submission_value": "WITHDRAWAL BY SUBJECT",
+          "nci_code": "C49634",
+          "order": 4
+        },
+        {
+          "code": "STS",
+          "label": "Study terminated by sponsor",
+          "ct_submission_value": "STUDY TERMINATED BY SPONSOR",
+          "nci_code": "C49632",
+          "order": 5
+        },
+        {
+          "code": "PV",
+          "label": "Protocol violation",
+          "ct_submission_value": "PROTOCOL VIOLATION",
+          "nci_code": "C142185",
+          "order": 6
+        },
+        {
+          "code": "LOE",
+          "label": "Lack of efficacy",
+          "ct_submission_value": "LACK OF EFFICACY",
+          "nci_code": "C48226",
+          "order": 7
+        },
+        {
+          "code": "DEATH",
+          "label": "Death",
+          "ct_submission_value": "DEATH",
+          "nci_code": "C28554",
+          "order": 8
+        },
+        {
+          "code": "PD",
+          "label": "Physician decision",
+          "ct_submission_value": "PHYSICIAN DECISION",
+          "nci_code": "C48250",
+          "order": 9
+        },
+        {
+          "code": "LTFU",
+          "label": "Lost to follow-up",
+          "ct_submission_value": "LOST TO FOLLOW-UP",
+          "nci_code": "C48227",
+          "order": 10
+        },
+        {
+          "code": "FLV",
+          "label": "Final lab visit",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 11
+        },
+        {
+          "code": "FRV",
+          "label": "Final retrieval visit",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 12
+        }
+      ]
+    },
+    {
+      "name": "DNOREASON",
+      "source": {
+        "kind": "sponsor"
+      },
+      "entries": [
+        {
+          "code": "MISSED",
+          "label": "Subject missed the visit",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "DISC",
+          "label": "Subject discontinued",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "OTH",
+          "label": "Other",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "unit_codelists": [
+    {
+      "name": "UNIT_BP",
+      "units": [
+        {
+          "code": "MMHG",
+          "label": "mmHg"
+        }
+      ],
+      "default": "MMHG"
+    },
+    {
+      "name": "UNIT_PULSE",
+      "units": [
+        {
+          "code": "BPM",
+          "label": "beats/min"
+        }
+      ],
+      "default": "BPM"
+    },
+    {
+      "name": "UNIT_TEMP",
+      "units": [
+        {
+          "code": "C",
+          "label": "°C"
+        },
+        {
+          "code": "F",
+          "label": "°F"
+        }
+      ],
+      "default": null
+    },
+    {
+      "name": "UNIT_WEIGHT",
+      "units": [
+        {
+          "code": "KG",
+          "label": "kg"
+        }
+      ],
+      "default": "KG"
+    },
+    {
+      "name": "UNIT_HEIGHT",
+      "units": [
+        {
+          "code": "CM",
+          "label": "cm"
+        }
+      ],
+      "default": "CM"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "kind": "derivation",
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "AGE"
+      },
+      "function": "age_years",
+      "params": {
+        "from": "BRTHDAT",
+        "to": "RFICDAT",
+        "complete_dates_only": true
+      },
+      "message": null
+    },
+    {
+      "id": "R02",
+      "kind": "derivation",
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_BMI"
+      },
+      "function": "bmi",
+      "params": {
+        "weight": "VSORRES_WEIGHT",
+        "height": "VSORRES_HEIGHT",
+        "scale": 1,
+        "rounding": "HALF_UP"
+      },
+      "message": null
+    },
+    {
+      "id": "R03",
+      "kind": "edit_check",
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_SYSBP"
+      },
+      "function": "gt",
+      "params": {
+        "left": "VSORRES_SYSBP",
+        "right": "VSORRES_DIABP"
+      },
+      "message": "SYSBP must be greater than DIABP"
+    },
+    {
+      "id": "R04",
+      "kind": "edit_check",
+      "target": {
+        "form": "AE",
+        "item_group": "AE",
+        "item": "AEENDAT"
+      },
+      "function": "date_ge",
+      "params": {
+        "left": "AEENDAT",
+        "right": "AESTDAT",
+        "complete_dates_only": true
+      },
+      "message": "AE end date must be on or after the AE start date"
+    },
+    {
+      "id": "R05",
+      "kind": "edit_check",
+      "target": {
+        "form": "VS",
+        "item_group": "VS",
+        "item": "VSORRES_TEMP"
+      },
+      "function": "range_by_unit",
+      "params": {
+        "item": "VSORRES_TEMP",
+        "ranges": {
+          "C": [
+            "35.0",
+            "42.0"
+          ],
+          "F": [
+            "95.0",
+            "107.6"
+          ]
+        }
+      },
+      "message": "Temperature outside the plausible range for its unit"
+    },
+    {
+      "id": "R06",
+      "kind": "edit_check",
+      "target": {
+        "form": "DS",
+        "item_group": "DS",
+        "item": "DSSTDAT"
+      },
+      "function": "date_ge",
+      "params": {
+        "left": "DSSTDAT",
+        "right": "DM.RFICDAT",
+        "complete_dates_only": true
+      },
+      "message": "Disposition date must be on or after the informed consent date"
+    }
+  ]
+}

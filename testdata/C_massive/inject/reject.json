@@ -1,0 +1,11 @@
+{
+  "description": "C_massive / XP-301: the target rejects the Baseline VS form of 6 subjects in run_2 (docs/25 §5.1). vaultsim lists only their own item groups as Failed-Parent; CRUCIBLE's plan holds the 23 dependent LB item groups (PARENT_NOT_LOADED). run_3 loads without this file.",
+  "reject": [
+    "002|XP301-002-0006|BL|1|BL|VS|1",
+    "019|XP301-019-0039|BL|1|BL|VS|1",
+    "019|XP301-019-0069|BL|1|BL|VS|1",
+    "027|XP301-027-0074|BL|1|BL|VS|1",
+    "035|XP301-035-0073|BL|1|BL|VS|1",
+    "040|XP301-040-0131|BL|1|BL|VS|1"
+  ]
+}

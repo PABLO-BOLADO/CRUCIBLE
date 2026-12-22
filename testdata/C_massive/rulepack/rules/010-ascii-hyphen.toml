@@ -1,0 +1,9 @@
+# Unicode hyphens U+2010, U+2011, U+2013, U+2212 -> U+002D (docs/25 §5.3, T2; each replacement reported)
+id          = "ascii_hyphen"
+version     = 1
+class       = "text"
+priority    = 100
+detect      = { kind = "regex", pattern = "[\\u2010\\u2011\\u2013\\u2212]" }
+parse       = { kind = "replace", to = "-" }
+locale      = "none"
+shape_total = true

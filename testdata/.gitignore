@@ -1,0 +1,19 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Regenerated-only paths (docs/25 §6.1): not committed
+A_control/upstream/
+A_control/source/
+A_control/inspect.db
+gen/ct/
+C_massive/source/
+C_massive/inspect.db
+
+# vaultsim scratch output (reports and extracts written next to a scratch vault)
+**/report_load*/
+
+# resident run (H-253): working copy of the resident vault, snapshots
+work/

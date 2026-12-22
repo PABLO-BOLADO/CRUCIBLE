@@ -1,0 +1,247 @@
+{
+  "base_casebook_version": 1,
+  "change_id": "DC-A-01",
+  "codelist_extensions": [],
+  "items": [
+    {
+      "new_codelist": {
+        "entries": [
+          {
+            "code": "ADAS",
+            "ct_submission_value": null,
+            "label": "ALZHEIMER'S DISEASE ASSESSMENT SCALE",
+            "nci_code": null,
+            "order": 1
+          },
+          {
+            "code": "CIBIC",
+            "ct_submission_value": null,
+            "label": "CLINICIAN'S INTERVIEW-BASED IMPRESSION OF CHANGE (CIBIC+)",
+            "nci_code": null,
+            "order": 2
+          },
+          {
+            "code": "DAD",
+            "ct_submission_value": "DAD",
+            "label": "DISABILITY ASSESSMENT FOR DEMENTIA (DAD)",
+            "nci_code": "C105165",
+            "order": 3
+          },
+          {
+            "code": "MMSE",
+            "ct_submission_value": null,
+            "label": "MINI-MENTAL STATE",
+            "nci_code": null,
+            "order": 4
+          },
+          {
+            "code": "HACH",
+            "ct_submission_value": null,
+            "label": "MODIFIED HACHINSKI ISCHEMIC SCORE",
+            "nci_code": null,
+            "order": 5
+          },
+          {
+            "code": "NPIX",
+            "ct_submission_value": null,
+            "label": "NEUROPSYCHIATRIC INVENTORY - REVISED (NPI-X)",
+            "nci_code": null,
+            "order": 6
+          }
+        ],
+        "name": "QSCAT",
+        "source": {
+          "kind": "sponsor"
+        }
+      },
+      "proposal": {
+        "codelist": "QSCAT",
+        "form": "QS",
+        "item": "QSCAT",
+        "item_group": "QS",
+        "label": "Questionnaire category",
+        "length": null,
+        "precision": null,
+        "required": false,
+        "type": "codelist"
+      },
+      "review": {
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner"
+      },
+      "search_evidence": [
+        {
+          "item": "MH.MHCAT",
+          "rejected_because": "codelist: medical-history categories, not questionnaires"
+        },
+        {
+          "item": "LB.LBCAT",
+          "rejected_because": "codelist: laboratory categories"
+        },
+        {
+          "item": "DS.DSCAT",
+          "rejected_because": "codelist: disposition categories"
+        },
+        {
+          "item": "VS.VSTPT",
+          "rejected_because": "codelist and meaning: time point"
+        },
+        {
+          "item": "AE.AETERM",
+          "rejected_because": "form and meaning: adverse event (log form)"
+        }
+      ],
+      "source": {
+        "column": "QSCAT",
+        "dataset": "QS"
+      },
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "proposal": {
+        "codelist": null,
+        "form": "QS",
+        "item": "QSTESTCD",
+        "item_group": "QS",
+        "label": "Question short name",
+        "length": 8,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner"
+      },
+      "search_evidence": [
+        {
+          "item": "LB.LBTESTCD",
+          "rejected_because": "codelist: laboratory tests only"
+        },
+        {
+          "item": "VS.VSPOS",
+          "rejected_because": "codelist and meaning: position"
+        },
+        {
+          "item": "MH.MHTERM",
+          "rejected_because": "meaning: medical-history term"
+        },
+        {
+          "item": "CM.CMTRT",
+          "rejected_because": "meaning: medication"
+        },
+        {
+          "item": "AE.AESPID",
+          "rejected_because": "type: integer identifier"
+        }
+      ],
+      "source": {
+        "column": "QSTESTCD",
+        "dataset": "QS"
+      },
+      "triage_class": "CLINICAL"
+    },
+    {
+      "new_codelist": null,
+      "proposal": {
+        "codelist": null,
+        "form": "QS",
+        "item": "QSORRES",
+        "item_group": "QS",
+        "label": "Result as collected",
+        "length": 20,
+        "precision": null,
+        "required": false,
+        "type": "text"
+      },
+      "review": {
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner"
+      },
+      "search_evidence": [
+        {
+          "item": "LB.LBORRES",
+          "rejected_because": "form: LB result, keyed by a laboratory test code"
+        },
+        {
+          "item": "VS.VSORRES_PULSE",
+          "rejected_because": "type: unit item, vital sign"
+        },
+        {
+          "item": "DS.DSTERM",
+          "rejected_because": "meaning: disposition term"
+        },
+        {
+          "item": "AE.AETERM",
+          "rejected_because": "meaning: adverse event term"
+        },
+        {
+          "item": "CM.CMINDC",
+          "rejected_because": "meaning: indication"
+        }
+      ],
+      "source": {
+        "column": "QSORRES",
+        "dataset": "QS"
+      },
+      "triage_class": "CLINICAL"
+    }
+  ],
+  "new_forms": [
+    {
+      "event_groups": [
+        "SCR",
+        "BL",
+        "WK02",
+        "WK04",
+        "WK08",
+        "WK12",
+        "WK16",
+        "WK20",
+        "WK24",
+        "EOT",
+        "UNS"
+      ],
+      "form": "QS",
+      "item_group": "QS",
+      "items": [
+        {
+          "codelist": "QSCAT",
+          "item": "QSCAT",
+          "label": "Questionnaire category",
+          "length": null,
+          "precision": null,
+          "required": false,
+          "type": "codelist"
+        },
+        {
+          "codelist": null,
+          "item": "QSTESTCD",
+          "label": "Question short name",
+          "length": 8,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        },
+        {
+          "codelist": null,
+          "item": "QSORRES",
+          "label": "Result as collected",
+          "length": 20,
+          "precision": null,
+          "required": false,
+          "type": "text"
+        }
+      ],
+      "label": "Questionnaires",
+      "repeating": true
+    }
+  ],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "QS",
+  "study": "XP-301"
+}

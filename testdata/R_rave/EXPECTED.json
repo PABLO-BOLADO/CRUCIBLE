@@ -1,0 +1,190 @@
+{
+  "set": "R_rave",
+  "profile": "rave",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "design_sha256": null,
+  "note": "Synthetic source set in the shape Medidata's public open-source rwslib builders produce: a Medidata Rave ODM 1.3.2 snapshot (MetaDataVersion with ItemGroupDef/ItemRef, FORM.FIELD item OIDs, ODM AuditRecord and Signature, IsNull/TransactionType) with the public mdsol: extensions (Verify/Freeze/Lock, SpecifyValue, RecordId, Query with unprefixed attributes). No real patient data and no real Rave export. EXPECTED.json states only the facts of the generated package; the set has no target mapping and no oracle load.",
+  "source": {
+    "package": "source/odm.xml",
+    "format": "CDISC ODM 1.3.2 snapshot in the Medidata Rave shape (rwslib builders) with the public mdsol: extensions",
+    "namespace": "http://www.mdsol.com/ns/odm/metadata",
+    "study_oid": "XP-RAVE-SYN-01",
+    "mdv_oid": "MDV.1",
+    "file_oid": "ODM.R_RAVE.SYNTHETIC",
+    "sites": 2,
+    "subjects": 12,
+    "subjects_by_site": {
+      "101": 6,
+      "102": 6
+    },
+    "events": 32,
+    "events_by_type": {
+      "EOT": 8,
+      "SCR": 12,
+      "WK02": 12
+    },
+    "forms": 45,
+    "forms_by_name": {
+      "AE": 9,
+      "DM": 12,
+      "VS": 24
+    },
+    "item_groups": 45,
+    "item_data": 232,
+    "item_data_by_transaction": {
+      "Insert": 228,
+      "Update": 4
+    },
+    "item_data_is_null": 1,
+    "item_values": 228,
+    "item_values_non_null": 227,
+    "audit_records": 232,
+    "audit_records_standard": 232,
+    "queries": 6,
+    "query_messages": 8,
+    "queries_by_level": {
+      "ITEM": 6
+    },
+    "query_statuses": {
+      "Answered": 1,
+      "Cancelled": 1,
+      "Closed": 1,
+      "Forwarded": 1,
+      "Open": 2
+    },
+    "query_responses": 2,
+    "signatures": 12,
+    "signature_level": "FORM",
+    "attributes_side_stream": {
+      "SDV": 36,
+      "FREEZE": 12,
+      "LOCK": 12,
+      "ESIG": 12
+    },
+    "specify_values": 2,
+    "specify_items": {
+      "DM.RACE": 2
+    },
+    "item_oids": {
+      "DM": [
+        "DM.SEX",
+        "DM.AGE",
+        "DM.RACE",
+        "DM.ETHNIC",
+        "DM.ARM",
+        "DM.RFICDAT"
+      ],
+      "VS": [
+        "VS.VSDAT",
+        "VS.SYSBP",
+        "VS.DIABP",
+        "VS.PULSE",
+        "VS.VSPOS"
+      ],
+      "AE": [
+        "AE.AETERM",
+        "AE.AESEV",
+        "AE.AESER",
+        "AE.AESTDAT"
+      ]
+    },
+    "metadata": {
+      "meta_data_versions": 1,
+      "item_group_defs": 3,
+      "item_refs": 15
+    },
+    "codelists": {
+      "SEX": [
+        "M",
+        "F"
+      ],
+      "RACE": [
+        "WHITE",
+        "BLACK",
+        "ASIAN",
+        "OTHER",
+        "UNK"
+      ],
+      "ETHNIC": [
+        "HISP",
+        "NOTHISP",
+        "UNK"
+      ],
+      "ARM": [
+        "A",
+        "B"
+      ],
+      "VSPOS": [
+        "SITTING",
+        "SUPINE"
+      ],
+      "AESEV": [
+        "MILD",
+        "MOD",
+        "SEV"
+      ],
+      "NY": [
+        "Y",
+        "N"
+      ]
+    },
+    "xml_counts": {
+      "subjects": 12,
+      "study_events": 32,
+      "forms": 45,
+      "item_groups": 45,
+      "item_data": 232,
+      "item_data_is_null": 1,
+      "audit_records": 232,
+      "audit_records_standard": 232,
+      "signatures": 12,
+      "queries": 6,
+      "query_responses": 2,
+      "query_messages": 8,
+      "meta_data_versions": 1,
+      "item_group_defs": 3,
+      "item_refs": 15,
+      "verify_yes": 36,
+      "freeze_yes": 12,
+      "lock_yes": 12,
+      "specify_values": 2,
+      "lines": 2058
+    }
+  },
+  "citations": {
+    "file": "source/CITATIONS.json",
+    "elements": 15,
+    "status": "unverified against a real export"
+  },
+  "gate1": {
+    "stops": [],
+    "duplicate_rows": 0
+  },
+  "pairs": [],
+  "exclusion_register": {
+    "entries": 0,
+    "by_reason": {}
+  },
+  "package": {
+    "per_level": {
+      "subjects": 0,
+      "events_occurred": 0,
+      "events_dno": 0,
+      "forms": 0,
+      "item_groups": 0,
+      "item_values": 0
+    }
+  },
+  "readback": {
+    "equal": 0,
+    "READBACK_MISMATCH": 0,
+    "RULE_EFFECT": 0,
+    "DEST_REJECTED": 0,
+    "HELD": 0,
+    "only_in_v": 0,
+    "system_queries": 0
+  },
+  "variants": {},
+  "profile_status": "synthetic source only: the Rave reader and host dispatch are the engine lane; no host run yet and the run in the Rave profile is marked to be executed in delivery/validation/PQ_PROTOCOL.md"
+}

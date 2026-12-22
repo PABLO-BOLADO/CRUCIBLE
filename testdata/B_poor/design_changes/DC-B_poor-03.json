@@ -1,0 +1,35 @@
+{
+  "base_casebook_version": 3,
+  "change_id": "DC-B_poor-03",
+  "codelist_extensions": [
+    {
+      "cells": 3,
+      "code": "MMOL_L",
+      "codelist": "LBUNIT",
+      "decode": "mmol/L",
+      "nci_code": "C64387",
+      "review": {
+        "approver_identity": "test.supervisor2",
+        "approver_role": "Supervisor",
+        "decision": "APPROVED",
+        "external_signoff_role": "sponsor_data_owner",
+        "proposer_role": "Operator",
+        "sponsor_signoff_ref": "SPN-DC-03"
+      },
+      "search_evidence": [
+        {
+          "code": "MG_DL",
+          "rejected_because": "different unit; no exact conversion declared"
+        }
+      ],
+      "source_values": [
+        "mmol/L"
+      ]
+    }
+  ],
+  "items": [],
+  "new_forms": [],
+  "schema": "crucible.design_change.v1",
+  "source_dataset": "LBLOC",
+  "study": "XP-301"
+}

@@ -1,0 +1,9 @@
+# R_ist: no sentinel list is approved. IST writes 99 for an unknown local time (ALLOC.HOURLOCAL,
+# ALLOC.MINLOCAL): that is a human decision of the study team and is left to GATE 2 triage.
+[global]
+values = []
+
+[global_pending]
+values = []
+
+[per_column]

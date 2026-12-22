@@ -1,0 +1,7 @@
+{"leaves":[],"root":"b3:qxO-30LoS64PfGLH3WqK2lceiCm-1upVghfwNhteJdA","proofs":[]}
+{"leaves":["61"],"root":"b3:H_Yh7jQwiQ6GlyiZWmzuTysLYScb_BmwCSsG13h1Cug","proofs":[{"index":0,"steps":0}]}
+{"leaves":["61","62"],"root":"b3:ZWTofYYZ6gnIAcVnxkHUf-gXrjss-AaFzeLrZVckfso","proofs":[{"index":0,"steps":1},{"index":1,"steps":1}]}
+{"leaves":["61","62","63"],"root":"b3:bGLdUqCXG30Ap86tAE4MPzwHZuP1NZoPgpd2jSsC0Dw","proofs":[{"index":0,"steps":2},{"index":1,"steps":2},{"index":2,"steps":1}]}
+{"leaves":["61","62","63","64"],"root":"b3:q5BwdjWKUfCsB41DPkBd1p4aYy7FvgxsVMrinpk2jZ0","proofs":[{"index":0,"steps":2},{"index":1,"steps":2},{"index":2,"steps":2},{"index":3,"steps":2}]}
+{"leaves":["61","62","63","64","65"],"root":"b3:daQKCAi9Fox6VM-rqnu8PzfVWLuD0GOtShEKqXxigLk","proofs":[{"index":0,"steps":3},{"index":1,"steps":3},{"index":2,"steps":3},{"index":3,"steps":3},{"index":4,"steps":1}]}
+{"leaves":["00","01","02","03","04","05","06","07","08"],"root":"b3:eDEm0oUuhZXyyxejkwLmvIUq0f6LcjNWSbJ_et99kGY","proofs":[{"index":0,"steps":4},{"index":1,"steps":4},{"index":2,"steps":4},{"index":3,"steps":4},{"index":4,"steps":4},{"index":5,"steps":4},{"index":6,"steps":4},{"index":7,"steps":4},{"index":8,"steps":1}]}

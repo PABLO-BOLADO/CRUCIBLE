@@ -1,0 +1,801 @@
+{
+  "set": "C_massive",
+  "note": "Scripted human decisions (docs/25 §4.3, §6.1). Roles follow docs/10 §0.3.6. No row is skipped and no clinical column is dropped (H-249, H-250).",
+  "decisions": [
+    {
+      "id": "P-017",
+      "kind": "policy",
+      "decision": "CHANGE_OPS",
+      "op": "date-dmy",
+      "scope": {
+        "dataset": "LBLOC",
+        "column": "LBDAT",
+        "sites": [
+          "024",
+          "026",
+          "029",
+          "030",
+          "031",
+          "032",
+          "037",
+          "041",
+          "043"
+        ]
+      },
+      "iso_site": "044",
+      "profile": "T3",
+      "role": "Supervisor",
+      "when": "GATE 2, before sign-off 1"
+    },
+    {
+      "id": "DC-C-01",
+      "kind": "design_change",
+      "file": "design_changes/DC-C-01.json",
+      "source": {
+        "dataset": "DM",
+        "column": "ETHOTH",
+        "item_oid": "ETHNIC_OTHER_TEXT"
+      },
+      "gate2_reason_code": "NO_TARGET_ITEM",
+      "triage": "CLINICAL",
+      "outcome": "NEW_ITEM",
+      "proposal": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "ETHOTH",
+        "label": "Ethnicity, other, specify",
+        "type": "text",
+        "length": 24,
+        "required": false,
+        "rules": []
+      },
+      "proposed_by": {
+        "role": "Operator",
+        "account": "DOM\\jbolado"
+      },
+      "review": {
+        "decision": "APPROVED",
+        "role": "Supervisor",
+        "account": "DOM\\asanz",
+        "capability": "APPROVE_DESIGN_CHANGE",
+        "reauthentication": true
+      },
+      "external_signoff": {
+        "role": "sponsor_data_owner",
+        "reference": "DM-XP301-04-DC1"
+      },
+      "design_sink": "vaultsim apply-design-change",
+      "casebook_version": {
+        "standalone": {
+          "base": 1,
+          "applied": 2
+        },
+        "resident": {
+          "base": 7,
+          "applied": 8,
+          "rule": "base = the resident's current version (after A_control and B_poor); applied = base + 1"
+        }
+      },
+      "verification": "EXACT",
+      "then": "re-baseline, GATE 2 re-run, sign-off 1 again on the diff"
+    },
+    {
+      "id": "P-024",
+      "kind": "amendment",
+      "amendment": "amd_1",
+      "decision": "CHANGE_OPS",
+      "op": "normalize_unit",
+      "params": {
+        "from": "lb",
+        "to": "kg",
+        "factor": "0.45359237",
+        "scale": 1,
+        "rounding": "HALF_EVEN"
+      },
+      "scope": {
+        "dataset": "VS",
+        "column": "WEIGHT",
+        "sites": [
+          "001",
+          "011",
+          "018"
+        ]
+      },
+      "profile": "T4 -> T2",
+      "role": "Supervisor",
+      "when": "GATE 3 -> amendment"
+    },
+    {
+      "id": "P-025",
+      "kind": "amendment",
+      "amendment": "amd_1",
+      "decision": "ACCEPT",
+      "reason": "DOMAIN_KNOWLEDGE",
+      "scope": {
+        "dataset": "VS",
+        "column": "WEIGHT",
+        "range_kg": [
+          "20",
+          "300"
+        ]
+      },
+      "profile": "T4 -> T2",
+      "role": "Supervisor",
+      "when": "GATE 3 -> amendment"
+    },
+    {
+      "id": "P-026",
+      "kind": "amendment",
+      "amendment": "amd_1",
+      "decision": "CHANGE_OPS",
+      "op": "assign_unscheduled",
+      "params": {
+        "event_group": "UNS",
+        "event": "UNS",
+        "applies_to": "event_missing",
+        "group_by": [
+          "LBLOC.EVENTOID",
+          "LBLOC.LBDAT"
+        ],
+        "event_date": "LBLOC.LBDAT"
+      },
+      "scope": {
+        "dataset": "LBLOC",
+        "reason_code": "HIERARCHY_INCOMPLETE",
+        "rows": 35
+      },
+      "profile": "T5 -> T2",
+      "role": "Supervisor",
+      "when": "GATE 3 -> amendment (docs/21 §0.7, H-250)"
+    },
+    {
+      "id": "ORPHANS",
+      "kind": "review-rows",
+      "reason_code": "HIERARCHY_INCOMPLETE",
+      "assign_unscheduled": 35,
+      "correct": 2,
+      "skip": 0,
+      "rows": [
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 18,
+          "record_id": "LL-100018",
+          "subject": "XP301-024-0003",
+          "legacy_event": "WK20",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-05-14",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 433,
+          "record_id": "LL-100433",
+          "subject": "XP301-024-0051",
+          "legacy_event": "WK20",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-12-30",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1475,
+          "record_id": "LL-101475",
+          "subject": "XP301-024-0172",
+          "legacy_event": "WK20",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-07-16",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1657,
+          "record_id": "LL-101657",
+          "subject": "XP301-026-0003",
+          "legacy_event": "WK24",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-07-22",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 1759,
+          "record_id": "LL-101759",
+          "subject": "XP301-026-0016",
+          "legacy_event": "WK20",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-06-16",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 2482,
+          "record_id": "LL-102482",
+          "subject": "XP301-026-0104",
+          "legacy_event": "W14",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-03-13",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 2655,
+          "record_id": "LL-102655",
+          "subject": "XP301-026-0124",
+          "legacy_event": "FU",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-04-22",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3461,
+          "record_id": "LL-103461",
+          "subject": "XP301-029-0080",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-04-16",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3931,
+          "record_id": "LL-103931",
+          "subject": "XP301-029-0137",
+          "legacy_event": "W14",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-11-20",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 3997,
+          "record_id": "LL-103997",
+          "subject": "XP301-029-0144",
+          "legacy_event": "UNS",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-12-13",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4207,
+          "record_id": "LL-104207",
+          "subject": "XP301-030-0025",
+          "legacy_event": "WK24",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-03-14",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4796,
+          "record_id": "LL-104796",
+          "subject": "XP301-030-0098",
+          "legacy_event": "W14",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-10-19",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 4993,
+          "record_id": "LL-104993",
+          "subject": "XP301-030-0122",
+          "legacy_event": "W06",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-03-14",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 5002,
+          "record_id": "LL-105002",
+          "subject": "XP301-030-0123",
+          "legacy_event": "W18",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-07-20",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 5903,
+          "record_id": "LL-105903",
+          "subject": "XP301-031-0062",
+          "legacy_event": "W10",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-04-15",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 6678,
+          "record_id": "LL-106678",
+          "subject": "XP301-032-0073",
+          "legacy_event": "EOT",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-07-30",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 6984,
+          "record_id": "LL-106984",
+          "subject": "XP301-032-0113",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-04-18",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7009,
+          "record_id": "LL-107009",
+          "subject": "XP301-032-0115",
+          "legacy_event": "W18",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-11-15",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7065,
+          "record_id": "LL-107065",
+          "subject": "XP301-032-0122",
+          "legacy_event": "W14",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-05-14",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7098,
+          "record_id": "LL-107098",
+          "subject": "XP301-032-0127",
+          "legacy_event": "W10",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-04-17",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7171,
+          "record_id": "LL-107171",
+          "subject": "XP301-032-0135",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-03-27",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7702,
+          "record_id": "LL-107702",
+          "subject": "XP301-032-0196",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-01-27",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 7831,
+          "record_id": "LL-107831",
+          "subject": "XP301-037-0002",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-09-26",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8231,
+          "record_id": "LL-108231",
+          "subject": "XP301-037-0054",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-06-19",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8347,
+          "record_id": "LL-108347",
+          "subject": "XP301-037-0066",
+          "legacy_event": "W06",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-06-21",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8369,
+          "record_id": "LL-108369",
+          "subject": "XP301-037-0068",
+          "legacy_event": "W22",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-02-28",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 8766,
+          "record_id": "LL-108766",
+          "subject": "XP301-037-0121",
+          "legacy_event": "WK20",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "CORRECT",
+          "corrected": {
+            "column": "EVENTOID",
+            "event": "WK16"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 9295,
+          "record_id": "LL-109295",
+          "subject": "XP301-041-0028",
+          "legacy_event": "W14",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "CORRECT",
+          "corrected": {
+            "column": "EVENTOID",
+            "event": "WK12"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 9947,
+          "record_id": "LL-109947",
+          "subject": "XP301-041-0107",
+          "legacy_event": "W18",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-08-27",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10225,
+          "record_id": "LL-110225",
+          "subject": "XP301-043-0033",
+          "legacy_event": "W10",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-02-25",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10385,
+          "record_id": "LL-110385",
+          "subject": "XP301-043-0054",
+          "legacy_event": "WK24",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-12-20",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10594,
+          "record_id": "LL-110594",
+          "subject": "XP301-043-0077",
+          "legacy_event": "UNS",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-09-24",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 10990,
+          "record_id": "LL-110990",
+          "subject": "XP301-043-0124",
+          "legacy_event": "UNS",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-04-26",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11352,
+          "record_id": "LL-111352",
+          "subject": "XP301-043-0167",
+          "legacy_event": "WK16",
+          "category": "EVENT_DID_NOT_OCCUR",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-09-23",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11506,
+          "record_id": "LL-111506",
+          "subject": "XP301-043-0185",
+          "legacy_event": "W10",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-01-27",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11794,
+          "record_id": "LL-111794",
+          "subject": "XP301-044-0026",
+          "legacy_event": "W06",
+          "category": "EVENT_NOT_IN_SCHEDULE",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2024-04-20",
+            "policy": "P-026"
+          }
+        },
+        {
+          "dataset": "LBLOC",
+          "xpt_row": 11866,
+          "record_id": "LL-111866",
+          "subject": "XP301-044-0034",
+          "legacy_event": "UNS",
+          "category": "UNSCHEDULED_EVENT_NO_SV",
+          "decision": "ASSIGN_UNSCHEDULED",
+          "placed": {
+            "event_group": "UNS",
+            "event_group_seq": 1,
+            "event": "UNS",
+            "event_date": "2025-03-20",
+            "policy": "P-026"
+          }
+        }
+      ],
+      "role": "Operator (CORRECT interventions), Supervisor (policy P-026, sign-off 2)"
+    },
+    {
+      "id": "DM.AGE",
+      "kind": "column",
+      "decision": "NO_INFORMATION",
+      "triage": "REDUNDANT",
+      "function": "age in completed years at the SCR event date (SV.SVSTDAT) from DM.BRTHDAT",
+      "counter_examples": 0,
+      "note": "AGE is set by the design (rule R01); the legacy value is archived and compared as a rule effect",
+      "role": "Supervisor (sign-off 2)"
+    },
+    {
+      "id": "FORM_LEVEL_QUERIES",
+      "kind": "override",
+      "decision": "ACCEPT",
+      "reason": "REGULATORY",
+      "reason_code": "QUERY_NOT_TRANSFERABLE",
+      "count": 312,
+      "register": true,
+      "role": "Supervisor"
+    },
+    {
+      "id": "DNO_EVENTS",
+      "kind": "plan",
+      "decision": "did_not_occur",
+      "scope": "scheduled events with no SV row (docs/04 §2.17.3)",
+      "count": 4788,
+      "reason": {
+        "after_dropout": "DISC",
+        "otherwise": "MISSED"
+      }
+    },
+    {
+      "id": "LOAD_DEPENDENCY",
+      "kind": "plan",
+      "decision": "declare",
+      "dependency": "post-Baseline LB item groups with LBTESTCD = CREAT depend on the subject's BL VS form (docs/23 §2.3)",
+      "role": "Supervisor (sign-off 1)"
+    },
+    {
+      "id": "RUN_3",
+      "kind": "corrective_child_run",
+      "run": "run_3",
+      "parent_run": "run_2",
+      "load": "L4",
+      "fix": "the destination-side setting that rejected the 6 Baseline VS forms is fixed by the study team before L4 (scripted: run_3 loads without the reject inject)",
+      "sends": {
+        "VS_forms": 6,
+        "LB_item_groups": 23
+      },
+      "not_resent": 1278971,
+      "role": "Operator, Supervisor"
+    }
+  ]
+}

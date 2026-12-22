@@ -1,0 +1,28 @@
+{
+  "name": "r_ist",
+  "version": 1,
+  "digest_note": "sha256 stands in for the BLAKE3 digest of docs/13 §2.2 (no BLAKE3 in the pinned environment)",
+  "rules": [
+    {
+      "id": "date-ym-un",
+      "file": "rules/001-date-ym-un.toml",
+      "sha256": "538a156f643bba9f4d5e10e87d13bc14b12cac788774cac7b14d80e7a1cbe06a"
+    },
+    {
+      "id": "text-trim",
+      "file": "rules/030-text-trim.toml",
+      "sha256": "b354ae46c34403b0458cecc620710b4981d5b94aec49d6e30e0dcae5fbf8e66a"
+    }
+  ],
+  "order": [
+    "date-ym-un",
+    "text-trim"
+  ],
+  "files": {
+    "units.toml": "e4164c01dce5d8c6457d6c610fa229c94983f52cc09b0f92572c8c191dcceb90",
+    "sentinels.toml": "aa882cd3777270057fa6937574fb012292ddb4674231858be9329a87c882fed9",
+    "ranges.toml": "db10ea65e7d845a412ca0191e62b0ea00ebad15a5ca5c3df3bc5acd24eeef80b",
+    "enums.toml": "3834086f6e6a2e6c561c48828a6b2396c8d2f8c243af4000fadc2f97a552bbe3",
+    "subject_shapes.toml": "89b16a0acc4c9fae2ea30a9de98949b0c1430ac78c31ac07ad1510436814939d"
+  }
+}

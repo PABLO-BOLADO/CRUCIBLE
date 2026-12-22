@@ -1,0 +1,24 @@
+{"layer":"raw","in":{"kind":"null"},"out":"10"}
+{"layer":"raw","in":{"kind":"text","v":""},"out":"1100000000"}
+{"layer":"raw","in":{"kind":"text","v":"   "},"out":"1100000003202020"}
+{"layer":"raw","in":{"kind":"text","v":"999"},"out":"1100000003393939"}
+{"layer":"raw","in":{"kind":"text","v":"14/03/1987"},"out":"110000000a31342f30332f31393837"}
+{"layer":"raw","in":{"kind":"text","v":"Jose\u0301","form":"NFD"},"out":"11000000064a6f7365cc81"}
+{"layer":"raw","in":{"kind":"text","v":"Jos\u00e9","form":"NFC"},"out":"11000000054a6f73c3a9"}
+{"layer":"raw","in":{"kind":"int","v":42},"out":"12000000000000002a"}
+{"layer":"raw","in":{"kind":"float","v":7.2},"out":"14401ccccccccccccd"}
+{"layer":"raw","in":{"kind":"date","v":"1987-03-14"},"out":"1500001889"}
+{"layer":"raw","in":{"kind":"time","v":"12:00:00"},"out":"1a0000274a48a78000"}
+{"layer":"raw","in":{"kind":"bigdec","v":"-1.5"},"out":"1b000000042d312e35"}
+{"layer":"interp","in":{"kind":"null"},"out":"00"}
+{"layer":"interp","in":{"kind":"empty"},"out":"01"}
+{"layer":"interp","in":{"kind":"space","v":"   "},"out":"02202020"}
+{"layer":"interp","in":{"kind":"sentinel"},"out":"03"}
+{"layer":"interp","in":{"kind":"text","v":"14/03/1987"},"out":"0431342f30332f31393837"}
+{"layer":"interp","in":{"kind":"text","v":"Jose\u0301","form":"NFD"},"out":"044a6f73c3a9"}
+{"layer":"interp","in":{"kind":"int","v":42},"out":"05000000000000002a"}
+{"layer":"interp","in":{"kind":"decimal","v":"7.2","scale":1},"out":"060100000000000000000000000000000048"}
+{"layer":"interp","in":{"kind":"date","v":"1987-03-14"},"out":"0700001889"}
+{"layer":"interp","in":{"kind":"bool","v":true},"out":"0901"}
+{"layer":"interp","in":{"kind":"error"},"out":"0b"}
+{"layer":"interp","in":{"kind":"list","v":["b","a"]},"out":"0c0000000200000001610000000162"}

@@ -1,0 +1,35 @@
+{"pattern":"\\d+","input":"4471","matches":true,"groups":[]}
+{"pattern":"\\d+","input":"\u0663","matches":false,"groups":[],"note":"an Arabic-Indic digit is not \\d"}
+{"pattern":"\\d+","input":"12a","matches":false,"groups":[]}
+{"pattern":"\\w+","input":"abc_123","matches":true,"groups":[]}
+{"pattern":"\\w+","input":"\u00e9","matches":false,"groups":[],"note":"a letter with a diacritic is not \\w"}
+{"pattern":"\\s","input":" ","matches":true,"groups":[]}
+{"pattern":"\\s","input":"\u00a0","matches":false,"groups":[],"note":"the ASCII class does not include U+00A0"}
+{"pattern":".","input":"x","matches":true,"groups":[]}
+{"pattern":".","input":"\n","matches":false,"groups":[]}
+{"pattern":".","input":"\r","matches":true,"groups":[],"note":"`.` excludes only \\n"}
+{"pattern":"abc","input":"abc","matches":true,"groups":[]}
+{"pattern":"abc","input":"abc\n","matches":false,"groups":[],"note":"a final newline does not complete the match"}
+{"pattern":"abc","input":"xabc","matches":false,"groups":[]}
+{"pattern":"^(0[1-9]|[12][0-9]|3[01]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d{4})$","input":"03 OCT 2024","matches":true,"groups":["03","OCT","2024"]}
+{"pattern":"^(0[1-9]|[12][0-9]|3[01]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\\d{4})$","input":"3 OCT 2024","matches":false,"groups":[]}
+{"pattern":"(a)|(b)","input":"b","matches":true,"groups":[null,"b"],"note":"a group that does not participate"}
+{"pattern":"(?:ab|cd){2,3}","input":"abcd","matches":true,"groups":[]}
+{"pattern":"(?:ab|cd){2,3}","input":"ab","matches":false,"groups":[]}
+{"pattern":"[^\\n]+","input":"abc","matches":true,"groups":[]}
+{"pattern":"a{3}","input":"aaa","matches":true,"groups":[]}
+{"pattern":"a{3}","input":"aa","matches":false,"groups":[]}
+{"pattern":"^$","input":"","matches":true,"groups":[]}
+{"pattern":"^\\s*$","input":"  ","matches":true,"groups":[]}
+{"pattern":"Jos\u00e9","input":"Jos\u00e9","matches":true,"groups":[]}
+{"pattern":"Jos\u00e9","input":"Jose\u0301","matches":false,"groups":[],"note":"code points, not canonical equivalence"}
+{"pattern":"[\\x{2010}\\x{2011}\\x{2012}\\x{2013}\\x{2014}\\x{2015}\\x{2212}\\x{FE58}\\x{FE63}\\x{FF0D}]","mode":"contains","input":"a\u2013b","matches":true,"groups":[]}
+{"pattern":"[\\x{2010}-\\x{2015}\\x{2212}]","mode":"contains","input":"a-b","matches":false,"groups":[]}
+{"pattern":"^(a|b)$","mode":"contains","input":"a","matches":true,"groups":["a"],"note":"an anchored detect is a whole-value match"}
+{"pattern":"^(a|b)$","mode":"contains","input":"ab","matches":false,"groups":[]}
+{"pattern":"a(?=b)","refused":"lookaround, inline flags or a named group"}
+{"pattern":"(a)\\1","refused":"a backreference"}
+{"pattern":"a*?b","refused":"a lazy or possessive quantifier"}
+{"pattern":"\\p{L}","refused":"an escape that is not in the dialect"}
+{"pattern":"(?i)abc","refused":"lookaround, inline flags or a named group"}
+{"pattern":"a{2,}","refused":"a quantifier that is not {n} or {n,m}"}

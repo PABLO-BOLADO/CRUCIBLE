@@ -1,0 +1,61 @@
+{
+  "format": "crucible-upstream-lock",
+  "format_version": 1,
+  "set": "N_nhanes",
+  "description": "National Health and Nutrition Examination Survey (NHANES) 2017-2018 public-use data files, CDC National Center for Health Statistics. Work of the US federal government, in the public domain; the NCHS Data User Agreement applies by use. Fetched at generation time, used unmodified, never committed (docs/25 §5A.1, §9).",
+  "source": "https://wwwn.cdc.gov/nchs/nhanes/",
+  "data_user_agreement": "https://www.cdc.gov/nchs/policy/data-user-agreement.html",
+  "cycle": "2017-2018",
+  "base_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles",
+  "files": [
+    {
+      "name": "DEMO_J",
+      "dataset": "DM",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+      "bytes": 3412720,
+      "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+    },
+    {
+      "name": "BPX_J",
+      "dataset": "VS",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt",
+      "bytes": 1466000,
+      "sha256": "f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423"
+    },
+    {
+      "name": "BMX_J",
+      "dataset": "VS",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+      "bytes": 1466000,
+      "sha256": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a"
+    },
+    {
+      "name": "CBC_J",
+      "dataset": "LB",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/CBC_J.xpt",
+      "bytes": 1476320,
+      "sha256": "00f964098dc91272e415344554cbf1b627ecaeb2eda201518527446a7d81e742"
+    },
+    {
+      "name": "BIOPRO_J",
+      "dataset": "LB",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.xpt",
+      "bytes": 2106080,
+      "sha256": "5bcd5722c1892883b96a9d7fed0befadabacae313f800fadc0133cd5dd00c4c6"
+    },
+    {
+      "name": "RXQ_RX_J",
+      "dataset": "CM",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/RXQ_RX_J.xpt",
+      "bytes": 9627680,
+      "sha256": "6196e6753f9bf23b47456f4fcc2d32de05f89388b512594d02b0735949165545"
+    },
+    {
+      "name": "MCQ_J",
+      "dataset": "MH",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/MCQ_J.xpt",
+      "bytes": 5420800,
+      "sha256": "79c50c805a377fcd61d44fae8b86a16af0a5741f8b1aeebda918d7d743c68f98"
+    }
+  ]
+}

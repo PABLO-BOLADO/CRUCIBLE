@@ -1,0 +1,1548 @@
+{
+  "format": "crucible-cde-like",
+  "format_version": 1,
+  "study": {
+    "name": "IST-1",
+    "casebook_version": "1",
+    "label": "International Stroke Trial (IST-1): Vault EDC target design (test data on the public IST-1 dataset)"
+  },
+  "event_groups": [
+    {
+      "name": "RAND",
+      "label": "Randomisation",
+      "order": 1,
+      "repeating": false,
+      "events": [
+        {
+          "name": "RAND",
+          "label": "Randomisation",
+          "order": 1,
+          "has_date": false,
+          "window": null,
+          "forms": [
+            "DM",
+            "RAND",
+            "ALLOC"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D14",
+      "label": "Day 14 / discharge",
+      "order": 2,
+      "repeating": false,
+      "events": [
+        {
+          "name": "D14",
+          "label": "Day 14 / discharge",
+          "order": 1,
+          "has_date": false,
+          "window": null,
+          "forms": [
+            "TRT14",
+            "EVT14",
+            "DX14",
+            "DISCH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M6",
+      "label": "Six-month follow-up",
+      "order": 3,
+      "repeating": false,
+      "events": [
+        {
+          "name": "M6",
+          "label": "Six-month follow-up",
+          "order": 1,
+          "has_date": false,
+          "window": null,
+          "forms": [
+            "FU6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ANL",
+      "label": "Analysis variables",
+      "order": 4,
+      "repeating": false,
+      "events": [
+        {
+          "name": "ANL",
+          "label": "Analysis variables",
+          "order": 1,
+          "has_date": false,
+          "window": null,
+          "forms": [
+            "DERIV"
+          ]
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "name": "DM",
+      "label": "Demographics and site",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DM",
+          "label": "Demographics and site",
+          "repeating": false,
+          "items": [
+            {
+              "name": "HOSPNUM",
+              "label": "Hospital number (IST site)",
+              "type": "integer",
+              "length": 4,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "COUNTRY",
+              "label": "Country (abbreviated code)",
+              "type": "text",
+              "length": 10,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CNTRYNUM",
+              "label": "Country code",
+              "type": "integer",
+              "length": 3,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "SEX",
+              "label": "Sex",
+              "type": "codelist",
+              "codelist": "SEX",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "AGE",
+              "label": "Age in years",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_AGE",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RAND",
+      "label": "Randomisation: clinical data",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "RAND",
+          "label": "Randomisation: clinical data",
+          "repeating": false,
+          "items": [
+            {
+              "name": "RDELAY",
+              "label": "Delay between stroke and randomisation (hours)",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_HOURS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RCONSC",
+              "label": "Conscious state (F fully alert, D drowsy, U unconscious)",
+              "type": "codelist",
+              "codelist": "CONSC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RSLEEP",
+              "label": "Symptoms noted on waking",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RATRIAL",
+              "label": "Atrial fibrillation (not coded in the pilot phase)",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RCT",
+              "label": "CT before randomisation",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RVISINF",
+              "label": "Infarct visible on CT",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RHEP24",
+              "label": "Heparin within 24 hours before randomisation",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RASP3",
+              "label": "Aspirin within 3 days before randomisation",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RSBP",
+              "label": "Systolic blood pressure (mmHg)",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_BP",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF1",
+              "label": "Face deficit",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF2",
+              "label": "Arm/hand deficit",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF3",
+              "label": "Leg/foot deficit",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF4",
+              "label": "Dysphasia",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF5",
+              "label": "Hemianopia",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF6",
+              "label": "Visuospatial disorder",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF7",
+              "label": "Brainstem/cerebellar signs",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RDEF8",
+              "label": "Other deficit",
+              "type": "codelist",
+              "codelist": "YNC",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "STYPE",
+              "label": "Stroke subtype",
+              "type": "codelist",
+              "codelist": "STYPE",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ALLOC",
+      "label": "Randomisation: date and treatment allocation",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "ALLOC",
+          "label": "Randomisation: date and treatment allocation",
+          "repeating": false,
+          "items": [
+            {
+              "name": "RDATE",
+              "label": "Date of randomisation (year-month)",
+              "type": "date",
+              "allow_unknown": [
+                "day"
+              ],
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "HOURLOCAL",
+              "label": "Local time of randomisation, hours (99 = unknown)",
+              "type": "integer",
+              "length": 2,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "MINLOCAL",
+              "label": "Local time of randomisation, minutes (99 = unknown)",
+              "type": "integer",
+              "length": 2,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DAYLOCAL",
+              "label": "Estimated local day of the week",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RXASP",
+              "label": "Trial aspirin allocated",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "RXHEP",
+              "label": "Trial heparin allocated (N none, L low, M medium; H = M in the pilot)",
+              "type": "codelist",
+              "codelist": "RXHEP",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TRT14",
+      "label": "Day 14 / discharge: treatment in hospital",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "TRT14",
+          "label": "Day 14 / discharge: treatment in hospital",
+          "repeating": false,
+          "items": [
+            {
+              "name": "DASP14",
+              "label": "Aspirin given for 14 days or until death/discharge",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DASPLT",
+              "label": "Discharged on long-term aspirin",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DLH14",
+              "label": "Low-dose heparin given for 14 days or until death/discharge",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DMH14",
+              "label": "Medium-dose heparin given for 14 days or until death/discharge",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DHH14",
+              "label": "Medium-dose heparin (pilot coding; combine with DMH14)",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "ONDRUG",
+              "label": "Estimated days on trial treatment",
+              "type": "unit",
+              "length": 3,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSCH",
+              "label": "Non-trial subcutaneous heparin",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DIVH",
+              "label": "Non-trial intravenous heparin",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DAP",
+              "label": "Non-trial antiplatelet drug",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DOAC",
+              "label": "Other anticoagulants",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DGORM",
+              "label": "Glycerol or mannitol",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSTER",
+              "label": "Steroids",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DCAA",
+              "label": "Calcium antagonists",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DHAEMD",
+              "label": "Haemodilution",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DCAREND",
+              "label": "Carotid surgery",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DTHROMB",
+              "label": "Thrombolysis",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EVT14",
+      "label": "Day 14 / discharge: events within 14 days",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "EVT14",
+          "label": "Day 14 / discharge: events within 14 days",
+          "repeating": false,
+          "items": [
+            {
+              "name": "DMAJNCH",
+              "label": "Major non-cerebral haemorrhage",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DMAJNCHD",
+              "label": "Major non-cerebral haemorrhage - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DMAJNCHX",
+              "label": "Major non-cerebral haemorrhage - date (days elapsed from randomisation) - comment",
+              "type": "text",
+              "length": 100,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSIDE",
+              "label": "Other side effect",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSIDED",
+              "label": "Other side effect - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DSIDEX",
+              "label": "Other side effect - date (days elapsed from randomisation) - comment",
+              "type": "text",
+              "length": 100,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSISC",
+              "label": "Recurrent ischaemic stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSISCD",
+              "label": "Recurrent ischaemic stroke - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSH",
+              "label": "Recurrent haemorrhagic stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSHD",
+              "label": "Recurrent haemorrhagic stroke - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSUNK",
+              "label": "Recurrent stroke of unknown type",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DRSUNKD",
+              "label": "Recurrent stroke of unknown type - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DPE",
+              "label": "Pulmonary embolism",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DPED",
+              "label": "Pulmonary embolism - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DX14",
+      "label": "Day 14 / discharge: final diagnosis of the initial event",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DX14",
+          "label": "Day 14 / discharge: final diagnosis of the initial event",
+          "repeating": false,
+          "items": [
+            {
+              "name": "DDIAGISC",
+              "label": "Ischaemic stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDIAGHA",
+              "label": "Haemorrhagic stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDIAGUN",
+              "label": "Indeterminate stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DNOSTRK",
+              "label": "Not a stroke",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DNOSTRKX",
+              "label": "Not a stroke - comment",
+              "type": "text",
+              "length": 100,
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DISCH",
+      "label": "Day 14 / discharge: discharge status",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DISCH",
+          "label": "Day 14 / discharge: discharge status",
+          "repeating": false,
+          "items": [
+            {
+              "name": "DALIVE",
+              "label": "Discharged alive from hospital",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DALIVED",
+              "label": "Discharged alive from hospital - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DPLACE",
+              "label": "Discharge destination",
+              "type": "codelist",
+              "codelist": "PLACE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDEAD",
+              "label": "Dead on the discharge form (not necessarily within 14 days)",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDEADD",
+              "label": "Dead on the discharge form (not necessarily within 14 days) - date (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDEADC",
+              "label": "Cause of death",
+              "type": "codelist",
+              "codelist": "DCAUSE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DDEADX",
+              "label": "Comment on death",
+              "type": "text",
+              "length": 100,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FU1_RECD",
+              "label": "Date the discharge form was received (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FU1_COMP",
+              "label": "Date the discharge form was completed (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FU6",
+      "label": "Six-month follow-up",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "FU6",
+          "label": "Six-month follow-up",
+          "repeating": false,
+          "items": [
+            {
+              "name": "FDEAD",
+              "label": "Dead at six-month follow-up",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FLASTD",
+              "label": "Date of last contact (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FDEADD",
+              "label": "Date of death (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FDEADC",
+              "label": "Cause of death",
+              "type": "codelist",
+              "codelist": "DCAUSE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FDEADX",
+              "label": "Comment on death",
+              "type": "text",
+              "length": 100,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FRECOVER",
+              "label": "Fully recovered at six months",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FDENNIS",
+              "label": "Dependent at six months",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FPLACE",
+              "label": "Place of residence at six months",
+              "type": "codelist",
+              "codelist": "PLACE",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FAP",
+              "label": "On antiplatelet drugs",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FOAC",
+              "label": "On anticoagulants",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "FU2_DONE",
+              "label": "Date the six-month follow-up was done (days elapsed from randomisation)",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DERIV",
+      "label": "Derived and analysis-only variables",
+      "repeating": false,
+      "item_groups": [
+        {
+          "name": "DERIV",
+          "label": "Derived and analysis-only variables",
+          "repeating": false,
+          "items": [
+            {
+              "name": "NCCODE",
+              "label": "Coding of compliance (derived)",
+              "type": "text",
+              "length": 10,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMPLASP",
+              "label": "Compliant for aspirin (derived)",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "CMPLHEP",
+              "label": "Compliant for heparin (derived)",
+              "type": "codelist",
+              "codelist": "YN",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DIED",
+              "label": "Indicator of death (1 died, 0 did not); 'ID' in the IST dictionary",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "TD",
+              "label": "Time of death or censoring in days",
+              "type": "unit",
+              "length": 4,
+              "precision": 0,
+              "unit_codelist": "UNIT_DAYS",
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXPDD",
+              "label": "Predicted probability of death/dependence at six months",
+              "type": "float",
+              "length": 6,
+              "precision": 4,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXPD6",
+              "label": "Predicted probability of death at six months",
+              "type": "float",
+              "length": 6,
+              "precision": 4,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "EXPD14",
+              "label": "Predicted probability of death at 14 days",
+              "type": "float",
+              "length": 6,
+              "precision": 4,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "SET14D",
+              "label": "Known to be dead or alive at 14 days (1 yes, 0 no)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "ID14",
+              "label": "Indicator of death at 14 days",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "OCCODE",
+              "label": "Six-month outcome (1 dead, 2 dependent, 3 not recovered, 4 recovered, 0/8/9 missing)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD1",
+              "label": "Death from initial stroke (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD2",
+              "label": "Death from recurrent ischaemic/unknown stroke (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD3",
+              "label": "Death from recurrent haemorrhagic stroke (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD4",
+              "label": "Death from pneumonia (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD5",
+              "label": "Death from coronary heart disease (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD6",
+              "label": "Death from pulmonary embolism (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD7",
+              "label": "Death from other vascular or unknown cause (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DEAD8",
+              "label": "Death from non-vascular cause (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "H14",
+              "label": "Cerebral bleed / haemorrhagic stroke within 14 days (analysis definition)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "ISC14",
+              "label": "Ischaemic stroke within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "NK14",
+              "label": "Indeterminate stroke within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "STRK14",
+              "label": "Any stroke within 14 days (indicator); 'STR14' in the IST dictionary",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "HTI14",
+              "label": "Haemorrhagic transformation within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "PE14",
+              "label": "Pulmonary embolism within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "DVT14",
+              "label": "Deep vein thrombosis on the discharge form (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "TRAN14",
+              "label": "Major non-cerebral bleed within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            },
+            {
+              "name": "NCB14",
+              "label": "Any non-cerebral bleed within 14 days (indicator)",
+              "type": "integer",
+              "length": 1,
+              "required": false,
+              "derived_by": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "codelists": [
+    {
+      "name": "YN",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "Y",
+          "label": "Yes",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "N",
+          "label": "No",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "U",
+          "label": "Unknown",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "YNC",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "Y",
+          "label": "Yes",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "N",
+          "label": "No",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "C",
+          "label": "Cannot assess",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "SEX",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "M",
+          "label": "Male",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "F",
+          "label": "Female",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "CONSC",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "F",
+          "label": "Fully alert",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "D",
+          "label": "Drowsy",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "U",
+          "label": "Unconscious",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "STYPE",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "TACS",
+          "label": "Total anterior circulation syndrome",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "PACS",
+          "label": "Partial anterior circulation syndrome",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "POCS",
+          "label": "Posterior circulation syndrome",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "LACS",
+          "label": "Lacunar syndrome",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        },
+        {
+          "code": "OTH",
+          "label": "Other",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        }
+      ]
+    },
+    {
+      "name": "RXHEP",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "N",
+          "label": "None",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "L",
+          "label": "Low dose",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "M",
+          "label": "Medium dose",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "H",
+          "label": "Medium dose (pilot coding)",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "name": "PLACE",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "A",
+          "label": "Home",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "B",
+          "label": "Relatives' home",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "C",
+          "label": "Residential care",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "D",
+          "label": "Nursing home",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        },
+        {
+          "code": "E",
+          "label": "Other hospital department",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        },
+        {
+          "code": "U",
+          "label": "Unknown",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "DCAUSE",
+      "source": {
+        "kind": "study"
+      },
+      "entries": [
+        {
+          "code": "1",
+          "label": "Initial stroke",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 1
+        },
+        {
+          "code": "2",
+          "label": "Recurrent stroke (ischaemic or unknown)",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 2
+        },
+        {
+          "code": "3",
+          "label": "Recurrent stroke (haemorrhagic)",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 3
+        },
+        {
+          "code": "4",
+          "label": "Pneumonia",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 4
+        },
+        {
+          "code": "5",
+          "label": "Coronary heart disease",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 5
+        },
+        {
+          "code": "6",
+          "label": "Pulmonary embolism",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 6
+        },
+        {
+          "code": "7",
+          "label": "Other vascular or unknown",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 7
+        },
+        {
+          "code": "8",
+          "label": "Non-vascular",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 8
+        },
+        {
+          "code": "0",
+          "label": "Unknown",
+          "ct_submission_value": null,
+          "nci_code": null,
+          "order": 9
+        }
+      ]
+    }
+  ],
+  "unit_codelists": [
+    {
+      "name": "UNIT_AGE",
+      "units": [
+        {
+          "code": "YEARS",
+          "label": "years"
+        }
+      ],
+      "default": "YEARS"
+    },
+    {
+      "name": "UNIT_HOURS",
+      "units": [
+        {
+          "code": "HOURS",
+          "label": "hours"
+        }
+      ],
+      "default": "HOURS"
+    },
+    {
+      "name": "UNIT_BP",
+      "units": [
+        {
+          "code": "MMHG",
+          "label": "mmHg"
+        }
+      ],
+      "default": "MMHG"
+    },
+    {
+      "name": "UNIT_DAYS",
+      "units": [
+        {
+          "code": "DAYS",
+          "label": "days"
+        }
+      ],
+      "default": "DAYS"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "kind": "edit_check",
+      "target": {
+        "form": "RAND",
+        "item_group": "RAND",
+        "item": "RSBP"
+      },
+      "function": "range_by_unit",
+      "params": {
+        "item": "RSBP",
+        "ranges": {
+          "MMHG": [
+            "40",
+            "300"
+          ]
+        }
+      },
+      "message": "Systolic blood pressure outside the plausible range for its unit"
+    },
+    {
+      "id": "R02",
+      "kind": "edit_check",
+      "target": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "AGE"
+      },
+      "function": "range_by_unit",
+      "params": {
+        "item": "AGE",
+        "ranges": {
+          "YEARS": [
+            "0",
+            "120"
+          ]
+        }
+      },
+      "message": "Age outside the plausible range for its unit"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "crucible.design_change.v1",
+  "change_id": "DC-C-01",
+  "study": "XP-301",
+  "base_casebook_version": 1,
+  "source_dataset": "DM",
+  "items": [
+    {
+      "source": {
+        "dataset": "DM",
+        "column": "ETHOTH",
+        "item_oid": "ETHNIC_OTHER_TEXT"
+      },
+      "triage_class": "CLINICAL",
+      "triage_checks": {
+        "EMPTY": false,
+        "REDUNDANT": false,
+        "TECHNICAL": false
+      },
+      "observed": {
+        "non_empty": 214,
+        "distinct": 12,
+        "max_length": 24,
+        "closed_set": false,
+        "subjects": 214,
+        "sites": 46,
+        "rows_checked": 6000
+      },
+      "search_evidence": [
+        {
+          "item": "DM.ETHNIC",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "DM.RACE",
+          "rejected_because": "codelist"
+        },
+        {
+          "item": "MH.MHTERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "AE.AETERM",
+          "rejected_because": "form"
+        },
+        {
+          "item": "CM.CMTRT",
+          "rejected_because": "form"
+        }
+      ],
+      "proposal": {
+        "form": "DM",
+        "item_group": "DM",
+        "item": "ETHOTH",
+        "label": "Ethnicity, other, specify",
+        "type": "text",
+        "length": 24,
+        "precision": null,
+        "codelist": null,
+        "required": false
+      },
+      "new_codelist": null,
+      "review": {
+        "decision": "APPROVED",
+        "approver_role": "Supervisor",
+        "approver": "DOM\\asanz",
+        "proposer_role": "Operator",
+        "proposer": "DOM\\jbolado",
+        "external_signoff_role": "sponsor_data_owner",
+        "external_signoff": "DM-XP301-04-DC1"
+      }
+    }
+  ],
+  "new_forms": [],
+  "codelist_extensions": []
+}

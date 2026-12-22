@@ -1,0 +1,10 @@
+# Local-lab dates dd/mm/yyyy (P-017: ambiguous with mm/dd; resolved by the per-site policy, T3)
+id          = "date-dmy"
+version     = 1
+class       = "date"
+priority    = 200
+detect      = { kind = "regex", pattern = "^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/(\\d{4})$" }
+parse       = { kind = "date", order = "dmy" }
+ambiguity   = { conflicts_with = ["date-mdy"], on_conflict = "REPORT" }
+locale      = "en-GB"
+shape_total = false

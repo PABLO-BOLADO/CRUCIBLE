@@ -1,0 +1,8 @@
+id          = "text-trim"
+version     = 1
+class       = "text"
+priority    = 400
+# N_nhanes NN-05: whitespace around free text is reported and removed (a tab: XPT v5 cannot keep a trailing space).
+detect      = { kind = "regex", pattern = "^[\\s]+|[\\s]+$" }
+replace     = { with = "", report = "each" }
+shape_total = true

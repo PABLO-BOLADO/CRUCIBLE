@@ -1,0 +1,71 @@
+{
+  "set": "I_inform",
+  "synthetic": true,
+  "unverified_against_real_export": true,
+  "status_note": "Synthetic test set built from public documentation. No real Oracle InForm export was available; every element and file below is 'unverified against a real export' and must be checked against a customer export before a migration.",
+  "profile": "inform",
+  "elements": [
+    {
+      "element": "ODM / AdminData / ClinicalData / SubjectData / StudyEventData / FormData / ItemGroupData / ItemData",
+      "where": "source/odm.xml",
+      "description": "CDISC ODM 1.3.2 snapshot of the casebook data, the format Oracle InForm exports for CDISC ODM interchange.",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "AuditRecord / UserRef / LocationRef / DateTimeStamp / ReasonForChange",
+      "where": "source/odm.xml item data",
+      "description": "Standard ODM audit record of each ItemData transaction (synthetic history).",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export",
+      "spec": "CDISC ODM 1.3.2"
+    },
+    {
+      "element": "data/DM.csv, data/VS.csv, data/AE.csv",
+      "where": "source/data/*.csv",
+      "description": "InForm-style datasets: one comma-separated file per form, one row per form instance, structural keys followed by the item columns of the form.",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "dictionary.csv",
+      "where": "source/dictionary.csv",
+      "description": "The data dictionary of the export: one row per dataset variable with label, type, length, codelist and role.",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "codelists.csv",
+      "where": "source/codelists.csv",
+      "description": "The codelists referenced by dictionary.csv (codes and decodes).",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export"
+    },
+    {
+      "element": "package.json",
+      "where": "source/package.json",
+      "description": "CRUCIBLE's own package description (not an Oracle file): it names the profile, the files and the citations.",
+      "source": {
+        "title": "Oracle Health Sciences InForm — public documentation (Data Import and Export / Exporting Data / ODM and data dictionary)",
+        "url": "https://docs.oracle.com/en/industries/health-sciences/clinical-one/inform/"
+      },
+      "status": "unverified against a real export"
+    }
+  ]
+}

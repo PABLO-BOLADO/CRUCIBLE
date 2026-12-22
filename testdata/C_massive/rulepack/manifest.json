@@ -1,0 +1,58 @@
+{
+  "name": "xp301",
+  "version": 4,
+  "digest": "sha256",
+  "rules": [
+    {
+      "id": "sas_datetime_1960",
+      "file": "rules/005-sas-datetime-1960.toml",
+      "priority": 50,
+      "sha256": "00a7eceaa28448d65ada09c41ddd7752b75cc282e7d7d1bace2806d931ce7342"
+    },
+    {
+      "id": "ascii_hyphen",
+      "file": "rules/010-ascii-hyphen.toml",
+      "priority": 100,
+      "sha256": "fddf58f46d103799e2408e909f05acdb2323b00c920c55b740f28b6bf853a3fb"
+    },
+    {
+      "id": "date-iso",
+      "file": "rules/015-date-iso.toml",
+      "priority": 150,
+      "sha256": "8d2c385211c4230fe8b5231c0e0ea8d661d540f15211546afc639efed5dbb734"
+    },
+    {
+      "id": "date-dmon-y-un",
+      "file": "rules/020-date-dmon-y-un.toml",
+      "priority": 190,
+      "sha256": "93c94be6bad05104a75bdb00b76eb68d09b68bc8b3cf0a3b60d8d66314780311"
+    },
+    {
+      "id": "date-dmy",
+      "file": "rules/030-date-dmy.toml",
+      "priority": 200,
+      "sha256": "19d3d441457328f381d30967f1e83fa85a2c98fbcad7529409f56b1ee462f9f2"
+    },
+    {
+      "id": "date-mdy",
+      "file": "rules/031-date-mdy.toml",
+      "priority": 210,
+      "sha256": "64d56a69c3aefd97409e8035d6bdbd21be7d73ac672c7db814b025d0e196b0e8"
+    }
+  ],
+  "order": [
+    "sas_datetime_1960",
+    "ascii_hyphen",
+    "date-iso",
+    "date-dmon-y-un",
+    "date-dmy",
+    "date-mdy"
+  ],
+  "files": {
+    "enums.toml": "65bc8d0fa79134f784cab84b5cbc8f48ee43b604d48390ceb76663b5dd877dd4",
+    "ranges.toml": "32c6d9aea7a4dd177ac8fc1dc04abbefba5161b06d821c0d71669d16fe722932",
+    "sentinels.toml": "51ddb9965e167dd688a8192e9828d3534a25193e224ef96dd7950879006a72d1",
+    "units.toml": "df0ea36afb113f77988bf80fa8e43fa95b57b970a8818790391bb86fa1096adc"
+  },
+  "note": "C_massive rulepack (docs/25 §6.1) in the layout of docs/13 §2.2. Test data: not encrypted, carries no PHI (synthetic study)."
+}
