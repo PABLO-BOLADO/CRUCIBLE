@@ -1,0 +1,70 @@
+# cargo-deny policy for CRUCIBLE (docs/14 §9, docs/15 §2.2 step 2).
+#
+# The same rules are enforced by the in-house checker in `cargo xtask ci`
+# when the cargo-deny binary is not installed, so that the local CI never
+# silently skips the step (docs/15 §2.2).
+
+[graph]
+targets = [{ triple = "x86_64-pc-windows-msvc" }]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = []
+# Phase 0 has no dependency that may not be linked into the engine host.
+deny = [
+    { name = "openssl-sys" },
+    { name = "native-tls" },
+    { name = "reqwest" },
+    { name = "hyper" },
+    { name = "tokio" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.93
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",
+    # Two permissive licences that arrive through the cryptography stack and
+    # cannot be avoided without giving up BLAKE3 or Ed25519:
+    #   MIT-0        -> constant_time_eq (a dependency of blake3)
+    #   BSD-1-Clause -> fiat-crypto (a dependency of curve25519-dalek, which
+    #                   ed25519-dalek needs)
+    # Neither is a restricted licence: both grant use, modification and
+    # redistribution without attribution requirements beyond the notice.
+    "MIT-0",
+    "BSD-1-Clause",
+]
+# Public domain dedication used by some unicode crates.
+allow-osi-fsf-free = ["CC0-1.0"]
+
+# The workspace's own crates are `UNLICENSED` and never published
+# (Cargo.toml: publish = false), so there is nothing to check for them.
+[licenses.private]
+ignore = true
+
+[[licenses.clarify]]
+name = "ring"
+expression = "MIT AND ISC AND OpenSSL"
+license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = []

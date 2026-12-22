@@ -1,0 +1,93 @@
+# ---------------------------------------------------------------------------
+# CRUCIBLE — local Git (docs/14 §3, G4)
+#
+# Rule: no study data is ever committed. Test sets under testdata/ are
+# synthetic or open and contain no PHI (docs/14 §4.5, H-237), but their
+# generated data files are still not committed here: they are reproducible
+# from generator + seed (docs/25 §6-§7) and the owner maintains them
+# (Phase 0.5).
+# ---------------------------------------------------------------------------
+
+# Build output
+/target/
+**/target/
+*.pdb
+*.dll
+*.exe
+!crates/**/*.rs
+
+# Temporary files (docs/01 §6.2: no reader opens a *.tmp)
+*.tmp
+*.tmp.*
+/tmp/
+
+# ---------------------------------------------------------------------------
+# Data artifacts: never committed (docs/14 §3 G10, docs/14 §4.1)
+# ---------------------------------------------------------------------------
+*.parquet
+*.parquet.age
+*.age
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.jsonl
+*.jsonl.torn
+*.cov
+*.csv.lock
+
+# The canonical vectors are the exception: they are test vectors, not data.
+!tests/vectors/*.jsonl
+
+# ---------------------------------------------------------------------------
+# The data root must never appear inside the repository (docs/14 §4.1)
+# ---------------------------------------------------------------------------
+CRUCIBLE-data/
+**/CRUCIBLE-data/
+
+# ---------------------------------------------------------------------------
+# Test sets (docs/14 §4.5): generators, seeds, manifests and licences are
+# committable; generated data is not.
+# ---------------------------------------------------------------------------
+testdata/.venv/
+testdata/**/.venv/
+testdata/**/__pycache__/
+testdata/**/*.pyc
+testdata/**/work/
+testdata/**/source/
+testdata/**/upstream/
+testdata/**/inspect.db
+testdata/**/vault.db
+testdata/gen/ct/
+# R_rave and I_inform are small synthetic source-only sets: their source/ is
+# committed (docs/25 §5B, §5C, §6.1); the other sets keep source/ regenerated.
+!testdata/R_rave/source/
+!testdata/R_rave/source/**
+!testdata/I_inform/source/
+!testdata/I_inform/source/**
+testdata/**/*.xpt
+testdata/**/*.parquet
+testdata/**/*.age
+
+# ---------------------------------------------------------------------------
+# Vendored dependencies are committed on purpose (docs/14 §9: "vendor/ with
+# its own hash"); they are third-party sources, never study data.
+# ---------------------------------------------------------------------------
+!vendor/**
+
+# ---------------------------------------------------------------------------
+# Python bytecode: verifier-py and the test-data generators
+# ---------------------------------------------------------------------------
+**/__pycache__/
+*.pyc
+
+# Editors and OS noise
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# Deck generators and browser captures
+tools/presentations/node_modules/
+.playwright-mcp/

@@ -1,0 +1,108 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crucible-core",
+    "crates/crucible-ledger",
+    "crates/crucible-load",
+    "crates/crucible-pipeline",
+    "crates/crucible-engine",
+    "crates/crucible-cli",
+    "crates/crucible-broker",
+    "crates/xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "UNLICENSED"
+publish = false
+
+# ---------------------------------------------------------------------------
+# Dependency policy (docs/14 §10, docs/14 §9).
+#
+# Every dependency below is on the inventory of docs/14 §10 or is justified in
+# IMPLEMENTATION_NOTES.md. No crate in this workspace opens a socket, except
+# `crucible-broker` (the egress broker, outside the engine graph), with
+# `std::net` only.
+# ---------------------------------------------------------------------------
+[workspace.dependencies]
+blake3 = { version = "1", default-features = false, features = ["std"] }
+# Hash of the archive and of the canonical design the generator records
+# (docs/14 §10).
+sha2 = { version = "0.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
+unicode-normalization = "0.1"
+# Native engine of the regular-expression dialect of docs/21 §0.4.1 (the
+# transformer receives the translated pattern, never the rulepack's text).
+# docs/14 §10 lists no regex engine; see IMPLEMENTATION_NOTES.md D-65.
+regex = { version = "1", default-features = false, features = ["std", "perf"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "fast"] }
+# age/X25519 for the files with PHI (docs/14 section 4.2, section 10): one
+# stream per Parquet row group (H-200). No CLI, no i18n.
+# The `legacy` feature is what provides the X25519 recipient and identity the
+# documents name (docs/14 section 4.2); the crate marks them deprecated in
+# favour of its post-quantum recipients, which CRUCIBLE does not use.
+age = { version = "0.13", features = ["legacy"] }
+# Excel source, read-only; dates stay serial numbers (docs/02 section A.3.1
+# rule 4, docs/04 section 1.0.1). No writer: CRUCIBLE never writes a workbook.
+calamine = "0.40"
+# SQL over ODBC: SQL Server, Oracle, PostgreSQL, MySQL (docs/14 section 10,
+# docs/15 Phase 6). The transport belongs to the vendor driver; CRUCIBLE
+# itself still opens no socket (docs/14 section 6).
+# The default features add `prompt`, a GUI dialog for credentials that pulls
+# winit (and with it tokio, which deny.toml bans); CRUCIBLE takes its
+# credentials from the declaration, never from a dialog.
+odbc-api = { version = "30.1", default-features = false, features = ["odbc_version_3_80"] }
+toml = "1"
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+# Streaming XML reader for CDISC ODM 1.3.2 (docs/04 §1.8). docs/14 §10 lists
+# no XML parser; see IMPLEMENTATION_NOTES.md D-30.
+quick-xml = { version = "0.39", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Authentication_Identity",
+    "Win32_Security_Authorization",
+    "Win32_Security_Credentials",
+    "Win32_Security_Cryptography",
+    "Win32_Security_WinTrust",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_Rpc",
+    "Win32_System_Threading",
+] }
+
+# Path dependencies carry their version explicitly so that no requirement in
+# the graph is a wildcard (deny.toml: wildcards = "deny").
+crucible-core = { path = "crates/crucible-core", version = "0.1.0" }
+crucible-ledger = { path = "crates/crucible-ledger", version = "0.1.0" }
+crucible-load = { path = "crates/crucible-load", version = "0.1.0" }
+crucible-pipeline = { path = "crates/crucible-pipeline", version = "0.1.0" }
+crucible-engine = { path = "crates/crucible-engine", version = "0.1.0" }
+
+# ---------------------------------------------------------------------------
+# Profiles (docs/14 §9: debuginfo=0 in the hashed artifact, /Brepro).
+# `panic = "abort"` is required by docs/14 §5.1 for the shipped executables;
+# the dev profile keeps unwind so the panic-hook tests can observe a panic.
+# ---------------------------------------------------------------------------
+[profile.release]
+panic = "abort"
+debug = 0
+codegen-units = 1
+opt-level = 3
+overflow-checks = true
+debug-assertions = false
+incremental = false
+
+[profile.dev]
+panic = "unwind"
+debug-assertions = true
+overflow-checks = true

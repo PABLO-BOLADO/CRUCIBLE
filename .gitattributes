@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+# Sources and schemas: always LF, never CRLF on checkout.
+*.rs      text eol=lf
+*.toml    text eol=lf
+*.json    text eol=lf
+*.jsonl   text eol=lf
+*.md      text eol=lf
+*.sh      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+
+# Binary fixtures and data: never touched by the line-ending machinery.
+*.xpt     binary
+*.parquet binary
+*.age     binary
+*.db      binary
+*.png     binary
+*.pdf     binary

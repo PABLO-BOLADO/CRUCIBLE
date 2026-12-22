@@ -1,0 +1,3 @@
+cargo_lock_blake3 = 2ccc7a86433a2ca76da852f29b3acc63d7a606100c812d3ea7da218f637d8292
+rust_toolchain_blake3 = 677822122890a67e5df90a0a6dbeb67c9b7f1ffbd8fcd32a39a6a0a5b0c165e7
+rustc = rustc 1.99.1 (58cf8f9c3 2026-10-13)

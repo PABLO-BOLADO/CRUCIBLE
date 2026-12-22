@@ -1,0 +1,60 @@
+#!/bin/sh
+# CRUCIBLE anti-data hook for pushes (docs/14 §3, G10 and G12).
+#
+# G10: the same data, data-root and pattern rules as pre-commit, applied to
+#      every commit that would leave the machine.
+# G12: `cargo xtask ci` runs here and lets nothing out if it fails.
+#
+# With no remote configured (docs/14 §3 G2) the hook is still installed, so
+# that the day a remote is added the barriers are already in place.
+
+set -eu
+
+fail=0
+reject() {
+	printf 'crucible-hook: REJECT %s\n' "$1" >&2
+	fail=1
+}
+
+# --- G10 on the pushed commits ----------------------------------------------
+range=""
+if [ -n "${2:-}" ] && [ -n "${1:-}" ]; then
+	range="$1..$2"
+fi
+
+if [ -n "$range" ]; then
+	paths=$(git diff --name-only --diff-filter=ACMR "$range" || true)
+else
+	paths=$(git diff --name-only --diff-filter=ACMR HEAD || true)
+fi
+
+for path in $paths; do
+	case "$path" in
+	*.parquet | *.age | *.db | *.sqlite | *.sqlite3 | *.jsonl | *.cov)
+		case "$path" in
+		tests/vectors/*.jsonl) ;;
+		testdata/*) ;;
+		*) reject "$path: data artifact (docs/14 §3 G10)" ;;
+		esac
+		;;
+	esac
+	case "$path" in
+	CRUCIBLE-data/* | */CRUCIBLE-data/*)
+		reject "$path: path under the data root"
+		;;
+	esac
+done
+
+if [ "$fail" -ne 0 ]; then
+	printf 'crucible-hook: push refused by G10.\n' >&2
+	exit 1
+fi
+
+# --- G12: local CI ----------------------------------------------------------
+printf 'crucible-hook: running cargo xtask ci (docs/14 §3 G12)\n' >&2
+if ! cargo xtask ci; then
+	printf 'crucible-hook: push refused: cargo xtask ci failed.\n' >&2
+	exit 1
+fi
+
+exit 0

@@ -1,0 +1,52 @@
+# Signed compatibility statement (docs/14 §11, H-129).
+#
+# Which versions of each schema this engine reads and writes, and which engine
+# versions can read (not continue) the runs of others. It ships with each
+# release and is signed with the release manifest.
+
+schema = "crucible.compat.v1"
+engine_version = "0.1.0"
+
+# A run is pinned to one version: an engine of another version does not
+# continue it and exits with code 9 and ENGINE_VERSION_MISMATCH.
+run_pinned = true
+
+[reads]
+"crucible.event.v1" = ["1"]
+"crucible.preflight.v1" = ["1"]
+"crucible.audit_verification.v1" = ["1"]
+
+# Everything below is specified by docs/20 and lands with the phase that
+# produces it; the schema files are in schemas/ from Phase 0.
+"crucible.plan.v1" = ["1"]
+"crucible.tranche_manifest.v1" = ["1"]
+"crucible.block_manifest.v1" = ["1"]
+"crucible.run_manifest.v1" = ["1"]
+"crucible.rebaseline.v1" = ["1"]
+"crucible.amendment.v1" = ["1"]
+"crucible.close_act.v1" = ["1"]
+"crucible.cutover.v1" = ["1"]
+"crucible.override.v1" = ["1"]
+"crucible.intervention.v1" = ["1"]
+"crucible.report.v1" = ["1"]
+"crucible.dest_batch.v1" = ["1"]
+"crucible.dest_response.v1" = ["1"]
+"crucible.parquet_layout.v1" = ["1"]
+"crucible.loss_register.v1" = ["1"]
+"crucible.audit_archive.v1" = ["1"]
+"crucible.mapping_template.v1" = ["1"]
+"crucible.migrator_package.v1" = ["1"]
+"crucible.portfolio.v1" = ["1"]
+"crucible.cde.v1" = ["1"]
+"crucible.design_change.v1" = ["1"]
+"crucible.lineage.v1" = ["1"]
+
+[writes]
+"crucible.event.v1" = ["1"]
+"crucible.preflight.v1" = ["1"]
+"crucible.audit_verification.v1" = ["1"]
+
+[engines_that_can_read_our_runs]
+# Reading is not continuing: an engine of another version reads the artifacts
+# of a run and never writes into it (docs/14 §11).
+"0.1.0" = ["0.1.0"]

@@ -1,0 +1,16 @@
+# Pinned toolchain for CRUCIBLE (docs/14 §9).
+#
+# The target is x86_64-pc-windows-msvc: the GNU linker on Windows is
+# documented as non-deterministic (docs/14 §9).
+#
+# The channel is "stable" because pinning an exact version here would make
+# rustup download a second toolchain on a clean machine; the exact version
+# that the build was verified with is recorded in ci/toolchain.lock and
+# `cargo xtask ci` fails when the active rustc differs from it (docs/15 §2.2
+# step 7).
+
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc"]
