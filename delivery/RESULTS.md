@@ -620,18 +620,18 @@ version 8. Step roots: `3619e707…` (A_control), `b9a1685e…` (B_poor), `436e3
 
 ### 14.4 Release signed with a test certificate, IQ of the portable folder and the per-user MSI
 
-`delivery\release\make-release.ps1` was run on the clean tree of `326f8da3792a` (11:09:25–11:28:21,
-1,135 s, report `make-release-report.txt`, log `%TEMP%\p14-make-release.log`) with the WiX 5.0.2 MSI,
-a newly generated `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing` (thumbprint
+`delivery\release\make-release.ps1` was run on the clean tree of `3026a860ae23` (17:11:57–17:18:27,
+390 s, report `make-release-report.txt`, log `%TEMP%\p16-make-release.log`) with the WiX 5.0.2 MSI,
+the `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing` (thumbprint
 `A7A10EF6C07D90AE33511A38030171AF58B1D423`, self-signed, valid until 2027-12-22, private key in
 `C:\Users\josep\Projects\crucible-build\test-cert\`) and `-AllowUntrustedTestCertificate`.
-`make-release: PASS`; every step PASS:
+`make-release: PASS`; every step PASS, report commit clean (no `dirty` marker):
 
 | Artefact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `CRUCIBLE-portable-0.1.0.zip` | 46,958,853 | `df667486e25988c76b1cbc1972ca924f13646628f7fc130b96fe0d25c42ce196` |
-| `CRUCIBLE-0.1.0-x64.msi` | 36,470,784 | `30217c7a12eca5e33d3365d07bd72ade278678b6aefbe7141679816b86d8c26a` |
-| `SHA256SUMS.txt` (2 lines) | 183 | `09ddbdd0afd91faecf1358a1d968fef7a99205a6a7a509de9a5e604f348720c4` |
+| `CRUCIBLE-portable-0.1.0.zip` | 46,958,873 | `dbc97107e849a9b1a6691b6bd61f0dd69b30d8f5c15ce32edb4b7c5d8f7712a6` |
+| `CRUCIBLE-0.1.0-x64.msi` | 36,478,976 | `545936690e2de49971ec8f43cbd99af2f11ff02b3e7eea2db8e29de652728597` |
+| `SHA256SUMS.txt` (2 lines) | 183 | `042d48359eadb1243b0622e22335d58e5eabc36784b02fa46fd62195c18873ab` |
 
 | Step | Result | Key figure |
 | --- | --- | --- |
@@ -639,7 +639,7 @@ a newly generated `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing`
 | (e1) executables signed before packaging | PASS | `sign-test.ps1`: the three binaries carry a signature made by `A7A10EF6C07D90AE33511A38030171AF58B1D423`; chain not trusted on this machine |
 | (b) portable folder and ZIP | PASS | 753 files inside the ZIP (754 with the inner `SHA256SUMS.txt`) |
 | (c) `verify-release.ps1` (no MSI yet) | PASS | 9 checks: outer/inner sums, layout, data_root marker, leak scan (108 text files, clean), no secret file |
-| (d) per-user MSI | PASS | 754 files in 42 folders (36,467,672 bytes before signing) |
+| (d) per-user MSI | PASS | 754 files in 42 folders (36,475,864 bytes before signing) |
 | (e2) MSI signed | PASS | `sign-test.ps1` on `CRUCIBLE-0.1.0-x64.msi`; its line in `SHA256SUMS.txt` refreshed; `verify-release.ps1` again 10 checks |
 | (f) and (g) notes copy and final report | PASS | hashes filled, `make-release-report.txt` |
 
@@ -648,18 +648,19 @@ IQ, run with `delivery\validation\iq_verify.ps1` on the signed artefacts (`-Allo
 
 | Run | Time | Result |
 | --- | --- | --- |
-| `-Layout portable -Root C:\Users\josep\Projects\crucible-release-out\CRUCIBLE-portable` | 11:30:10 | **11 passed, 0 failed, 1 information** (the `msi_checks` line does not apply to the portable layout): sums, layout, data_root marker, the three `signature:` checks, no service, firewall rule, HKLM key or HKLM uninstall entry; report `iq-report-portable.txt` |
-| `-Layout msi` after installing `CRUCIBLE-0.1.0-x64.msi` (per-user, no administrator; `msiexec /i ... /qn`, exit 0, product code `{C88C6038-FA6D-4EDF-AFFF-8CD4CBFAF601}`) | 11:30:25 | **17 passed, 0 failed**: the 11 above plus `msi:per_user_context`, `msi:arp_entry`, `msi:arp_version`, `msi:hkcu_registry`, `msi:start_menu_shortcut`, `msi:shortcut_target`; report `iq-report-msi-signed.txt` |
-| first start of the installed `crucible-engine.exe` | 11:30:29 | `--version` printed `crucible-engine 0.1.0`; the run created `%LOCALAPPDATA%\CRUCIBLE\data`: `config\roles.toml`, `keys\` (project key, signing key, idempotency key), `state\host.db`, `projects\prj_demo\project.json` and its audit chain, `logs\app\engine.log` (`HOST_STARTED`, `ARTIFACT_WRITTEN projects/prj_demo/project.json`) |
-| `-Layout msi -Mode after-uninstall` after uninstalling (`msiexec /x {C88C6038-…} /qn`, exit 0, 11:30:46) | 11:30:51 | **11 passed, 0 failed**: product gone from `%LOCALAPPDATA%\Programs\CRUCIBLE` and the Start Menu, no service, firewall rule, HKLM key or HKLM uninstall entry; `%LOCALAPPDATA%\CRUCIBLE\data` preserved; report `iq-report-msi-uninstall-signed.txt` |
+| `-Layout portable -Root C:\Users\josep\Projects\crucible-release-out\CRUCIBLE-portable` | 17:18:45 | **11 passed, 0 failed, 1 information** (the `msi_checks` line does not apply to the portable layout): sums, layout, data_root marker, the three `signature:` checks, no service, firewall rule, HKLM key or HKLM uninstall entry; report `iq-report-portable.txt` |
+| `-Layout msi` after installing `CRUCIBLE-0.1.0-x64.msi` (per-user, no administrator; `msiexec /i ... /qn`, exit 0, product code `{C84C2209-8ECD-4F5C-B294-6851F8C63D15}`) | 17:18:58 | **17 passed, 0 failed**: the 11 above plus `msi:per_user_context`, `msi:arp_entry`, `msi:arp_version`, `msi:hkcu_registry`, `msi:start_menu_shortcut`, `msi:shortcut_target`; report `iq-report-msi-signed.txt` |
+| first start of the installed `crucible-engine.exe` | 17:19:05 | `--version` printed `crucible-engine 0.1.0`; the run created `%LOCALAPPDATA%\CRUCIBLE\data`: `config\roles.toml`, `keys\` (project key, signing key, idempotency key), `state\host.db`, `projects\prj_demo\project.json` and its audit chain, `logs\app\engine.log` (`HOST_STARTED`, `ARTIFACT_WRITTEN projects/prj_demo/project.json`) |
+| `-Layout msi -Mode after-uninstall` after uninstalling (`msiexec /x {C84C2209-…} /qn`, exit 0, 17:19:18) | 17:19:19 | **11 passed, 0 failed**: product gone from `%LOCALAPPDATA%\Programs\CRUCIBLE` and the Start Menu, no service, firewall rule, HKLM key or HKLM uninstall entry; `%LOCALAPPDATA%\CRUCIBLE\data` preserved; report `iq-report-msi-uninstall-signed.txt` |
 
 The temporary test-signing certificate and the private key stay in
 `C:\Users\josep\Projects\crucible-build\test-cert\`; nothing was imported into the Windows
 certificate stores. Not run: the Windows Sandbox clean-room install/uninstall (Windows Sandbox is
 not available on this machine) and any check of the signature as a trusted chain (the certificate is
-self-signed). The earlier releases were archived in
-`C:\Users\josep\Projects\crucible-release-out-20261218` (unsigned) and
-`C:\Users\josep\Projects\crucible-release-out-20261221` (signed on `9d53bed`).
+self-signed). Earlier releases of the day were archived in
+`C:\Users\josep\Projects\crucible-release-out-20261222-326f8da` and
+`C:\Users\josep\Projects\crucible-release-out-20261222-8c38b61` (superseded), and the releases of
+2026-12-21 and 2026-12-18 in `crucible-release-out-20261221` and `crucible-release-out-20261218`.
 
 ### 14.5 OQ and PQ executed records, 2026-12-22
 
