@@ -1,0 +1,4511 @@
+{
+  "steps": [
+    {
+      "stage": "CREATED",
+      "ui_step_number": 1,
+      "ui_title": "Read the legacy study",
+      "ui_guided_text": "A frozen, hashed copy of the legacy study is taken. Everything after this step is checked against that copy, cell by cell.",
+      "ui_button": "Start a run",
+      "method": "run.create",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gates": [
+        "GATE 1"
+      ],
+      "what_it_proves": "A frozen, hashed copy of the legacy study is taken, and everything after this step is checked against that copy, cell by cell (the legacy study is read once and indexed cell by cell in GATE 1).",
+      "source": "ui/crucible-ui/ui/js/journey.js:10-16; docs/04-gate-protocol.md §GATE 1"
+    },
+    {
+      "stage": "PLANNED",
+      "ui_step_number": 2,
+      "ui_title": "Propose the mapping",
+      "ui_guided_text": "The engine proposes where every legacy column goes in the target study design, and which ones need a person to look at them.",
+      "ui_button": "Propose the plan",
+      "method": "gate.plan",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gates": [
+        "GATE 2"
+      ],
+      "what_it_proves": "The engine proposes where every legacy column goes in the target study design and which mappings need human review, producing a mapping plan with a hash.",
+      "source": "ui/crucible-ui/ui/js/journey.js:17-23; docs/04-gate-protocol.md §GATE 2"
+    },
+    {
+      "stage": "SIGNED_OFF_1",
+      "ui_step_number": 3,
+      "ui_title": "Approve the mapping",
+      "ui_guided_text": "A supervisor reviews and acknowledges the required evidence (the date columns and the required items), reads the plan and signs it. The signature is over the plan's hash: if the plan changes by one character, the signature and its acknowledgements no longer apply.",
+      "ui_button": "Sign the plan",
+      "method": "gate.signoff1",
+      "capability": "APPROVE_GATE2",
+      "roles": [
+        "Supervisor"
+      ],
+      "gates": [
+        "Sign-off 1"
+      ],
+      "what_it_proves": "A supervisor approves the mapping plan by signing its hash, so the signature covers exactly that version of the plan.",
+      "source": "ui/crucible-ui/ui/js/journey.js:24-30; docs/04-gate-protocol.md §GATE 2 §2.16"
+    },
+    {
+      "stage": "TRANSFORMED",
+      "ui_step_number": 4,
+      "ui_title": "Transform and audit twice",
+      "ui_guided_text": "The data is transformed following the signed plan. Two auditors, written independently and in different languages, each recompute the result. They must agree.",
+      "ui_button": "Transform",
+      "method": "gate.transform",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gates": [
+        "GATE 3",
+        "GATE 3.2"
+      ],
+      "what_it_proves": "The data is transformed following the signed plan, and two independently written auditors in different languages each recompute the result and must agree.",
+      "source": "ui/crucible-ui/ui/js/journey.js:31-37; docs/04-gate-protocol.md §GATE 3, §GATE 3.2"
+    },
+    {
+      "stage": "CHECKED",
+      "ui_step_number": 5,
+      "ui_title": "Check against the target design",
+      "ui_guided_text": "Every transformed value is checked against the rules of the target study design, and the load package is built for the simulated vault (vaultsim).",
+      "ui_button": "Run the checks",
+      "method": "gate.check",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gates": [
+        "GATE 4"
+      ],
+      "what_it_proves": "Every transformed value is checked against the rules of the target study design and the load package is built for the simulated vault (vaultsim), with final reconciliation against the contract.",
+      "source": "ui/crucible-ui/ui/js/journey.js:38-44; docs/04-gate-protocol.md §GATE 4"
+    },
+    {
+      "stage": "REHEARSED",
+      "ui_step_number": 6,
+      "ui_title": "Rehearse in the test environment",
+      "ui_guided_text": "The package is written to a test copy of the simulated vault (vaultsim) and read back. What comes back must equal what was sent.",
+      "ui_button": "Rehearse",
+      "method": "gate.rehearse",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gates": [
+        "GATE 4.5"
+      ],
+      "what_it_proves": "The package is written to a test copy of the simulated vault (vaultsim), read back and compared with what was sent; what comes back must equal what was sent.",
+      "source": "ui/crucible-ui/ui/js/journey.js:45-51; docs/04-gate-protocol.md §GATE 4.5"
+    },
+    {
+      "stage": "SIGNED_OFF_2",
+      "ui_step_number": 7,
+      "ui_title": "Approve the load",
+      "ui_guided_text": "The release owner reads the evidence of the rehearsal and signs it. Nothing is written to the simulated vault (vaultsim) without this signature.",
+      "ui_button": "Sign the evidence",
+      "method": "gate.signoff2",
+      "capability": "APPROVE_GATE4",
+      "roles": [
+        "Release"
+      ],
+      "gates": [
+        "Sign-off 2"
+      ],
+      "what_it_proves": "The release owner approves the load on the evidence of GATE 4 and the rehearsal; nothing is written to the simulated vault (vaultsim) without this signature.",
+      "source": "ui/crucible-ui/ui/js/journey.js:52-58; docs/04-gate-protocol.md §GATE 4.5, §4.5.1"
+    },
+    {
+      "stage": "CUTOVER",
+      "ui_step_number": 8,
+      "ui_title": "Record the go / no-go",
+      "ui_guided_text": "The cutover record is written: who froze the source, the load window, the rollback criteria and the go decision.",
+      "ui_button": "Record the decision",
+      "method": "gate.cutover",
+      "capability": "APPROVE_CUTOVER",
+      "roles": [
+        "Release"
+      ],
+      "gates": [
+        "Cutover"
+      ],
+      "what_it_proves": "The cutover record is written: who froze the source, the load window, the rollback criteria and the go decision (a load into the simulated vault (vaultsim) does not start without a GO decision for this run).",
+      "source": "ui/crucible-ui/ui/js/journey.js:59-65; docs/04-gate-protocol.md §GATE 5; README.md 'The nine gates'"
+    },
+    {
+      "stage": "LOADED",
+      "ui_step_number": 9,
+      "ui_title": "Write the load package",
+      "ui_guided_text": "The load package is written for the simulated vault (vaultsim). It is the same content that was rehearsed.",
+      "ui_button": "Write the package",
+      "method": "gate.load",
+      "capability": "LOAD",
+      "roles": [
+        "Release"
+      ],
+      "gates": [
+        "GATE 5"
+      ],
+      "what_it_proves": "The load package is written for the simulated vault (vaultsim); it is the same content that was rehearsed, and GATE 5 starts only when B is complete, sign-off 2 is signed and the go/no-go decision is recorded.",
+      "source": "ui/crucible-ui/ui/js/journey.js:66-72; docs/04-gate-protocol.md §GATE 5"
+    },
+    {
+      "stage": "VERIFIED",
+      "ui_step_number": 10,
+      "ui_title": "Write to and read back the simulated vault (vaultsim)",
+      "ui_guided_text": "The load package is written to the simulated vault (vaultsim) and read back. What comes back (V) is compared with the transformed data (B). Every cell is either equal, changed by a signed rule, or listed in the loss register with its reason.",
+      "ui_button": "Verify",
+      "method": "gate.verify",
+      "capability": "AUDIT_VERIFY + LOAD",
+      "roles": [
+        "Release"
+      ],
+      "gates": [
+        "GATE 5.5"
+      ],
+      "what_it_proves": "The load package is written to the simulated vault (vaultsim) and read back; what comes back (V) is compared with the transformed data (B), value by value, and every cell is either equal, changed by a signed rule, or listed in the loss register with its reason.",
+      "source": "ui/crucible-ui/ui/js/journey.js:73-79; docs/04-gate-protocol.md §GATE 5.5"
+    },
+    {
+      "stage": "REPORTED",
+      "ui_step_number": 11,
+      "ui_title": "Sign the final report",
+      "ui_guided_text": "The report gathers the figures and hashes of every step, so a reviewer can recompute them.",
+      "ui_button": "Write the report",
+      "method": "gate.report",
+      "capability": "REPORT",
+      "roles": [
+        "Operator",
+        "Supervisor",
+        "Auditor",
+        "Release"
+      ],
+      "gates": [
+        "Report"
+      ],
+      "what_it_proves": "The signed report gathers the figures and hashes of every step, so a reviewer can recompute them.",
+      "source": "ui/crucible-ui/ui/js/journey.js:80-86; docs/04-gate-protocol.md §4.7"
+    },
+    {
+      "stage": "CLOSED",
+      "ui_step_number": 12,
+      "ui_title": "Close the run",
+      "ui_guided_text": "The run is closed. The project's close act then names every run, the loss register and the archive, and needs two signatures.",
+      "ui_button": "Close the run",
+      "method": "gate.close",
+      "capability": "APPROVE_CLOSE",
+      "roles": [
+        "Supervisor",
+        "Release"
+      ],
+      "gates": [
+        "Close"
+      ],
+      "what_it_proves": "The run is closed; the project's close act then names every run, the loss register and the archive, and is signed by a Supervisor and a Release (docs/04 §9.2; docs/22 §6.1).",
+      "source": "ui/crucible-ui/ui/js/journey.js:87-93; docs/04-gate-protocol.md §9.2"
+    }
+  ],
+  "setup_acts": [
+    {
+      "key": "register",
+      "ui_title": "Register the study",
+      "ui_text": "Answer where the legacy study is, which mapping applies and which target it goes to; every file is picked from this computer. The engine checks each answer, writes the study's configuration file and registers the study. Nothing is read from the legacy study yet.",
+      "ui_button": "Register the study",
+      "method": "project.create",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gate": "Project",
+      "source": "ui/crucible-ui/ui/js/setup.js:19-24; ui/crucible-ui/ui/js/wizard.js; crates/crucible-engine/src/study_draft.rs"
+    },
+    {
+      "key": "freeze",
+      "ui_title": "Take the frozen copy of the legacy study",
+      "ui_text": "The workstation is checked first; if a blocking precondition fails, nothing is read. Then the legacy study is read once, fingerprinted and indexed cell by cell. The legacy system is only read, never written.",
+      "ui_button": "Take the frozen copy",
+      "method": "extract.start",
+      "capability": "EXTRACT",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gate": "GATE 0 · GATE 1",
+      "source": "ui/crucible-ui/ui/js/setup.js:23-27; crates/crucible-engine/src/host.rs:1636-1639"
+    },
+    {
+      "key": "run",
+      "ui_title": "Start a run",
+      "ui_text": "A run is one attempt to migrate the study from one frozen copy. Every later step, signature and figure belongs to this run.",
+      "ui_button": "Start a run",
+      "method": "run.create",
+      "capability": "RUN",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gate": "Run",
+      "source": "ui/crucible-ui/ui/js/setup.js:28-32; crates/crucible-engine/src/host.rs:1800-1803"
+    },
+    {
+      "key": "contract",
+      "ui_title": "Freeze the target's design for this run",
+      "ui_text": "The design of the target (its forms, items, codelists and casebook version) is read and frozen for this run, for production and for test. If the target's design changes afterwards, the run stops before it loads instead of writing into a design it was not planned against.",
+      "ui_button": "Freeze the design",
+      "method": "contract.snapshot",
+      "capability": "EXTRACT",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gate": "GATE 0 #6",
+      "source": "ui/crucible-ui/ui/js/setup.js:35-40; crates/crucible-engine/src/host.rs (contract_snapshot)"
+    },
+    {
+      "key": "sites",
+      "ui_title": "Register the sites in the target",
+      "ui_text": "The sites named by the study's configuration are made known to the target. Sites that are already there are left as they are, so this act can be repeated safely.",
+      "ui_button": "Register the sites",
+      "method": "site.register",
+      "capability": "CONFIG_CHANGE",
+      "roles": [
+        "Operator",
+        "Supervisor"
+      ],
+      "gate": "Target",
+      "source": "ui/crucible-ui/ui/js/setup.js:41-45; crates/crucible-engine/src/host.rs (site_register)"
+    }
+  ],
+  "close_acts": [
+    {
+      "key": "signoff.attach",
+      "ui_title": "Attach an external sign-off (for example the sponsor's QA)",
+      "ui_text": "The engine host reads the signed document from the path you give, computes its BLAKE3 fingerprint itself and keeps a copy with the sign-off. The close act will name the document by that fingerprint.",
+      "ui_button": "Attach the sign-off",
+      "confirm_title": "Attach this sign-off?",
+      "method": "signoff.attach",
+      "capability": "ATTACH_SIGNOFF",
+      "roles": [
+        "Supervisor",
+        "Release"
+      ],
+      "source": "ui/crucible-ui/ui/js/views.js:479-538; crates/crucible-engine/src/host.rs:1250-1254"
+    },
+    {
+      "key": "project.close (first signature)",
+      "ui_title": "The close act is signed twice",
+      "ui_text": "A Supervisor and a Release owner each sign the same act. The first signature builds the act; the second closes the project. A closed act is never changed: a later correction reopens the project and signs a new act that names the old one.",
+      "ui_button": "Sign the close act (1 of 2)",
+      "confirm_title": "Sign the close act?",
+      "confirm_text": "The engine builds the close act from the last closed run and signs it under your role. The project stays open until the other role signs the same act.",
+      "method": "project.close",
+      "capability": "APPROVE_CLOSE",
+      "roles": [
+        "Supervisor",
+        "Release"
+      ],
+      "two_signature_rule": "Two signatures (docs/22 §6.1): the first project.close call builds the close act, writes it and signs it (CLOSE_ACT_SIGNED); the second reviews the same act — the same hash — and signs it, and only then is PROJECT_CLOSED emitted and the project moved to CLOSED. One signature is a Supervisor's and the other a Release's; closing_role picks Supervisor when the identity holds both roles, and the second signature must be the other role. The two signatures must come from two different identities: the same account on both is refused with SAME_ACTOR_BOTH_APPROVALS (only the explicit test switch `allow_single_identity_close_for_tests` lets one account sign both and records SAME_ACTOR_BOTH_APPROVALS). Between the two signatures the act on disk is verified against the hash that was signed: an act that changed is refused, never re-signed. A CLOSED project takes no second act (reopen first); the act is refused while a run is ACTIVE or when no run is CLOSED; the loss register and audit archive are written before the act.",
+      "source": "ui/crucible-ui/ui/js/views.js:503-538; crates/crucible-engine/src/host.rs:791-1090"
+    },
+    {
+      "key": "project.close (second signature)",
+      "ui_title": "The act waits for its second signature",
+      "ui_text": "A Supervisor and a Release owner each sign the same act. The first signature builds the act; the second closes the project. A closed act is never changed: a later correction reopens the project and signs a new act that names the old one.",
+      "ui_button": "Add the second signature",
+      "confirm_title": "Add the second signature?",
+      "confirm_text": "You sign the act <act_hash> that <first signer> signed as <role>. The act is not rebuilt: you sign the same bytes. The project is then closed.",
+      "method": "project.close",
+      "capability": "APPROVE_CLOSE",
+      "roles": [
+        "Supervisor",
+        "Release"
+      ],
+      "two_signature_rule": "Two signatures (docs/22 §6.1): the first project.close call builds the close act, writes it and signs it (CLOSE_ACT_SIGNED); the second reviews the same act — the same hash — and signs it, and only then is PROJECT_CLOSED emitted and the project moved to CLOSED. One signature is a Supervisor's and the other a Release's; closing_role picks Supervisor when the identity holds both roles, and the second signature must be the other role. The two signatures must come from two different identities: the same account on both is refused with SAME_ACTOR_BOTH_APPROVALS (only the explicit test switch `allow_single_identity_close_for_tests` lets one account sign both and records SAME_ACTOR_BOTH_APPROVALS). Between the two signatures the act on disk is verified against the hash that was signed: an act that changed is refused, never re-signed. A CLOSED project takes no second act (reopen first); the act is refused while a run is ACTIVE or when no run is CLOSED; the loss register and audit archive are written before the act.",
+      "source": "ui/crucible-ui/ui/js/views.js:505-518; crates/crucible-engine/src/host.rs:993-1090"
+    }
+  ],
+  "decisions": [
+    {
+      "kind": "row",
+      "ui_title": "One row",
+      "ui_text": "Correct, skip, quarantine or release one row of the legacy study. The row is named by its dataset and its row number in the legacy file.",
+      "form": "form of its own",
+      "method": "row.decide",
+      "capability": "INTERVENE",
+      "roles": [
+        "Supervisor"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:18-30,82-138; crates/crucible-engine/src/host.rs:358-365"
+    },
+    {
+      "kind": "dno",
+      "ui_title": "A visit that did not occur",
+      "ui_text": "A scheduled visit with no data is recorded as 'did not occur', with its reason, so that the target shows it as such instead of leaving it open.",
+      "form": "JSON document starting from an example",
+      "method": "plan.declare",
+      "capability": "DECIDE",
+      "roles": [
+        "Supervisor"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:31-35; crates/crucible-engine/src/host.rs:285-302"
+    },
+    {
+      "kind": "column",
+      "ui_title": "A column that is not carried",
+      "ui_text": "A legacy column with no place in the target design: what is decided for it, and what happens to its content.",
+      "form": "JSON document starting from an example",
+      "method": "column.decide",
+      "capability": "DECIDE",
+      "roles": [
+        "Supervisor"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:36-40; crates/crucible-engine/src/host.rs:378-389"
+    },
+    {
+      "kind": "policy",
+      "ui_title": "A policy for a column or a site",
+      "ui_text": "A rule set once for a whole column or site, for example how the dates of one site are read. A policy with the same id replaces the earlier one.",
+      "form": "JSON document starting from an example",
+      "method": "policy.decide",
+      "capability": "DECIDE",
+      "roles": [
+        "Supervisor"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:41-45; crates/crucible-engine/src/host.rs:322-329"
+    },
+    {
+      "kind": "amendment",
+      "ui_title": "A pattern accepted as a group",
+      "ui_text": "A group of cells the engine flagged with the same pattern, accepted or corrected together.",
+      "form": "JSON document starting from an example",
+      "method": "amendment.apply",
+      "capability": "DECIDE",
+      "roles": [
+        "Supervisor"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:46-50; crates/crucible-engine/src/host.rs:340-347"
+    },
+    {
+      "kind": "sponsor",
+      "ui_title": "A decision of the sponsor",
+      "ui_text": "An external, signed decision of the sponsor's data owner, for example not to carry a column. It is recorded by its reference.",
+      "form": "JSON document starting from an example",
+      "method": "sponsor.signoff",
+      "capability": "ATTACH_SIGNOFF",
+      "roles": [
+        "Supervisor",
+        "Release"
+      ],
+      "source": "ui/crucible-ui/ui/js/decide.js:51-55; crates/crucible-engine/src/host.rs:403-410"
+    }
+  ],
+  "screens": [
+    {
+      "route": "#/",
+      "sidebar": "All studies",
+      "page_title": "Portfolio",
+      "description": "The portfolio board (Kanban): one column per run stage (CREATED to CLOSED) plus ENDED for abandoned or superseded runs, and a card per study/run with its state, last act, blockers and pending decisions; search, filters and the Board/List toggle. Built from project.list, run.list, run.state, audit.events and decisions.list; abandoned and superseded runs get their own ENDED column. When the host reports no studies yet, a welcome screen offers Open the demo study (prj_demo) and New study.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:226,292; ui/crucible-ui/ui/js/views.js:57-93; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/new",
+      "sidebar": "New study",
+      "page_title": "New study",
+      "description": "The five acts that make a study ready to migrate: register the study from the answers of the new-study wizard (where the legacy export is, its profile, the mapping template, the rulepack, the target design, the sites and the target database; every file is picked with the in-app file browser, each answer is checked by project.draft and the study's configuration file is written; a hand-written configuration file is still accepted), take the frozen copy after GATE 0, start a run, freeze the target's design for the run (contract.snapshot) and register the sites in the target.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:227,284-287; ui/crucible-ui/ui/js/setup.js; ui/crucible-ui/ui/js/wizard.js"
+    },
+    {
+      "route": "#/new/:pid",
+      "sidebar": "Set-up",
+      "page_title": "Set up <pid>",
+      "description": "The same five set-up acts read back from the host for one study, showing what is done and what is next.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:228-230,284-287; ui/crucible-ui/ui/js/setup.js:1-11,78-95,262-265"
+    },
+    {
+      "route": "#/help",
+      "sidebar": "How it works",
+      "page_title": "How a migration works",
+      "description": "The twelve steps, who does each, the words used on the screens, and the two ways of reading.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:227,291; ui/crucible-ui/ui/js/app.js:176-204"
+    },
+    {
+      "route": "#/p/:pid (no run yet)",
+      "sidebar": "Set-up",
+      "page_title": "Set up <pid>",
+      "description": "A study that has no run yet opens the Set-up screen for that study.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:270-277; ui/crucible-ui/ui/js/setup.js:78-266"
+    },
+    {
+      "route": "#/p/:pid and #/p/:pid/:rid",
+      "sidebar": "Overview",
+      "page_title": "<pid> (Overview)",
+      "description": "What to do now, where the run stands across the twelve steps, the required evidence card before sign-off 1 (one acknowledgement per date column and required item), the result at a glance, and what happened at each step and by whom.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:208-211,270-283; ui/crucible-ui/ui/js/views.js:137-181; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/step/:i",
+      "sidebar": "Steps (each item is the step's own title)",
+      "page_title": "step.title",
+      "description": "What the step is for, its key figures, what was recorded, and — folded — every figure, digest and evidence file of the step.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:237-242,279-282; ui/crucible-ui/ui/js/views.js:183-224; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/plan",
+      "sidebar": "Mapping plan",
+      "page_title": "Mapping plan",
+      "description": "Where every legacy column goes in the target design, what each mapping may lose, and which mappings were flagged for a person; the Design changes card approves a change document over its fingerprint before applying it; Technical mode adds the operations, scores, margins and evidence digests.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:209,243-244; ui/crucible-ui/ui/js/views.js:231-273; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/decisions",
+      "sidebar": "Decisions",
+      "page_title": "Decisions",
+      "description": "Everything a person decided (policies, accepted patterns, column, row and sponsor decisions, visits declared as not occurred, load dependencies) plus the Record a decision panel on an active run.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:209,243-244; ui/crucible-ui/ui/js/views.js:277-327; ui/crucible-ui/ui/js/decide.js:178-191"
+    },
+    {
+      "route": "#/p/:pid/:rid/signoffs",
+      "sidebar": "Sign-offs and cutover",
+      "page_title": "Sign-offs and cutover",
+      "description": "Who signed the plan and the load, over which hashes; the cutover record with its checklist; external sign-offs by their document hash.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:210,243-244; ui/crucible-ui/ui/js/views.js:331-359; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/outcome",
+      "sidebar": "Outcome",
+      "page_title": "Outcome",
+      "description": "The readback from the simulated vault (vaultsim) and the rehearsal, cell by cell, and the final state of every legacy row per source-to-target pair.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:210,243-244; ui/crucible-ui/ui/js/views.js:363-399; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/loss",
+      "sidebar": "Loss register",
+      "page_title": "Loss register",
+      "description": "Everything that did not reach the target as data: totals by kind and by reason, and every entry with its explanation, decision and digest, filterable.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:210,243-244; ui/crucible-ui/ui/js/views.js:403-442; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/close",
+      "sidebar": "Close act",
+      "page_title": "Close act",
+      "description": "The signed document that closes the migration (roots, runs, retained and purged); while the project is not closed, the Close the project panel attaches an external sign-off and signs the act twice.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:211,243-244; ui/crucible-ui/ui/js/views.js:449-567; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/audit",
+      "sidebar": "Audit trail",
+      "page_title": "Audit trail",
+      "description": "Every act on the study, in order, each entry chained to the one before.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:211,243-244; ui/crucible-ui/ui/js/views.js:571-585; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/preflight",
+      "sidebar": "Preconditions",
+      "page_title": "Preconditions",
+      "description": "The checks the engine ran on the machine before reading any data; a check not evaluated is shown as Deferred, never as passed.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/app.js:211,243-244; ui/crucible-ui/ui/js/views.js:589-604; delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/connection",
+      "sidebar": "Connection",
+      "page_title": "Connection",
+      "description": "Who you are, your roles and capabilities, the engine version and the signature profile.",
+      "technical_only": true,
+      "source": "ui/crucible-ui/ui/js/app.js:246-249,290; ui/crucible-ui/ui/js/app.js:164-174; ui/crucible-ui/ui/app.css:799 (body[data-mode=\"guided\"] .tech { display: none !important; })"
+    },
+    {
+      "route": "#/console",
+      "sidebar": "Method console",
+      "page_title": "Method console",
+      "description": "Calls a method of the engine host directly and shows the raw answer.",
+      "technical_only": true,
+      "source": "ui/crucible-ui/ui/js/app.js:246-249,288; ui/crucible-ui/ui/js/app.js:131-150; ui/crucible-ui/ui/app.css:799"
+    },
+    {
+      "route": "#/criteria",
+      "sidebar": "Acceptance criteria",
+      "page_title": "Acceptance criteria",
+      "description": "The interface's own inventory of its acceptance criteria: enforced, waiting for an engine method, or not started.",
+      "technical_only": true,
+      "source": "ui/crucible-ui/ui/js/app.js:246-249,289; ui/crucible-ui/ui/js/app.js:152-162; ui/crucible-ui/ui/app.css:799"
+    },
+    {
+      "route": "#/",
+      "sidebar": "Portfolio (no studies)",
+      "page_title": "Welcome to CRUCIBLE",
+      "description": "Welcome screen when the engine host reports no projects yet: Open the demo study opens prj_demo (registered by first_start_project on an empty data root; the set-up screen opens if it does not exist yet), New study opens the set-up screen.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/views.js (welcomePage); delivery/guides/USER_GUIDE.md §2"
+    },
+    {
+      "route": "#/p/:pid/:rid/steps",
+      "sidebar": "Plan steps",
+      "page_title": "Plan steps",
+      "description": "The ordered operations of the mapping plan per mapping, each with its state and proofs (evidence hash, conformance, score, margin, lossy notes), paginated, and the step editor: the ordered steps change only while the plan is unsigned (PLANNED), every step of one mapping as editable JSON, Preview of up to 20 RAW-to-result rows with flags and coverage (plan.preview_column, nothing saved) and Save as draft (plan.edit_steps). The column returns to review, sign-off 1 asks for its evidence again and a re-plan keeps the edit.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/views.js (steps); delivery/guides/USER_GUIDE.md §3"
+    },
+    {
+      "route": "#/p/:pid/:rid/grid",
+      "sidebar": "Data grid",
+      "page_title": "Data grid",
+      "description": "The rows of one pair served by grid.page: per legacy row its outcome, reason codes, address, RAW value and loaded value, read-only and paginated, with filters by pair, outcome and reason code, page size 25/50/100, Go to row and Previous/Next; per-pair outcomes from the close act; a held row shows its defects and the digest of its RAW values, not the values.",
+      "technical_only": false,
+      "source": "ui/crucible-ui/ui/js/views.js (dataGrid); delivery/guides/USER_GUIDE.md §3"
+    }
+  ],
+  "modes": {
+    "guided": "Plain words. Digests are shortened. Identifiers, methods and raw documents are folded under Technical detail blocks, one click away. (app.js header: 'Guided plain words, the next thing to do, the technical detail folded.'; index.html button title: 'Plain words and the next thing to do (key: t)'). Both modes show the same facts. Guided never removes a fact; it folds it.",
+    "technical": "The same screens with every Technical detail block open, full digests, engine names next to the plain ones, and the technical columns of each table. (app.js header: 'Technical the same screens with every id, hash and raw document open.'; index.html button title: 'Every id, hash and raw document (key: t)').",
+    "sources": "ui/crucible-ui/ui/js/app.js:4-8; ui/crucible-ui/ui/index.html:19-21; delivery/guides/USER_GUIDE.md §1; ui/crucible-ui/ui/js/app.js:311-327"
+  },
+  "figures": {
+    "A_control": {
+      "description": "A_control is the realistic control source: a real study shape (built from the open CDISC SDTM/ADaM Pilot Project study CDISCPILOT01) goes end to end with no unexplained finding; nothing is lost, and the questionnaire dataset (QS) with no target form is carried through a new-form design change (H-249).",
+      "source": "testdata/A_control/EXPECTED.json; docs/25-test-datasets.md §1, §3",
+      "sites": "Sites 701–718 (18 sites; docs/25-test-datasets.md §3.2); EXPECTED.json resident_vault.sites_registered_before_load = 18 and resident_sites = 48.",
+      "figures": {
+        "source": {
+          "input_rows": {
+            "AE": 1191,
+            "CM": 7510,
+            "DM": 306,
+            "DS": 596,
+            "EX": 591,
+            "LB": 59580,
+            "MH": 1818,
+            "QS": 121749,
+            "SV": 3559,
+            "VS": 29643
+          },
+          "input_total": 226543,
+          "datasets": {
+            "DM": {
+              "rows": 306
+            },
+            "SV": {
+              "rows": 3559
+            },
+            "VS": {
+              "rows": 8211
+            },
+            "LB": {
+              "rows": 59580
+            },
+            "AE": {
+              "rows": 1191
+            },
+            "CM": {
+              "rows": 7510
+            },
+            "EX": {
+              "rows": 591
+            },
+            "MH": {
+              "rows": 1818
+            },
+            "DS": {
+              "rows": 596
+            },
+            "QS": {
+              "rows": 121749
+            }
+          },
+          "odm": {
+            "subjects": 306,
+            "study_events": 3865,
+            "forms": 20707,
+            "item_groups": 145531,
+            "item_data": 652256,
+            "audit_records": 652256,
+            "inserts": 649256,
+            "updates": 3000,
+            "removes": 0,
+            "signatures": 306,
+            "last_transaction_differs_from_xpt": 0
+          },
+          "queries": {
+            "threads": 400,
+            "messages": 928
+          },
+          "attributes": 1607,
+          "inspect_db_tables": {
+            "AE": 1191,
+            "CM": 7510,
+            "DM": 306,
+            "DS": 596,
+            "EX": 591,
+            "LB": 59580,
+            "MH": 1818,
+            "QS": 121749,
+            "SV": 3559,
+            "VS": 8211,
+            "attributes": 1607,
+            "odm_audit": 652256,
+            "odm_itemdata": 652256,
+            "odm_signature": 306,
+            "queries": 928
+          }
+        },
+        "gate1": {
+          "stops": [],
+          "duplicate_rows": 0
+        },
+        "manual_review_count": 0,
+        "queries": {
+          "carried": 388,
+          "not_transferable": 12,
+          "orphaned": 0,
+          "carried_messages": 903
+        },
+        "audit_archive": {
+          "audit_records": 652256,
+          "gaps": 0,
+          "with_join_key": 652256
+        },
+        "package": {
+          "per_level": {
+            "subjects": 306,
+            "events_occurred": 4008,
+            "events_dno": 0,
+            "forms": 18966,
+            "item_groups": 201552,
+            "item_values": 1079604
+          }
+        },
+        "readback": {
+          "equal": 1079604,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 0,
+          "DEST_REJECTED": 0,
+          "HELD": 0,
+          "only_in_v": 254,
+          "system_queries": 5
+        },
+        "modes": {
+          "standalone": {
+            "base_casebook_version": "1",
+            "final_casebook_version": "2",
+            "casebooks_before": 20,
+            "casebooks_written": 306,
+            "casebooks_unchanged": 20,
+            "casebooks_after": 326,
+            "snapshot_root_before": "5ba37b3f3c24d2343368231166aa8f2912ca1178547bd21a338d8482e1383a12",
+            "snapshot_root_after": "3619e707665199d45029ee19d458b7c65415a896c0d49ad46eff3137271fe8c0"
+          },
+          "resident": {
+            "step": 1,
+            "base_casebook_version": "1",
+            "final_casebook_version": "2",
+            "casebooks_written": 306,
+            "casebooks_unchanged": 20,
+            "note": "A_control is the first migration into the resident: identical to standalone. testdata/RESIDENT_EXPECTED.json states the whole sequence."
+          }
+        },
+        "resident_vault": {
+          "file": "V_vault/vault.db",
+          "study": "XP-301",
+          "decision": "H-253",
+          "sites_registered_before_load": 18,
+          "resident_sites": 48,
+          "resident_subjects": 20,
+          "site_collisions": 0,
+          "subject_collisions": 0,
+          "load_no": 1,
+          "after_load": {
+            "preexisting_item_values": 7740,
+            "subjects_total": 326
+          },
+          "sites_added_by": "vaultsim add-sites",
+          "note": "Expectations hold for a fresh copy of V_vault/vault.db with sites.csv registered (vaultsim add-sites), DC-A-01 applied (casebook version 2) and A_control loaded alone (first load)."
+        },
+        "exclusion_register": {
+          "sponsor_declined": [],
+          "non_data_archived": [
+            {
+              "kind": "NON_DATA_ARCHIVED",
+              "item": "form_level_queries",
+              "finding": "A-F8",
+              "reason_code": "QUERY_NOT_TRANSFERABLE",
+              "count": 12,
+              "decision": "A-D05"
+            },
+            {
+              "kind": "NON_DATA_ARCHIVED",
+              "item": "pre_migration_audit_trail",
+              "finding": "A-F10",
+              "count": 652256,
+              "decision": "A-D07"
+            },
+            {
+              "kind": "NON_DATA_ARCHIVED",
+              "item": "original_signatures",
+              "finding": "A-F9",
+              "count": 306,
+              "carried_as": "ESIG attribute",
+              "decision": "A-D06"
+            },
+            {
+              "kind": "NON_DATA_ARCHIVED",
+              "item": "query_authorship",
+              "finding": "A-F8",
+              "count": 388,
+              "decision": null
+            }
+          ],
+          "counts": {
+            "NO_INFORMATION": 33,
+            "SPONSOR_DECLINED": 0,
+            "NON_DATA_ARCHIVED": 4
+          },
+          "archived_only": 0,
+          "note": "H-249/H-250: NO_INFORMATION entries carry their proof; ARCHIVED_ONLY applies only to SPONSOR_DECLINED data (none). Non-data items stay in the certified archive with join keys."
+        },
+        "lineage": {
+          "a_cells_total": 2797969,
+          "a_cells_by_outcome": {
+            "MAPPED": 1963531,
+            "NO_INFORMATION:EMPTY": 0,
+            "NO_INFORMATION:REDUNDANT": 326863,
+            "NO_INFORMATION:TECHNICAL": 145531,
+            "NEW_ITEM": 362044,
+            "SPONSOR_DECLINED": 0
+          },
+          "b_value_cells": 1112993,
+          "b_cells_from_template_constants": 59580,
+          "b_event_dates": 3754,
+          "unexplained_ab": 0,
+          "unexplained_abv": 0,
+          "rule_effect_values": {
+            "overwritten": 0,
+            "derived_only_in_v": {
+              "rule:R02": 254
+            }
+          },
+          "note": "a_cells_total counts every non-empty cell of the written package (structural columns included). unexplained_ab: non-empty item/unit cells of MAPPED or NEW_ITEM columns consumed by no B value, no declared sentinel and no T5 listing. unexplained_abv: B values not read back equal from V (differences explained by a design rule are RULE_EFFECT) plus migration values of V not in B."
+        },
+        "design_gap": {
+          "proposed_items": 3,
+          "max_new_items_per_study": 10,
+          "blocked": false
+        },
+        "design_changes": {
+          "verification": "EXACT",
+          "base_casebook_version": "1",
+          "final_casebook_version": "2"
+        }
+      },
+      "gate_4_5": {
+        "equal": 1079604,
+        "READBACK_MISMATCH": 0,
+        "source": "crates/crucible-engine/tests/test_run_from_host.rs:1141-1144 compares the REHEARSED figure equal with EXPECTED.json readback.equal and readback_mismatch with readback.READBACK_MISMATCH"
+      },
+      "gate_5_5": {
+        "equal": 1079604,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 0,
+        "only_in_v": 254,
+        "system_queries": 5,
+        "source": "crates/crucible-engine/tests/test_run_from_host.rs:1160-1164 compares the VERIFIED figure equal with EXPECTED.json readback.equal; readback is the EXPECTED.json readback section"
+      }
+    },
+    "B_poor": {
+      "description": "B_poor is the small defect source: a synthetic study on the XP-301 design, built clean and then injected with the catalogued defects. Under H-265/H-266 every source column and row with information reaches the vault (supplemental forms, top-up of collisions); the current expectations include five design changes, casebook version 6 and readback equal 99,335.",
+      "source": "testdata/B_poor/EXPECTED.json; docs/25-test-datasets.md §1, §4",
+      "sites": "Sites 001, 002 and 003 (docs/25-test-datasets.md §4).",
+      "figures": {
+        "source": {
+          "datasets": {
+            "DM": 50,
+            "SV": 534,
+            "VS": 536,
+            "LB": 9615,
+            "LBLOC": 123,
+            "AE": 152,
+            "CM": 200,
+            "SC": 50
+          },
+          "base_rows": {
+            "DM": 50,
+            "SV": 530,
+            "VS": 530,
+            "LB": 9540,
+            "LBLOC": 120,
+            "AE": 150,
+            "CM": 200,
+            "SC": 50
+          },
+          "added_rows": {
+            "DM": 0,
+            "SV": 4,
+            "VS": 6,
+            "LB": 75,
+            "LBLOC": 3,
+            "AE": 2,
+            "CM": 0,
+            "SC": 0
+          },
+          "odm": {
+            "item_data": 13661,
+            "audit_records": 13658,
+            "signatures": 47,
+            "subjects": 52,
+            "study_events": 589,
+            "forms": 1554,
+            "item_groups": 1643,
+            "by_transaction": {
+              "Insert": 13507,
+              "Update": 154
+            }
+          },
+          "queries": {
+            "threads": 120,
+            "messages": 297
+          },
+          "attributes": 101,
+          "raw_byte_patches": [
+            {
+              "dataset": "CM",
+              "xpt_row": 8,
+              "column": "CMTRT",
+              "offset": 4935,
+              "bytes": "5061726163e974616d6f6c"
+            },
+            {
+              "dataset": "CM",
+              "xpt_row": 42,
+              "column": "CMTRT",
+              "offset": 10681,
+              "bytes": "4de9746f636c6f7072616d696465"
+            },
+            {
+              "dataset": "CM",
+              "xpt_row": 112,
+              "column": "CMTRT",
+              "offset": 22511,
+              "bytes": "436f967472696d6f78617a6f6c65"
+            },
+            {
+              "dataset": "CM",
+              "xpt_row": 189,
+              "column": "CMTRT",
+              "offset": 35524,
+              "bytes": "416d6f786963696c6c696e96636c6176756c616e617465"
+            }
+          ],
+          "subjects": 50,
+          "scheduled_events": 550,
+          "events_occurred": 530,
+          "events_dno": 20,
+          "lbloc_date_categories": {
+            "ambiguous": [
+              [
+                "XP301-002-8006",
+                "BL",
+                4
+              ],
+              [
+                "XP301-003-8004",
+                "WK08",
+                4
+              ],
+              [
+                "XP301-003-8005",
+                "WK24",
+                3
+              ],
+              [
+                "XP301-003-8006",
+                "FU",
+                3
+              ]
+            ],
+            "same": [
+              [
+                "XP301-002-8002",
+                "WK16",
+                3
+              ]
+            ],
+            "clear": [
+              [
+                "XP301-002-8002",
+                "SCR",
+                4
+              ],
+              [
+                "XP301-002-8002",
+                "WK02",
+                4
+              ],
+              [
+                "XP301-002-8003",
+                "BL",
+                4
+              ],
+              [
+                "XP301-002-8004",
+                "WK24",
+                4
+              ],
+              [
+                "XP301-002-8005",
+                "BL",
+                4
+              ],
+              [
+                "XP301-002-8005",
+                "WK16",
+                4
+              ],
+              [
+                "XP301-002-8005",
+                "WK20",
+                4
+              ],
+              [
+                "XP301-002-8006",
+                "WK20",
+                4
+              ],
+              [
+                "XP301-002-8007",
+                "SCR",
+                4
+              ],
+              [
+                "XP301-002-8010",
+                "WK04",
+                4
+              ],
+              [
+                "XP301-002-8011",
+                "WK24",
+                4
+              ],
+              [
+                "XP301-002-8014",
+                "WK04",
+                4
+              ],
+              [
+                "XP301-002-8014",
+                "WK08",
+                4
+              ],
+              [
+                "XP301-003-8001",
+                "EOT",
+                4
+              ],
+              [
+                "XP301-003-8003",
+                "BL",
+                4
+              ],
+              [
+                "XP301-003-8003",
+                "EOT",
+                4
+              ],
+              [
+                "XP301-003-8004",
+                "SCR",
+                4
+              ],
+              [
+                "XP301-003-8004",
+                "WK02",
+                4
+              ],
+              [
+                "XP301-003-8006",
+                "WK02",
+                4
+              ],
+              [
+                "XP301-003-8008",
+                "WK16",
+                4
+              ],
+              [
+                "XP301-003-8009",
+                "WK20",
+                4
+              ],
+              [
+                "XP301-003-8010",
+                "WK04",
+                4
+              ],
+              [
+                "XP301-003-8015",
+                "WK16",
+                4
+              ],
+              [
+                "XP301-003-8015",
+                "WK24",
+                4
+              ],
+              [
+                "XP301-003-8016",
+                "SCR",
+                4
+              ],
+              [
+                "XP301-003-8016",
+                "EOT",
+                3
+              ]
+            ]
+          }
+        },
+        "gate1": {
+          "stops": [],
+          "duplicate_rows": 2,
+          "findings": {
+            "DUPLICATE_ROW": 2,
+            "ENCODING_INVALID": 4
+          }
+        },
+        "manual_review_count": 45,
+        "manual_review": {
+          "max_manual_review_records": 50,
+          "by_defect": {
+            "BP-03": 4,
+            "BP-05": 2,
+            "BP-06": 6,
+            "BP-07": 2,
+            "BP-08": 3,
+            "BP-09": 2,
+            "BP-10": 4,
+            "BP-12": 5,
+            "BP-13": 3,
+            "BP-14": 2,
+            "BP-16": 2,
+            "BP-18": 2,
+            "BP-19": 2,
+            "BP-22": 2,
+            "BP-23": 4
+          },
+          "by_reason": {
+            "CODELIST_CODE_UNKNOWN": 6,
+            "DUPLICATE_ROW": 2,
+            "ENCODING_INVALID": 4,
+            "HIERARCHY_INCOMPLETE": 9,
+            "KEY_CONFLICT": 6,
+            "LENGTH_EXCEEDED": 2,
+            "ORPHAN_REFERENCE": 2,
+            "OUT_OF_RANGE": 2,
+            "REQUIRED_MISSING": 5,
+            "TYPE_MISMATCH": 7
+          },
+          "by_decision": {
+            "CORRECT": 35,
+            "POLICY assign_unscheduled": 6,
+            "QUARANTINE+CORRECT+RELEASE_QUARANTINE": 1,
+            "SKIP": 2
+          },
+          "inherited_not_counted": 236,
+          "gate2_passes": true
+        },
+        "queries": {
+          "carried": 107,
+          "not_transferable": 13,
+          "not_transferable_by_category": {
+            "FIRST_NOT_OPEN": 1,
+            "FORM_LEVEL": 6,
+            "MESSAGE_TOO_LONG": 2,
+            "STATUS_DELETED": 2,
+            "SUBJECT_LEVEL": 1,
+            "TWO_ANSWERED": 1
+          },
+          "carried_by_level": {
+            "EVENT": 15,
+            "ITEM": 92
+          },
+          "long_ids": [
+            {
+              "query_id": "LEGACY-QUERY-EF9C4B3EE8E21732BA36A3DE7DDC139EABE8F7FF95FF9215CCA",
+              "short_id": "QH-9523256f2ac6a2f4df",
+              "rule": "QH- and the first 18 hex digits of the plain BLAKE3 digest of the legacy id, recorded in the join index"
+            },
+            {
+              "query_id": "LEGACY-QUERY-92EFE99E2DF27E3FBADF2B4973024F8F90C2DDCFCB88AF162A1",
+              "short_id": "QH-fb158132e12c2d2772",
+              "rule": "QH- and the first 18 hex digits of the plain BLAKE3 digest of the legacy id, recorded in the join index"
+            }
+          ],
+          "status_map": {
+            "OPEN": "1",
+            "ANSWERED": "2",
+            "CLOSED": "3"
+          }
+        },
+        "audit_archive": {
+          "audit_records": 13658,
+          "item_data": 13661,
+          "gaps": 7,
+          "gap_reason": "SUSPECT_EVIDENCE",
+          "gaps_by_kind": {
+            "ITEMDATA_WITHOUT_AUDITRECORD": 3,
+            "XPT_DIFFERS_FROM_LAST_TRANSACTION": 4
+          },
+          "migrated_value": "the XPT value"
+        },
+        "package": {
+          "per_level": {
+            "subjects": 50,
+            "events_occurred": 586,
+            "events_dno": 20,
+            "forms": 1967,
+            "item_groups": 10794,
+            "item_values": 99338
+          },
+          "loads": 3,
+          "load_order": [
+            "design changes DC-B_poor-01..05 applied (vaultsim apply-design-change), re-baseline, sign-off 1 again",
+            "load 1 (run 2): subjects, events (occurred, UNS instances, did-not-occur, LOGS), DM, SC, VS, AE, CM, the supplemental forms and queries, attributes; inject reject: the BP-32 VS form is rejected",
+            "load 2 (run 2): LB (central and local, union_tag), dependent on the VS form of the same event (DEP-LB-VS); the 18 LB groups of the rejected form are held (PARENT_NOT_LOADED)",
+            "load 3 (corrective child run run_3, no inject): the rejected VS form and its 18 LB groups"
+          ],
+          "values_held_after_run2": 162,
+          "held_after_run2_by_reason": {
+            "PARENT_NOT_LOADED": 162
+          }
+        },
+        "readback": {
+          "equal": 99335,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 515,
+          "DEST_REJECTED": 0,
+          "HELD": 0,
+          "only_in_v": 7740,
+          "system_queries": 3
+        },
+        "readback_after_run2": {
+          "equal": 99164,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 514,
+          "DEST_REJECTED": 9,
+          "HELD": 162,
+          "only_in_v": 7740,
+          "system_queries": 3
+        },
+        "load_holds": {
+          "DEST_COLLISION": {
+            "subjects": [
+              "XP301-001-9001",
+              "XP301-001-9002"
+            ],
+            "gate": "GATE 4",
+            "rows": 0,
+            "resolution": "LOAD_SUPPLEMENTAL (SPN-03)",
+            "final_row_status": "LOADED_CREATED"
+          },
+          "PARENT_NOT_LOADED": {
+            "form_key": "002|XP301-002-8004|WK08|1|WK08|VS|1",
+            "lb_item_groups": 18,
+            "resolution": "corrective child load run_3",
+            "final_row_status": "LOADED_CREATED"
+          },
+          "at_close": {
+            "QUARANTINED": 0,
+            "HELD": 0,
+            "DEST_REJECTED": 0
+          }
+        },
+        "modes": {
+          "standalone": {
+            "base_casebook_version": "1",
+            "final_casebook_version": "6",
+            "design_changes_applied": [
+              {
+                "change_id": "DC-B_poor-01",
+                "base_version": "1",
+                "new_version": "2"
+              },
+              {
+                "change_id": "DC-B_poor-02",
+                "base_version": "2",
+                "new_version": "3"
+              },
+              {
+                "change_id": "DC-B_poor-03",
+                "base_version": "3",
+                "new_version": "4"
+              },
+              {
+                "change_id": "DC-B_poor-04",
+                "base_version": "4",
+                "new_version": "5"
+              },
+              {
+                "change_id": "DC-B_poor-05",
+                "base_version": "5",
+                "new_version": "6"
+              }
+            ],
+            "design_changes_not_applied": [],
+            "loads": 3,
+            "casebooks_before": 20,
+            "casebooks_written": 50,
+            "casebooks_unchanged": 18,
+            "casebooks_after": 68,
+            "preexisting_changed": [
+              "001|XP301-001-9001",
+              "001|XP301-001-9002"
+            ],
+            "readback": {
+              "equal": 99335,
+              "READBACK_MISMATCH": 0,
+              "RULE_EFFECT": 515,
+              "DEST_REJECTED": 0,
+              "HELD": 0,
+              "only_in_v": 7740,
+              "system_queries": 3
+            },
+            "vault": "fresh copy of V_vault/vault.db (B_poor's sites 001-003 are already registered)",
+            "sites_added": []
+          },
+          "resident": {
+            "step": 2,
+            "computed_in": "RESIDENT_EXPECTED.json",
+            "base_casebook_version": "2",
+            "final_casebook_version": "7",
+            "casebooks_written": 50,
+            "held_collisions": 2,
+            "design_changes": [
+              "DC-B_poor-01",
+              "DC-B_poor-02",
+              "DC-B_poor-03",
+              "DC-B_poor-04",
+              "DC-B_poor-05"
+            ],
+            "oracle": "crucible_testdata.sets.b_poor.run_oracle(db, resident=True)"
+          }
+        },
+        "exclusion_register": {
+          "entries": 31,
+          "by_reason": {
+            "INTENTIONAL_DROP": 11,
+            "DUPLICATE_ROW": 2,
+            "SPONSOR_DECLINED": 0,
+            "QUERY_NOT_TRANSFERABLE": 13,
+            "ORPHAN_REFERENCE": 2
+          },
+          "by_category": {
+            "attribute": 2,
+            "audit_trail": 1,
+            "data_item": 11,
+            "data_row": 2,
+            "query": 13,
+            "query_authorship": 1,
+            "signature": 1
+          },
+          "by_source_outcome": {
+            "NO_INFORMATION": 13,
+            "SPONSOR_DECLINED": 0
+          },
+          "by_defect": {
+            "BP-05": 2,
+            "BP-28": 13,
+            "BP-30": 2,
+            "BP-38": 1,
+            "BP-39": 1,
+            "BP-40": 1
+          },
+          "archived_only_only_for_sponsor_declined_data": true,
+          "not_in_register": {
+            "BP-21": "exact unit conversion (docs/23 §7.2)",
+            "BP-08/BP-10": "placed in UNS by assign_unscheduled (loaded)",
+            "BP-22": "glucose carried after the codelist extension DC-B_poor-03",
+            "BP-41/BP-27": "carried through the applied design changes DC-B_poor-01/02"
+          }
+        },
+        "lineage": {
+          "a_cells_total": 148025,
+          "a_cells_by_outcome": {
+            "NO_INFORMATION:DUPLICATE_ROW": 54,
+            "NO_INFORMATION:EMPTY": 187,
+            "NO_INFORMATION:REDUNDANT": 148,
+            "NO_INFORMATION:TECHNICAL": 11308,
+            "consumed_key": 53247,
+            "consumed_null": 1779,
+            "consumed_null_by_rule": 5,
+            "consumed_value": 81297
+          },
+          "unexplained_ab": 0,
+          "b_item_values": 99338,
+          "b_values_from_source_cells": 89070,
+          "b_values_from_constants": 10265,
+          "b_values_from_signed_corrections": 3,
+          "b_event_dates": 536,
+          "unexplained_abv": 0,
+          "rule_effect_values": 515,
+          "rule_effect_by_rule": {
+            "R01": 3,
+            "R02": 512
+          },
+          "note": "A = every cell of every source XPT dataset (structural columns included); a cell of a row with a row outcome takes that outcome; consumed_value cells reach at least one value of B; B -> A counts the sent item values (LBSRC is a plan constant). A -> B -> V: every sent value is read back equal or as a RULE_EFFECT, and every value the loads wrote is sent or a RULE_EFFECT."
+        },
+        "source_outcomes": {
+          "totals": {
+            "MAPPED": 67,
+            "NO_INFORMATION": 11,
+            "NEW_ITEM": 4,
+            "SPONSOR_DECLINED": 0
+          },
+          "rows": {
+            "loaded": 11258,
+            "assign_unscheduled": 82,
+            "NO_INFORMATION": 2,
+            "SPONSOR_DECLINED": 0,
+            "quarantined_at_signoff2": 0,
+            "held_at_close": 0,
+            "dest_rejected_at_close": 0,
+            "skip_not_no_information": 0
+          }
+        },
+        "decisions_summary": {
+          "row_decisions": 500,
+          "row_decisions_by_action": {
+            "CORRECT": 36,
+            "SKIP": 2
+          },
+          "policies": 3,
+          "amendments": 2,
+          "sponsor_decisions": 7,
+          "design_changes": 5
+        },
+        "design_gap": {
+          "proposed_items": 4,
+          "max_new_items_per_study": 10,
+          "blocked": false,
+          "codelist_extensions": 1
+        },
+        "final_casebook_version": "6",
+        "design_changes": [
+          {
+            "change_id": "DC-B_poor-01",
+            "file": "design_changes/DC-B_poor-01.json",
+            "dataset": "AE",
+            "kind": "new_items",
+            "items": [
+              {
+                "form": "AE",
+                "item": "AECONTRT",
+                "type": "codelist",
+                "codelist": "NY",
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-01"
+              }
+            ],
+            "codelist_extensions": [],
+            "new_forms": [],
+            "sponsor_signoff": true,
+            "applied": true,
+            "base_version": "1",
+            "applied_version": "2",
+            "verification": "EXACT",
+            "rejected_self_approval": 1,
+            "reason_not_applied": null
+          },
+          {
+            "change_id": "DC-B_poor-02",
+            "file": "design_changes/DC-B_poor-02.json",
+            "dataset": "SC",
+            "kind": "new_form",
+            "items": [
+              {
+                "form": "SC",
+                "item": "SCEDU",
+                "type": "codelist",
+                "codelist": "SCEDU",
+                "new_codelist": "SCEDU",
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-02"
+              },
+              {
+                "form": "SC",
+                "item": "SCHAND",
+                "type": "codelist",
+                "codelist": "SCHAND",
+                "new_codelist": "SCHAND",
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-02"
+              }
+            ],
+            "codelist_extensions": [],
+            "new_forms": [
+              {
+                "form": "SC",
+                "event_groups": [
+                  "SCR"
+                ]
+              }
+            ],
+            "sponsor_signoff": true,
+            "applied": true,
+            "base_version": "2",
+            "applied_version": "3",
+            "verification": "EXACT",
+            "rejected_self_approval": 0,
+            "reason_not_applied": null
+          },
+          {
+            "change_id": "DC-B_poor-03",
+            "file": "design_changes/DC-B_poor-03.json",
+            "dataset": "LBLOC",
+            "kind": "codelist_extension",
+            "items": [],
+            "codelist_extensions": [
+              {
+                "codelist": "LBUNIT",
+                "code": "MMOL_L",
+                "nci_code": "C64387",
+                "decision": "APPROVED"
+              }
+            ],
+            "new_forms": [],
+            "sponsor_signoff": true,
+            "applied": true,
+            "base_version": "3",
+            "applied_version": "4",
+            "verification": "EXACT",
+            "rejected_self_approval": 0,
+            "reason_not_applied": null
+          },
+          {
+            "change_id": "DC-B_poor-04",
+            "file": "design_changes/DC-B_poor-04.json",
+            "dataset": "DM",
+            "kind": "new_form",
+            "items": [
+              {
+                "form": "DMSUPP",
+                "item": "ETHOTH",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-04"
+              }
+            ],
+            "codelist_extensions": [],
+            "new_forms": [
+              {
+                "form": "DMSUPP",
+                "event_groups": [
+                  "SCR"
+                ]
+              }
+            ],
+            "sponsor_signoff": true,
+            "applied": true,
+            "base_version": "4",
+            "applied_version": "5",
+            "verification": "EXACT",
+            "rejected_self_approval": 0,
+            "reason_not_applied": null
+          },
+          {
+            "change_id": "DC-B_poor-05",
+            "file": "design_changes/DC-B_poor-05.json",
+            "dataset": "XP-301",
+            "kind": "new_form",
+            "items": [
+              {
+                "form": "DMSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "RFICDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "BRTHDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "AGE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "AGEU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "SEX",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "RACE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "ETHNIC",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "COUNTRY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "ARMCD",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "DMSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "SVSTDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SVSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "VSPERF",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "VSTIM",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "VSPOS",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "VSTPT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SYSBP",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SYSBPU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "DIABP",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "DIABPU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "PULSE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "PULSEU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "TEMP",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "TEMPU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "WEIGHT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "WEIGHTU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "HEIGHT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "HEIGHTU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "LSTCHGDT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "VSSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "VISIT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBDTM",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBTESTCD",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBORRES",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBORRESU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBORNRLO",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBORNRHI",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "LBNRIND",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "ACCSNUM",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "LBSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AETERM",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AETERM2",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESTDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AEENDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AEONGO",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESEV",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESER",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESDTH",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESHOSP",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESLIFE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESDISAB",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESCONG",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESMIE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AEREL",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AEACN",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AEOUT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESPID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AESERDEC",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "AECONTRT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "AESUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMTRT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMINDC",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMDOSE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMDOSU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMDOSFRQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMROUTE",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMSTDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMENDAT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMONGO",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMPRIOR",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "CMDOSTXT",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "CMSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "STUDYID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SITEID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SUBJID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "EVENTOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "EVENTSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "FORMOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "FORMSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "IGOID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "IGSEQ",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "RECORDID",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SCEDU",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SCHAND",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SUPPREASON",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              },
+              {
+                "form": "SCSUPP",
+                "item": "SUPPSRCKEY",
+                "type": "text",
+                "codelist": null,
+                "new_codelist": null,
+                "decision": "APPROVED",
+                "proposer": "Operator (test.operator1)",
+                "approver": "Supervisor (test.supervisor2)",
+                "sponsor_signoff_ref": "SPN-DC-05"
+              }
+            ],
+            "codelist_extensions": [],
+            "new_forms": [
+              {
+                "form": "SVSUPP",
+                "event_groups": [
+                  "SCR",
+                  "BL",
+                  "WK02",
+                  "WK04",
+                  "WK08",
+                  "WK12",
+                  "WK16",
+                  "WK20",
+                  "WK24",
+                  "EOT",
+                  "FU"
+                ]
+              },
+              {
+                "form": "VSSUPP",
+                "event_groups": [
+                  "SCR",
+                  "BL",
+                  "WK02",
+                  "WK04",
+                  "WK08",
+                  "WK12",
+                  "WK16",
+                  "WK20",
+                  "WK24",
+                  "EOT",
+                  "FU"
+                ]
+              },
+              {
+                "form": "LBSUPP",
+                "event_groups": [
+                  "SCR",
+                  "BL",
+                  "WK02",
+                  "WK04",
+                  "WK08",
+                  "WK12",
+                  "WK16",
+                  "WK20",
+                  "WK24",
+                  "EOT",
+                  "FU"
+                ]
+              },
+              {
+                "form": "AESUPP",
+                "event_groups": [
+                  "LOGS"
+                ]
+              },
+              {
+                "form": "CMSUPP",
+                "event_groups": [
+                  "LOGS"
+                ]
+              },
+              {
+                "form": "SCSUPP",
+                "event_groups": [
+                  "SCR"
+                ]
+              }
+            ],
+            "sponsor_signoff": true,
+            "applied": true,
+            "base_version": "5",
+            "applied_version": "6",
+            "verification": "EXACT",
+            "rejected_self_approval": 0,
+            "reason_not_applied": null
+          }
+        ]
+      },
+      "gate_4_5": {
+        "equal": 99335,
+        "READBACK_MISMATCH": 0,
+        "source": "crates/crucible-engine/tests/test_run_from_host.rs compares the REHEARSED figure equal with EXPECTED.json readback.equal and readback_mismatch with readback.READBACK_MISMATCH"
+      },
+      "gate_5_5": {
+        "equal": 99335,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 515,
+        "DEST_REJECTED": 0,
+        "HELD": 0,
+        "only_in_v": 7740,
+        "system_queries": 3,
+        "source": "testdata/B_poor/EXPECTED.json readback; crates/crucible-engine/tests/test_run_from_host.rs:1160-1164"
+      }
+    },
+    "C_massive": {
+      "description": "C_massive is study XP-301, the reference case: a large synthetic medium-quality source (defect rate 1–3 %) whose distributions are learned from A_control, used at scale for SLO and capacity measurements; the reference case of docs/10 §0.3.",
+      "source": "testdata/C_massive/EXPECTED.json; docs/25-test-datasets.md §1, §5",
+      "sites": "48 sites (001–048); EXPECTED.json sites has 48 entries; docs/25-test-datasets.md §5.1.",
+      "figures": {
+        "source": {
+          "datasets": {
+            "DM": {
+              "rows": 6000,
+              "columns": 20,
+              "cells": 120000
+            },
+            "SV": {
+              "rows": 61212,
+              "columns": 11,
+              "cells": 673332
+            },
+            "VS": {
+              "rows": 61212,
+              "columns": 23,
+              "cells": 1407876
+            },
+            "LB": {
+              "rows": 1101816,
+              "columns": 12,
+              "cells": 13221792
+            },
+            "LBLOC": {
+              "rows": 12480,
+              "columns": 17,
+              "cells": 212160
+            },
+            "AE": {
+              "rows": 14950,
+              "columns": 20,
+              "cells": 299000
+            },
+            "CM": {
+              "rows": 21330,
+              "columns": 19,
+              "cells": 405270
+            }
+          },
+          "odm": {
+            "item_data": 2904118,
+            "audit_records": 2904118,
+            "signatures": 171350,
+            "subjects": 6000,
+            "study_events": 64800,
+            "forms": 173057,
+            "item_groups": 177184,
+            "by_transaction": {
+              "Insert": 1328243,
+              "Update": 1575875
+            },
+            "inserts": 1328243,
+            "updates": 1575875,
+            "audit_records_by_dataset": {
+              "DM": 130996,
+              "SV": 172817,
+              "VS": 1466163,
+              "LBLOC": 201177,
+              "AE": 417055,
+              "CM": 515910
+            },
+            "inserts_by_dataset": {
+              "DM": 54214,
+              "SV": 61212,
+              "VS": 795756,
+              "LBLOC": 87335,
+              "AE": 147333,
+              "CM": 182393
+            },
+            "signatures_by_dataset": {
+              "DM": 5940,
+              "SV": 60612,
+              "VS": 60612,
+              "LBLOC": 8279,
+              "AE": 14746,
+              "CM": 21161
+            },
+            "signature_level": "FORM",
+            "signed_casebooks": 5940,
+            "unsigned_casebooks": 60,
+            "log_forms_event_oid": "LOGS"
+          },
+          "queries": {
+            "threads": 9870,
+            "messages": 27380,
+            "by_level": {
+              "ITEM": 9301,
+              "EVENT": 257,
+              "FORM": 312
+            },
+            "carried_by_final_status": {
+              "ANSWERED": 236,
+              "CLOSED": 8910,
+              "OPEN": 412
+            }
+          },
+          "attributes": 144021,
+          "total_rows": 1279000,
+          "total_cells": 16339430,
+          "attributes_by_kind": {
+            "SDV": 62054,
+            "FREEZE": 81967,
+            "LOCK": 0
+          }
+        },
+        "gate1": {
+          "stops": [],
+          "duplicate_rows": 0
+        },
+        "manual_review_count": 37,
+        "patterns_cells_total": 8956,
+        "queries": {
+          "carried": 9558,
+          "not_transferable": 312,
+          "carried_item_level": 9301,
+          "carried_event_level": 257
+        },
+        "audit_archive": {
+          "audit_records": 2904118,
+          "gaps": 0,
+          "join_key_index_source_records": 1279000,
+          "join_key_index_with_dno": 1283788,
+          "without_vault_identity_after_run_2": 29,
+          "without_vault_identity_after_run_3": 0
+        },
+        "package": {
+          "per_level": {
+            "subjects": 6000,
+            "events_occurred": 61212,
+            "events_dno": 4788,
+            "events_unscheduled": 35,
+            "events_logs": 3551,
+            "event_dates": 61247,
+            "forms": 164739,
+            "item_groups": 1217788,
+            "item_values": 10818150
+          },
+          "casebook_version": {
+            "standalone": "2",
+            "resident": "8"
+          },
+          "run_2_loaded": {
+            "item_values": 10817901,
+            "rejected_vs_values": 42,
+            "held_lb_values": 207,
+            "forms": 164733,
+            "lb_item_groups": 1114273
+          },
+          "run_3_loaded": {
+            "rows_sent": 29,
+            "vs_forms": 6,
+            "lb_item_groups": 23,
+            "item_values": 249,
+            "not_resent": 1278971
+          },
+          "at_close": {
+            "item_values": 10818150,
+            "forms": 164739,
+            "item_groups": 1217788
+          }
+        },
+        "readback": {
+          "run": "run_2",
+          "equal": 10817901,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 67206,
+          "rule_effects": {
+            "R01_AGE": 6000,
+            "R01_AGE_equal_legacy": 5988,
+            "R01_AGE_differs": 12,
+            "R01_AGE_differs_subjects": [
+              "XP301-001-0076",
+              "XP301-004-0008",
+              "XP301-015-0016",
+              "XP301-015-0092",
+              "XP301-024-0002",
+              "XP301-028-0107",
+              "XP301-029-0007",
+              "XP301-032-0022",
+              "XP301-032-0164",
+              "XP301-040-0011",
+              "XP301-043-0160",
+              "XP301-047-0103"
+            ],
+            "R02_BMI": 61206,
+            "R03_system_queries": 9,
+            "R05_system_queries": 3,
+            "R04_system_queries": 0,
+            "R06_system_queries": 0
+          },
+          "DEST_REJECTED": 6,
+          "HELD": 23,
+          "only_in_v": {
+            "subjects": 20,
+            "note": "V_vault's 20 pre-existing casebooks (never compared); in the resident run also every earlier migration's casebooks"
+          },
+          "system_queries": 12,
+          "queries_in_v_after_load": 9570
+        },
+        "readback_after_run_3": {
+          "equal": 10818150,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 67212,
+          "rule_effects": {
+            "R01_AGE": 6000,
+            "R02_BMI": 61212,
+            "R03_system_queries": 9,
+            "R05_system_queries": 3
+          },
+          "DEST_REJECTED": 0,
+          "HELD": 0
+        },
+        "final_row_status_total": {
+          "LOADED_CREATED": 1278971,
+          "LOADED_UPDATED": 0,
+          "LOADED_UNCHANGED": 0,
+          "HELD": 23,
+          "DEST_REJECTED": 6,
+          "NOT_SENT": 0,
+          "ARCHIVED_ONLY": 0
+        },
+        "final_row_status_after_run_3": {
+          "LOADED_CREATED": 1279000,
+          "HELD": 0,
+          "DEST_REJECTED": 0,
+          "NOT_SENT": 0,
+          "ARCHIVED_ONLY": 0
+        },
+        "load": {
+          "dest_rejected": 6,
+          "held_parent_not_loaded": 23,
+          "held_item_groups": [
+            {
+              "subject": "XP301-002-0006",
+              "event": "WK02",
+              "lb_xpt_row": 28125,
+              "key": "002|XP301-002-0006|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-002-0006",
+              "event": "WK04",
+              "lb_xpt_row": 28143,
+              "key": "002|XP301-002-0006|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-002-0006",
+              "event": "WK08",
+              "lb_xpt_row": 28161,
+              "key": "002|XP301-002-0006|WK08|1|WK08|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-002-0006",
+              "event": "WK12",
+              "lb_xpt_row": 28179,
+              "key": "002|XP301-002-0006|WK12|1|WK12|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-002-0006",
+              "event": "WK16",
+              "lb_xpt_row": 28197,
+              "key": "002|XP301-002-0006|WK16|1|WK16|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0039",
+              "event": "WK02",
+              "lb_xpt_row": 442233,
+              "key": "019|XP301-019-0039|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0039",
+              "event": "WK04",
+              "lb_xpt_row": 442251,
+              "key": "019|XP301-019-0039|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0039",
+              "event": "WK08",
+              "lb_xpt_row": 442269,
+              "key": "019|XP301-019-0039|WK08|1|WK08|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0039",
+              "event": "WK12",
+              "lb_xpt_row": 442287,
+              "key": "019|XP301-019-0039|WK12|1|WK12|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0069",
+              "event": "WK02",
+              "lb_xpt_row": 447705,
+              "key": "019|XP301-019-0069|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0069",
+              "event": "WK04",
+              "lb_xpt_row": 447723,
+              "key": "019|XP301-019-0069|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0069",
+              "event": "WK08",
+              "lb_xpt_row": 447741,
+              "key": "019|XP301-019-0069|WK08|1|WK08|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-019-0069",
+              "event": "WK12",
+              "lb_xpt_row": 447759,
+              "key": "019|XP301-019-0069|WK12|1|WK12|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-027-0074",
+              "event": "WK02",
+              "lb_xpt_row": 613917,
+              "key": "027|XP301-027-0074|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-027-0074",
+              "event": "WK04",
+              "lb_xpt_row": 613935,
+              "key": "027|XP301-027-0074|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-027-0074",
+              "event": "WK08",
+              "lb_xpt_row": 613953,
+              "key": "027|XP301-027-0074|WK08|1|WK08|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-027-0074",
+              "event": "WK12",
+              "lb_xpt_row": 613971,
+              "key": "027|XP301-027-0074|WK12|1|WK12|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-035-0073",
+              "event": "WK02",
+              "lb_xpt_row": 804213,
+              "key": "035|XP301-035-0073|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-035-0073",
+              "event": "WK04",
+              "lb_xpt_row": 804231,
+              "key": "035|XP301-035-0073|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-035-0073",
+              "event": "WK08",
+              "lb_xpt_row": 804249,
+              "key": "035|XP301-035-0073|WK08|1|WK08|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-040-0131",
+              "event": "WK02",
+              "lb_xpt_row": 931131,
+              "key": "040|XP301-040-0131|WK02|1|WK02|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-040-0131",
+              "event": "WK04",
+              "lb_xpt_row": 931149,
+              "key": "040|XP301-040-0131|WK04|1|WK04|LB|1|LB|9"
+            },
+            {
+              "subject": "XP301-040-0131",
+              "event": "WK08",
+              "lb_xpt_row": 931167,
+              "key": "040|XP301-040-0131|WK08|1|WK08|LB|1|LB|9"
+            }
+          ],
+          "rejected_forms": [
+            {
+              "key": "002|XP301-002-0006|BL|1|BL|VS|1",
+              "subject": "XP301-002-0006",
+              "post_baseline_creat_held": 5
+            },
+            {
+              "key": "019|XP301-019-0039|BL|1|BL|VS|1",
+              "subject": "XP301-019-0039",
+              "post_baseline_creat_held": 4
+            },
+            {
+              "key": "019|XP301-019-0069|BL|1|BL|VS|1",
+              "subject": "XP301-019-0069",
+              "post_baseline_creat_held": 4
+            },
+            {
+              "key": "027|XP301-027-0074|BL|1|BL|VS|1",
+              "subject": "XP301-027-0074",
+              "post_baseline_creat_held": 4
+            },
+            {
+              "key": "035|XP301-035-0073|BL|1|BL|VS|1",
+              "subject": "XP301-035-0073",
+              "post_baseline_creat_held": 3
+            },
+            {
+              "key": "040|XP301-040-0131|BL|1|BL|VS|1",
+              "subject": "XP301-040-0131",
+              "post_baseline_creat_held": 3
+            }
+          ]
+        },
+        "modes": {
+          "standalone": {
+            "vault": "fresh copy of V_vault/vault.db",
+            "sites_registered_before": [],
+            "sites_used": [
+              "001",
+              "002",
+              "003",
+              "004",
+              "005",
+              "006",
+              "007",
+              "008",
+              "009",
+              "010",
+              "011",
+              "012",
+              "013",
+              "014",
+              "015",
+              "016",
+              "017",
+              "018",
+              "019",
+              "020",
+              "021",
+              "022",
+              "023",
+              "024",
+              "025",
+              "026",
+              "027",
+              "028",
+              "029",
+              "030",
+              "031",
+              "032",
+              "033",
+              "034",
+              "035",
+              "036",
+              "037",
+              "038",
+              "039",
+              "040",
+              "041",
+              "042",
+              "043",
+              "044",
+              "045",
+              "046",
+              "047",
+              "048"
+            ],
+            "base_casebook_version": "1",
+            "final_casebook_version": "2",
+            "casebooks_written": 6000,
+            "casebooks_preexisting_unchanged": 20,
+            "loads": [
+              "run_2: L1 events+DM+VS, L2 LB+AE+CM, L3 queries+attributes",
+              "run_3: L4 corrective (6 VS forms + 23 LB item groups)"
+            ],
+            "loads_this_migration": 4
+          },
+          "resident": {
+            "step": 3,
+            "base_casebook_version": "7",
+            "final_casebook_version": "8",
+            "casebooks_written": 6000,
+            "loads": [
+              "run_2: L1 events+DM+VS, L2 LB+AE+CM, L3 queries+attributes",
+              "run_3: L4 corrective (6 VS forms + 23 LB item groups)"
+            ],
+            "loads_this_migration": 4,
+            "figures": "identical to standalone except the casebook version labels (the S11 budget is per migration, so the plan's 4 loads are used in both modes); resident counts in testdata/RESIDENT_EXPECTED.json"
+          }
+        },
+        "exclusion_register": {
+          "entries": 38,
+          "by_category": {
+            "audit_trail": 1,
+            "data_item": 34,
+            "query": 1,
+            "query_authorship": 1,
+            "signature": 1
+          },
+          "by_source_outcome": {
+            "NO_INFORMATION": 34,
+            "SPONSOR_DECLINED": 0
+          },
+          "by_triage": {
+            "EMPTY": 4,
+            "REDUNDANT": 23,
+            "TECHNICAL": 7
+          },
+          "archived_only_data": 0,
+          "hierarchy_incomplete_skipped": 0,
+          "accept_unloaded": 0
+        },
+        "lineage": {
+          "a_cells_total": 16339430,
+          "a_cells_by_outcome": {
+            "MAPPED (item)": 8679238,
+            "MAPPED (structure)": 4161088,
+            "MAPPED (unit)": 367272,
+            "NEW_ITEM": 6000,
+            "NO_INFORMATION:EMPTY": 72560,
+            "NO_INFORMATION:REDUNDANT": 1774272,
+            "NO_INFORMATION:TECHNICAL": 1279000
+          },
+          "a_cells_consumed_by_b": 13213598,
+          "a_cells_no_information": 3125832,
+          "a_cells_sponsor_declined": 0,
+          "unexplained_ab": 0,
+          "b_item_values": 10818150,
+          "abv_after_run_2": {
+            "pending_rows": 29,
+            "pending_item_values": 249,
+            "note": "DEST_REJECTED + HELD; the close act is refused until run_3"
+          },
+          "unexplained_abv": 0,
+          "v_values_traced_to_a_after_run_3": 10818150,
+          "rule_effect_values": {
+            "R01_AGE": 6000,
+            "R02_BMI": 61212
+          },
+          "rule_effect_system_queries": 12,
+          "rule": "every cell of A is consumed by B (MAPPED via item, unit or structure, or NEW_ITEM carried after DC-C-01) or has a proven NO_INFORMATION outcome; every value of V written by CRUCIBLE equals readback_normalize(wire_encode(transform(A))) or is a rule effect (R01, R02)"
+        },
+        "design_gap": {
+          "proposed_items": 1,
+          "max_new_items_per_study": 10,
+          "blocked": false
+        },
+        "design_changes": {
+          "final_casebook_version": {
+            "standalone": "2",
+            "resident": "8"
+          }
+        },
+        "roles": {
+          "lbloc_sites": [
+            "024",
+            "026",
+            "029",
+            "030",
+            "031",
+            "032",
+            "037",
+            "041",
+            "043",
+            "044"
+          ],
+          "iso_date_site": "044",
+          "p024_sites": [
+            "001",
+            "011",
+            "018"
+          ],
+          "label_sites": [
+            "021",
+            "025"
+          ]
+        },
+        "lbloc_date_census": {
+          "iso": 883,
+          "dmy_day_gt_12": 7137,
+          "dmy_day_eq_month": 356,
+          "dmy_ambiguous": 4104,
+          "sentinel": 0,
+          "total": 12480
+        },
+        "sites": [
+          {
+            "site": "001",
+            "country": "USA",
+            "subjects": 145
+          },
+          {
+            "site": "002",
+            "country": "ESP",
+            "subjects": 198
+          },
+          {
+            "site": "003",
+            "country": "USA",
+            "subjects": 69
+          },
+          {
+            "site": "004",
+            "country": "DEU",
+            "subjects": 185
+          },
+          {
+            "site": "005",
+            "country": "USA",
+            "subjects": 68
+          },
+          {
+            "site": "006",
+            "country": "USA",
+            "subjects": 149
+          },
+          {
+            "site": "007",
+            "country": "USA",
+            "subjects": 163
+          },
+          {
+            "site": "008",
+            "country": "USA",
+            "subjects": 77
+          },
+          {
+            "site": "009",
+            "country": "USA",
+            "subjects": 76
+          },
+          {
+            "site": "010",
+            "country": "USA",
+            "subjects": 81
+          },
+          {
+            "site": "011",
+            "country": "USA",
+            "subjects": 209
+          },
+          {
+            "site": "012",
+            "country": "USA",
+            "subjects": 73
+          },
+          {
+            "site": "013",
+            "country": "USA",
+            "subjects": 183
+          },
+          {
+            "site": "014",
+            "country": "USA",
+            "subjects": 202
+          },
+          {
+            "site": "015",
+            "country": "USA",
+            "subjects": 199
+          },
+          {
+            "site": "016",
+            "country": "USA",
+            "subjects": 107
+          },
+          {
+            "site": "017",
+            "country": "USA",
+            "subjects": 65
+          },
+          {
+            "site": "018",
+            "country": "USA",
+            "subjects": 118
+          },
+          {
+            "site": "019",
+            "country": "CAN",
+            "subjects": 114
+          },
+          {
+            "site": "020",
+            "country": "CAN",
+            "subjects": 94
+          },
+          {
+            "site": "021",
+            "country": "CAN",
+            "subjects": 63
+          },
+          {
+            "site": "022",
+            "country": "CAN",
+            "subjects": 146
+          },
+          {
+            "site": "023",
+            "country": "GBR",
+            "subjects": 87
+          },
+          {
+            "site": "024",
+            "country": "GBR",
+            "subjects": 191
+          },
+          {
+            "site": "025",
+            "country": "GBR",
+            "subjects": 63
+          },
+          {
+            "site": "026",
+            "country": "GBR",
+            "subjects": 143
+          },
+          {
+            "site": "027",
+            "country": "GBR",
+            "subjects": 147
+          },
+          {
+            "site": "028",
+            "country": "GBR",
+            "subjects": 143
+          },
+          {
+            "site": "029",
+            "country": "DEU",
+            "subjects": 144
+          },
+          {
+            "site": "030",
+            "country": "DEU",
+            "subjects": 167
+          },
+          {
+            "site": "031",
+            "country": "DEU",
+            "subjects": 91
+          },
+          {
+            "site": "032",
+            "country": "DEU",
+            "subjects": 206
+          },
+          {
+            "site": "033",
+            "country": "DEU",
+            "subjects": 71
+          },
+          {
+            "site": "034",
+            "country": "DEU",
+            "subjects": 69
+          },
+          {
+            "site": "035",
+            "country": "DEU",
+            "subjects": 215
+          },
+          {
+            "site": "036",
+            "country": "ESP",
+            "subjects": 118
+          },
+          {
+            "site": "037",
+            "country": "ESP",
+            "subjects": 150
+          },
+          {
+            "site": "038",
+            "country": "ESP",
+            "subjects": 78
+          },
+          {
+            "site": "039",
+            "country": "ESP",
+            "subjects": 73
+          },
+          {
+            "site": "040",
+            "country": "ESP",
+            "subjects": 178
+          },
+          {
+            "site": "041",
+            "country": "ESP",
+            "subjects": 109
+          },
+          {
+            "site": "042",
+            "country": "ESP",
+            "subjects": 140
+          },
+          {
+            "site": "043",
+            "country": "POL",
+            "subjects": 195
+          },
+          {
+            "site": "044",
+            "country": "POL",
+            "subjects": 105
+          },
+          {
+            "site": "045",
+            "country": "POL",
+            "subjects": 76
+          },
+          {
+            "site": "046",
+            "country": "POL",
+            "subjects": 84
+          },
+          {
+            "site": "047",
+            "country": "POL",
+            "subjects": 107
+          },
+          {
+            "site": "048",
+            "country": "POL",
+            "subjects": 66
+          }
+        ]
+      },
+      "gate_4_5": {
+        "equal": 10817901,
+        "READBACK_MISMATCH": 0,
+        "source": "crates/crucible-engine/tests/test_run_from_host.rs:1333-1360 compare_readback compares the corrective child run run_3 REHEARSED figure equal with EXPECTED.json readback_after_run_3.equal (10818150); run_2 readback.equal is 10817901"
+      },
+      "gate_5_5": {
+        "equal": 10817901,
+        "READBACK_MISMATCH": 0,
+        "RULE_EFFECT": 67206,
+        "DEST_REJECTED": 6,
+        "HELD": 23,
+        "run_2": {
+          "equal": 10817901,
+          "READBACK_MISMATCH": 0,
+          "RULE_EFFECT": 67206,
+          "DEST_REJECTED": 6,
+          "HELD": 23,
+          "system_queries": 12
+        },
+        "source": "testdata/C_massive/EXPECTED.json readback_after_run_3 and readback; crates/crucible-engine/tests/test_run_from_host.rs:1673-1677"
+      }
+    }
+  },
+  "limits": [
+    {
+      "section": "1. The target is a test double, never a real Vault",
+      "limit": "Every load, rehearsal and readback runs against `vaultsim`, a local Python double built from public documentation. CRUCIBLE has never connected to a real Vault, by design (non-interference). Behaviour of a real Vault that the public documentation does not state is unverified",
+      "where": "testdata/vaultsim/, crates/crucible-engine/src/gates.rs (run_double)"
+    },
+    {
+      "section": "1. The target is a test double, never a real Vault",
+      "limit": "The seven declared sinks are all marked `implemented: false` in the engine's own table. The engine writes a package in vaultsim's own format, written from public documentation and never validated against the real EDC Migrator, and hands it to the double; it does not run a vendor load",
+      "where": "crates/crucible-load/src/sinks.rs"
+    },
+    {
+      "section": "1. The target is a test double, never a real Vault",
+      "limit": "`sink_edc_api` and `sink_vault_objects` shape calls and parse answers, with no network transport. Library only; not checked against the real API",
+      "where": "crates/crucible-load/src/edc_api.rs, vault_objects.rs"
+    },
+    {
+      "section": "1. The target is a test double, never a real Vault",
+      "limit": "`sink_edc_internal` is an interface with a conformance suite and a test stub, for a loader only the vendor could supply",
+      "where": "crates/crucible-load/src/internal.rs"
+    },
+    {
+      "section": "1. The target is a test double, never a real Vault",
+      "limit": "The load loop and the broker sink of `crucible-load` are used only by their own tests",
+      "where": "crates/crucible-load/src/gate5.rs, broker.rs"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "The engine host reads four source profiles, with the reader the project declares: `generic_odm` (CDISC ODM 1.3.2 metadata plus SAS XPT datasets), `rave`, `inform` and `generic_csv`",
+      "where": "crates/crucible-engine/src/host.rs (\"Phase 2 reads the generic_odm profile\")"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "The Rave and InForm readers follow public documentation and are tested on synthetic sets (and the IST-1 public data in Rave shape); they were never checked against a customer export. The three test sets imitate legacy EDC exports in structure; they are not exports of those products",
+      "where": "crates/crucible-core/src/taxonomy.rs"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "Generic CSV is wired to the host; the Excel, SQLite, Parquet and ODBC readers are library only",
+      "where": "crates/crucible-pipeline/src/source/"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "`sas7bdat` is not implemented",
+      "where": "—"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "ODM item groups are not read as rows; rows come from the XPT datasets",
+      "where": "crates/crucible-pipeline/src/source/odm.rs"
+    },
+    {
+      "section": "2. Sources",
+      "limit": "A re-extraction with `previous` writes the signed diff by key; nothing reads it yet: a delta-scope run is refused and decisions are not re-targeted by key",
+      "where": "host.rs (--previous)"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "Keys are wrapped with the Windows account's DPAPI, not with a TPM",
+      "where": "crates/crucible-engine/src/keys.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The portable ZIP and the per-user MSI are built from this tree by delivery/release/make-release.ps1 and checked offline by verify-release.ps1; the MSI was not installed or run in Windows Sandbox, so the installation itself is unvalidated. The binaries are not code-signed: the delivery manifest carries sizes and BLAKE3 digests, not a signature",
+      "where": "delivery/install/wix/README.md, delivery/release/make-release.ps1, crates/xtask/src/deliver.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The firewall check of GATE 0 is reported as *Deferred*, never as passed",
+      "where": "crates/crucible-engine/src/preflight.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The binaries are not code-signed. The delivery manifest carries sizes and BLAKE3 digests, not a signature. Ed25519 signatures exist for the ledger, the sign-offs and the close act",
+      "where": "crates/xtask/src/deliver.rs, crates/crucible-ledger/src/sign.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The SQL materialisation of B needs SQLCipher, off by default: built and tested here on 2026-12-17 behind the feature, but release builds do not enable it; without it the engine refuses to write a plain database",
+      "where": "crates/crucible-pipeline/Cargo.toml (feature sqlcipher)"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "An egress broker executable (`crucible-broker`) drains the encrypted queue against the vaultsim HTTP double on 127.0.0.1 only; TLS and the certificate-name allow-list are not built, it is not in the portable bundle, and GATE 5 of the engine still loads through the double",
+      "where": "crates/crucible-load/src/broker.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The extract snapshot, profile, GATE 1 tmp runs, sealed B and decisions are encrypted with age to the project data key; package data files and readback extracts are sealed in place (the copy under tmp\\ is plaintext during the load and removed after)",
+      "where": "crates/crucible-pipeline/src/extract/mod.rs (unencrypted)"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "Every audit event is signed with the installation key (or a personal signature when the person is enrolled) and `audit verify` refuses an unsigned event",
+      "where": "crates/crucible-ledger/src/chain.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "Backup, restore, key rotation, log rotation and the purge the close act declares exist (`backup.create|restore`, `key.rotate`, `purge.execute`, `log.rotate`); the backup archive adds no encryption of its own and `backup.restore` restores only into a new folder",
+      "where": "guides/OPERATOR_GUIDE.md §9"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "`project.close` checks every criterion of docs/22 §6.2 from what the runs recorded; criteria 5 (a HELD or DEST_REJECTED row has no per-row acceptance) and 6 (no producer of REMOVALS_DECIDED) remain narrower than the design",
+      "where": "crates/crucible-core/src/close.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The three `[runtime.security]` keys cannot be turned off: a configuration that sets one to `false` is refused; the firewall check of GATE 0 is reported Deferred, never passed",
+      "where": "crates/crucible-core/src/config.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The actor is the caller's Windows account. A person can enrol a personal ECDSA P-256 signing key in the Windows software key store (not the TPM), and the acts of the reauth list need a Windows re-authentication through SSPI; signatures without an enrolled key still use the installation key",
+      "where": "crates/crucible-engine/src/pipe.rs, host.rs"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The bundle is self-contained only when built with the static C runtime (`+crt-static`) and a prepared embedded Python runtime. These are documented build-machine steps; the build operator downloads the CPython 3.12 embeddable package from python.org and supplies its SHA-256. Without them, executables built with the default dynamic CRT need the VC++ 2015-2022 Redistributable, and Auditor 2 and `vaultsim` need an external Python 3.11+",
+      "where": "delivery/install/BUILD_BUNDLE.md §1–§2, delivery/install/prepare-python-runtime.ps1"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "`[study].target_python` is passed to the process launcher as written (`gates.rs` does not resolve it), so it must be an absolute path or a name on `PATH`; a path relative to the TOML is not resolved. `target_pythonpath` is resolved relative to the configuration file",
+      "where": "crates/crucible-engine/src/gates.rs (Study::double), delivery/install/INSTALL.md §3.5"
+    },
+    {
+      "section": "3. Security and installation",
+      "limit": "The WebView2 Runtime is not included in the bundle. It is part of Windows 11; on Windows 10 the Microsoft Evergreen bootstrapper must be installed once",
+      "where": "delivery/install/INSTALL.md §2, delivery/install/BUILD_BUNDLE.md §1"
+    },
+    {
+      "section": "4. Portfolio",
+      "limit": "The host keeps the portfolio (`portfolio.add|status|plan|set|report` and the CLI verbs): the queue, holds, dependencies, waves, capacity settings and a signed report. There is no scheduler (`portfolio.run` is refused), no template library, and no work unit is estimated or admitted",
+      "where": "crates/crucible-core/src/portfolio.rs"
+    },
+    {
+      "section": "4. Portfolio",
+      "limit": "A project whose second delivering run is not a corrective child of the first is refused, not merged",
+      "where": "crates/crucible-engine/src/final_status.rs"
+    },
+    {
+      "section": "5. Interface",
+      "limit": "The interface performs the steps of a run, sets up a study (`project.create`, `extract.start`, `run.create`, `site.register`), acknowledges the required evidence before sign-off 1 (`evidence.required`, `evidence.ack`), approves and applies design changes (`design_change.approve`, `design_change.apply`), records the six kinds of decision on an active run (`row.decide`, `plan.declare`, `column.decide`, `policy.decide`, `amendment.apply`, `sponsor.signoff`), attaches external sign-offs (`signoff.attach`) and signs the close act twice (`project.close`). `migration.set`, `target.snapshot`, `run.supersede`, `contract.snapshot`, a standalone `preflight.run` and reopening a project are still done with the command line or by calling the host's methods (the interface has a method console)",
+      "where": "delivery/guides/USER_GUIDE.md §3 and §4"
+    },
+    {
+      "section": "5. Interface",
+      "limit": "`signoff.attach` takes `document_path`: the host computes the BLAKE3 of the file itself and refuses a different declared `document_hash`. There is no file picker in the interface, so the path is typed or pasted",
+      "where": "ui/crucible-ui/ui/js/views.js (closing), crates/crucible-cli/src/main.rs"
+    },
+    {
+      "section": "5. Interface",
+      "limit": "The step editor, the Kanban board and the portfolio dashboard described in `docs/10` are not implemented",
+      "where": "ui/crucible-ui-core/src/criteria.rs"
+    },
+    {
+      "section": "5. Interface",
+      "limit": "The command line covers preflight, audit verification, project create and close, extract, run creation and listing, contract snapshot and `goto`. The gate steps are host methods with no CLI verb",
+      "where": "crates/crucible-cli/src/main.rs"
+    },
+    {
+      "section": "6. Scale",
+      "limit": "On the largest test set (C_massive) the GATE 3 peak memory misses the 6 GB target of the plan: 11,243.1 MiB peak working set and 14,046.0 MB peak private commit in the resident run of 2026-12-21/22. delivery/RESULTS.md §7 and §14.2",
+      "where": "delivery/RESULTS.md §7"
+    },
+    {
+      "section": "6. Scale",
+      "limit": "The four end-to-end runs are `#[ignore]` tests because of their duration; they are run explicitly, not by `cargo test`",
+      "where": "crates/crucible-engine/tests/test_run_from_host.rs"
+    },
+    {
+      "section": "7. Validation documents",
+      "limit": "Validation was executed on the build machine on 2026-12-22 and is not signed by an independent reviewer: portable IQ 11 checks, MSI IQ 17 after install and 11 after uninstall, OQ 13 suites (1,294 passed, 0 failed, 65 ignored, 0 deviations) and PQ 14 suites (the same counts), with the end-to-end host runs recorded in delivery/RESULTS.md §14. Not done: the Windows Sandbox clean-room run (no Sandbox on that machine), a commercial certificate (a self-signed test certificate signed this build), the R_rave and I_inform PQ runs (no reader) and any run on clinical trial data, which should not be made outside the vendor's own procedures",
+      "where": "delivery/RESULTS.md, delivery/validation/IQ_PROTOCOL.md"
+    },
+    {
+      "section": "7. Validation documents",
+      "limit": "Regulatory texts other than the two cited in `docs/23` §11 have not been checked against their official source and must not be cited from this delivery",
+      "where": "README.md"
+    },
+    {
+      "section": "7. Validation documents",
+      "limit": "The SQL validation listings assume the `generic_odm` source profile and the `generic_odm/cdash-core@3` template used by B_poor (concrete dataset/column names and code lists), and the SQL is SQLite only; another profile or template needs edited SQL and code lists",
+      "where": "tools/listings/README.md (\"Honest limits\"), tools/listings/sql/"
+    },
+    {
+      "section": "8. Decisions recorded while building",
+      "limit": "Every decision and gap recorded during implementation is in IMPLEMENTATION_NOTES.md (D-1 onward). Some early entries describe gaps that were closed later; the entry that closes each one says so.",
+      "where": "IMPLEMENTATION_NOTES.md"
+    }
+  ],
+  "vision": [
+    {
+      "id": "D1",
+      "title": "Every artifact is immutable and content-addressed",
+      "sentence": "Every artifact is immutable and content-addressed. It prevents: Silent overwrites.",
+      "prevents": "Silent overwrites",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D2",
+      "title": "Nothing reads the clock or an unseeded RNG; non-determinism is limited to time",
+      "sentence": "Nothing reads the clock or an unseeded RNG; non-determinism is limited to time. It prevents: Data non-determinism.",
+      "prevents": "Data non-determinism",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D3",
+      "title": "Zero floats in decisions and zero floats for business values. (The earlier exception for SPC statistics computed in float, `docs/08` §5.0, H-94, no longer applies: SPC and the statistical discriminator were removed from scope, H-210e)",
+      "sentence": "Zero floats in decisions and zero floats for business values. (The earlier exception for SPC statistics computed in float, `docs/08` §5.0, H-94, no longer applies: SPC and the statistical discriminator were removed from scope, H-210e). It prevents: Loss of clinical precision.",
+      "prevents": "Loss of clinical precision",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D4",
+      "title": "One file per tranche, sealed per block; every write is atomic (`docs/04` §3.2)",
+      "sentence": "One file per tranche, sealed per block; every write is atomic (`docs/04` §3.2). It prevents: Mass loss on a failure.",
+      "prevents": "Mass loss on a failure",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D5",
+      "title": "`ORDER BY` on a total key before every output",
+      "sentence": "`ORDER BY` on a total key before every output. It prevents: Parallel aggregation destroys order.",
+      "prevents": "Parallel aggregation destroys order",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D6",
+      "title": "**Keyed** digests, key held off the volume",
+      "sentence": "**Keyed** digests, key held off the volume. It prevents: A plain low-entropy digest is reversed by enumeration.",
+      "prevents": "A plain low-entropy digest is reversed by enumeration",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D7",
+      "title": "Every cell of A has an address; **every cell of B has an origin**",
+      "sentence": "Every cell of A has an address; **every cell of B has an origin**. It prevents: Something escaping in either direction.",
+      "prevents": "Something escaping in either direction",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D8",
+      "title": "Defects accumulate and do not block",
+      "sentence": "Defects accumulate and do not block. It prevents: A migration stopped by dirty data.",
+      "prevents": "A migration stopped by dirty data",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D9",
+      "title": "The human decides **policies**, never rows",
+      "sentence": "The human decides **policies**, never rows. It prevents: Intervention that does not scale.",
+      "prevents": "Intervention that does not scale",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D10",
+      "title": "Ambiguity is never resolved by guessing",
+      "sentence": "Ambiguity is never resolved by guessing. It prevents: Silent corruption.",
+      "prevents": "Silent corruption",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D11",
+      "title": "**NULL, empty string and sentinel are three different things**",
+      "sentence": "**NULL, empty string and sentinel are three different things**. It prevents: Collapsing \"no data\" with \"empty data\".",
+      "prevents": "Collapsing \"no data\" with \"empty data\"",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D12",
+      "title": "Source encoding and time zone **are declared**, never guessed",
+      "sentence": "Source encoding and time zone **are declared**, never guessed. It prevents: Mojibake and offsets.",
+      "prevents": "Mojibake and offsets",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D13",
+      "title": "Decimals are handled as **exact decimals**, never f64",
+      "sentence": "Decimals are handled as **exact decimals**, never f64. It prevents: Loss of precision.",
+      "prevents": "Loss of precision",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D14",
+      "title": "The human can intervene at **any point**, and every intervention is recorded",
+      "sentence": "The human can intervene at **any point**, and every intervention is recorded. It prevents: Automation hijacking control (see `docs/11`).",
+      "prevents": "Automation hijacking control (see `docs/11`)",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D15",
+      "title": "**What was in A and what it means in B are two different layers.** A is encoded losslessly and independently of the rulepack; the interpretation lives in B",
+      "sentence": "**What was in A and what it means in B are two different layers.** A is encoded losslessly and independently of the rulepack; the interpretation lives in B. It prevents: Changing a rule changing the evidence of A (see `docs/02`).",
+      "prevents": "Changing a rule changing the evidence of A (see `docs/02`)",
+      "source": "docs/00-vision.md §5"
+    },
+    {
+      "id": "D16",
+      "title": "**No source information is lost, and no item is added without proof** (H-249). Every source column, dataset and codelist value ends in exactly one outcome: `MAPPED`, `NO_INFORMATION` (proven on 100 % of rows), `NEW_ITEM` (approved and applied design change) or `SPONSOR_DECLINED` (only by the sponsor's signed decision) (`docs/23` §3.3)",
+      "sentence": "**No source information is lost, and no item is added without proof** (H-249). Every source column, dataset and codelist value ends in exactly one outcome: `MAPPED`, `NO_INFORMATION` (proven on 100 % of rows), `NEW_ITEM` (approved and applied design change) or `SPONSOR_DECLINED` (only by the sponsor's signed decision) (`docs/23` §3.3). It prevents: A dropped column holding the medical finding; a careless addition polluting the design.",
+      "prevents": "A dropped column holding the medical finding; a careless addition polluting the design",
+      "source": "docs/00-vision.md §5"
+    }
+  ],
+  "package": [
+    {
+      "kind": "folder",
+      "path": "delivery/guides",
+      "description": "Operator, user and security guides written from the implemented system: OPERATOR_GUIDE.md, USER_GUIDE.md and SECURITY_GUIDE.md.",
+      "source": "delivery/guides/*.md (file headers)"
+    },
+    {
+      "kind": "folder",
+      "path": "delivery/install",
+      "description": "Portable bundle installation and build documentation (INSTALL.md, BUILD_BUNDLE.md), example study and role configuration, and the machine-steps and Python-runtime scripts.",
+      "source": "delivery/install/INSTALL.md §1; delivery/install/ files"
+    },
+    {
+      "kind": "folder",
+      "path": "delivery/statements",
+      "description": "The known limitations written from the code and the transparency and non-interference statement (KNOWN_LIMITATIONS.md, TRANSPARENCY.md).",
+      "source": "delivery/statements/KNOWN_LIMITATIONS.md §intro; delivery/statements/TRANSPARENCY.md"
+    },
+    {
+      "kind": "folder",
+      "path": "delivery/validation",
+      "description": "The validation package: what exists to qualify the system (IQ, OQ, PQ) and what does not.",
+      "source": "delivery/validation/VALIDATION_PACKAGE.md §1"
+    },
+    {
+      "kind": "binary",
+      "path": "bin\\crucible-engine.exe",
+      "description": "The engine host. One per machine; owns the data root and serves the local named pipe \\\\.\\pipe\\crucible.",
+      "source": "delivery/install/INSTALL.md §1"
+    },
+    {
+      "kind": "binary",
+      "path": "bin\\crucible-cli.exe",
+      "description": "The command line, a client of the host.",
+      "source": "delivery/install/INSTALL.md §1"
+    },
+    {
+      "kind": "binary",
+      "path": "bin\\crucible-ui.exe",
+      "description": "The Tauri 2 interface, when it was included in the bundle.",
+      "source": "delivery/install/INSTALL.md §1"
+    },
+    {
+      "kind": "file",
+      "path": "delivery/REBUILD.md",
+      "description": "Everything a reviewer needs to reproduce this delivery on a Windows machine, in the order to run it.",
+      "source": "delivery/REBUILD.md"
+    },
+    {
+      "kind": "folder-in-bundle",
+      "path": "runtime\\python\\",
+      "description": "The embedded CPython 3.12 interpreter, when BUNDLE.json has \"python_runtime\": true.",
+      "source": "delivery/install/INSTALL.md §1"
+    },
+    {
+      "kind": "folder-in-bundle",
+      "path": "share\\verifier-py",
+      "description": "Auditor 2, the independent Python verifier (crucible_verifier).",
+      "source": "delivery/install/INSTALL.md §1"
+    },
+    {
+      "kind": "folder-in-bundle",
+      "path": "share\\vaultsim",
+      "description": "The local Python test double of the destination (demo / simulated target only).",
+      "source": "delivery/install/INSTALL.md §1"
+    }
+  ],
+  "install": {
+    "title": "Download, verify, open, start with the demo",
+    "lead": "CRUCIBLE portable is one folder in a ZIP: no installer, no administrator rights, no registry key, no service and no firewall rule. A per-user MSI installs the same folder.",
+    "steps": [
+      "Download CRUCIBLE-portable-<version>.zip and SHA256SUMS.txt. Compare the ZIP digest (Get-FileHash .\\CRUCIBLE-portable-<version>.zip -Algorithm SHA256) with the first column of SHA256SUMS.txt, or run delivery\\release\\verify-release.ps1 -ReleaseDir <folder> once to check sums, layout, data_root marker and leaks offline.",
+      "Unzip into a local folder that is not synchronised (OneDrive, Desktop, Documents, network share): GATE 0 refuses a data root inside a synchronised folder.",
+      "Open bin\\crucible-ui.exe. The interface starts the engine host hidden from bin\\ if none answers (waiting up to 15 s); on first start the host expands %VAR% and resolves relative paths from config\\crucible.toml, creates %LOCALAPPDATA%\\CRUCIBLE\\data and its keys, writes config\\roles.toml for your account and registers the demo project prj_demo. When the host reports no studies yet, the welcome screen offers Open the demo study (prj_demo, the generated A_control example) and New study.",
+      "Closing the window never stops a run: the engine host stays in the background and a new window reuses it. To stop it, open Task Manager (Ctrl+Shift+Esc), select crucible-engine.exe and choose End task.",
+      "Alternative: per-user MSI CRUCIBLE-<version>-x64.msi installs the same folder under %LOCALAPPDATA%\\Programs\\CRUCIBLE with a Start Menu shortcut and a clean uninstall, without administrator rights and without firewall, service or HKLM changes. It keeps %LOCALAPPDATA%\\CRUCIBLE\\data on uninstall."
+    ],
+    "alternative": "The portable config\\crucible.toml carries data_root = '%LOCALAPPDATA%\\CRUCIBLE\\data', relative demo paths and first_start_project = true (registers the declared project on an empty data root); %VAR% references and relative paths resolve against the folder of the config file. The data root is outside the bundle and outside OneDrive on a normal profile.",
+    "pending_title": "Still pending",
+    "pending": [
+      "File chooser: the New study wizard and the signed-document field use the in-app file browser (fs.list). The backup and restore fields show a Browse button only when the shell provides window.__TAURI__.dialog.open; the Tauri dialog plugin is pending in the Rust shell."
+    ],
+    "shot_alt": "CRUCIBLE welcome screen when the engine host reports no projects yet, with Open the demo study and New study — capture pending (welcome.png).",
+    "notes": "Start with how a person gets the product running. The ZIP and its SHA256SUMS.txt are checked before anything is opened; verify-release.ps1 does the whole offline check at once. The folder must be local, not synchronised. Opening bin\\crucible-ui.exe is the whole first start: the interface starts the engine host hidden from bin\\ if none answers (waiting up to 15 s), and the host creates the data root and keys, writes config\\roles.toml for the starting account and registers the demo study prj_demo (first_start_project = true) when the data root has no project. Closing the window leaves the host in the background (U9); stop it in Task Manager (crucible-engine.exe). The optional per-user MSI installs the same folder under the local programs folder. Only the Tauri dialog plugin for the file chooser is still pending in the engine."
+  },
+  "new_ui": {
+    "title": "Board, plan steps and data grid",
+    "lead": "Views built from the methods the host answers (grid.page, decisions.list, plan.edit_steps, plan.preview_column, portfolio.status). The portfolio board still draws from the board methods and names the exception dashboard as not implemented instead of inventing it.",
+    "cards": [
+      {
+        "title": "Portfolio board (Kanban)",
+        "text": "One column per run stage (CREATED to CLOSED) plus ENDED for abandoned or superseded runs, and a card per study/run: state, last act, blockers and pending decisions, with search and filters. The list view stays one click away.",
+        "pending": "Reads project.list, run.list, run.state, audit.events and decisions.list. The host answers portfolio.status, but the exception-first dashboard that would show the full queue and capacity view is not drawn yet.",
+        "shot": "portfolio-board",
+        "alt": "CRUCIBLE portfolio board (Kanban) with cards placed by run stage — capture pending (portfolio-board.png)."
+      },
+      {
+        "title": "Plan steps (U5)",
+        "text": "The ordered operations of the mapping plan for each mapping, with its status and proofs, paginated so it works on a phone as well; the step editor changes the ordered steps only while the plan is unsigned (PLANNED), then the column returns to review, sign-off 1 asks for its evidence again and a re-plan keeps the edit.",
+        "shot": "plan-steps",
+        "alt": "CRUCIBLE plan steps view with ordered operations, status and proofs — capture pending (plan-steps.png)."
+      },
+      {
+        "title": "Data grid (U6)",
+        "text": "The rows of one pair served by grid.page: outcome, reason codes, address, RAW value and loaded value per legacy row, filters by pair, outcome and reason code; a held row shows its defects and the digest of its RAW values, not the values. Needs BOARD and READ_PHI and coalesces one CELL_VALUE_VIEWED event per range; before GATE 3 the view says that no transformed rows exist yet.",
+        "shot": "data-grid",
+        "alt": "CRUCIBLE data grid view with outcome and reason-code filters — capture pending (data-grid.png)."
+      }
+    ],
+    "pending_title": "Pending in the engine",
+    "pending": "The exception-first portfolio dashboard (drawn from portfolio.status) remains pending: the host answers portfolio.status and the other portfolio methods. The New study wizard and the signed-document field open an in-app file browser answered by the host (fs.list); the Windows file dialog of the backup and restore fields needs the Tauri dialog plugin, still pending in the Rust shell.",
+    "notes": "These views cover the W10 interface without inventing any host answer. The board, the plan steps, the step editor and the data grid call the methods the host answers (decisions.list, grid.page, plan.edit_steps, plan.preview_column); the host also answers portfolio.status, and only the exception dashboard and the Tauri file dialog plugin remain pending. The screenshots come from the e2e walk (tools/e2e/walk.mjs); until that run produces them the frames show the placeholder."
+  }
+}

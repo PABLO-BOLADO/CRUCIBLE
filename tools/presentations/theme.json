@@ -1,0 +1,10 @@
+{
+  "name": "CRUCIBLE",
+  "headFontFace": "Segoe UI Semibold",
+  "bodyFontFace": "Segoe UI",
+  "colors": {
+    "dk1": "16181D", "lt1": "FFFFFF", "dk2": "2A2E35", "lt2": "F2F3F5",
+    "accent1": "E8801A", "accent2": "1E7A55", "accent3": "2D3FB0", "accent4": "5F6670",
+    "accent5": "D9DCE1", "accent6": "B4232C", "hlink": "2D3FB0", "folHlink": "5F6670"
+  }
+}
