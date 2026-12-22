@@ -14,17 +14,16 @@
   no HKLM registry value is written. The data root is NOT created by the MSI: the
   portable config\crucible.toml carries
   data_root = '%LOCALAPPDATA%\CRUCIBLE\data', and the engine host creates that folder,
-  its keys and the demo project on first start (portable contract (d) in
-  COORDINATION.md). Until that engine change lands the operator creates the data root
-  and roles file as in delivery/release/QUICKSTART.md.
+  its keys and the demo project on first start. The operator can also create the data root
+  and the roles file beforehand as in delivery/release/QUICKSTART.md.
 
   Uninstall removes the installed files, the Start Menu folder and shortcut, and the
   Add/Remove Programs entry. The data root %LOCALAPPDATA%\CRUCIBLE\data is user data
   and is NOT removed by the MSI; delete it separately if the procedure requires it.
 
   Build it with the commands of README.md in this folder (or the MSI step of
-  delivery/release/make-release.ps1). It was built with WiX Toolset 5.0.2 and not
-  installed on the authoring machine (see README.md).
+  delivery/release/make-release.ps1). It was built with WiX Toolset 5.0.2 and installed,
+  first-started and uninstalled on the build machine (delivery/RESULTS.md §14.4).
 
   Preprocessor variables:
     EngineVersion  version of the package (Cargo.toml); passed with -d

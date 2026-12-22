@@ -622,7 +622,7 @@ version 8. Step roots: `3619e707…` (A_control), `b9a1685e…` (B_poor), `436e3
 `delivery\release\make-release.ps1` was run on the clean tree of `326f8da3792a` (11:09:25–11:28:21,
 1,135 s, report `make-release-report.txt`, log `%TEMP%\p14-make-release.log`) with the WiX 5.0.2 MSI,
 a newly generated `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing` (thumbprint
-`38CD07B35B854ABDFDB1111197892283C592BEB9`, self-signed, valid until 2027-12-22, private key in
+`A7A10EF6C07D90AE33511A38030171AF58B1D423`, self-signed, valid until 2027-12-22, private key in
 `C:\Users\josep\Projects\crucible-build\test-cert\`) and `-AllowUntrustedTestCertificate`.
 `make-release: PASS`; every step PASS:
 
@@ -635,7 +635,7 @@ a newly generated `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing`
 | Step | Result | Key figure |
 | --- | --- | --- |
 | (a) release executables | PASS | `crucible-engine`, `crucible-cli`, `crucible-ui` built in series with `-C target-feature=+crt-static` |
-| (e1) executables signed before packaging | PASS | `sign-test.ps1`: the three binaries carry a signature made by `38CD07B35B854ABDFDB1111197892283C592BEB9`; chain not trusted on this machine |
+| (e1) executables signed before packaging | PASS | `sign-test.ps1`: the three binaries carry a signature made by `A7A10EF6C07D90AE33511A38030171AF58B1D423`; chain not trusted on this machine |
 | (b) portable folder and ZIP | PASS | 753 files inside the ZIP (754 with the inner `SHA256SUMS.txt`) |
 | (c) `verify-release.ps1` (no MSI yet) | PASS | 9 checks: outer/inner sums, layout, data_root marker, leak scan (108 text files, clean), no secret file |
 | (d) per-user MSI | PASS | 754 files in 42 folders (36,467,672 bytes before signing) |
@@ -643,7 +643,7 @@ a newly generated `-Pfx` of the test certificate `CN=CRUCIBLE Test Code Signing`
 | (f) and (g) notes copy and final report | PASS | hashes filled, `make-release-report.txt` |
 
 IQ, run with `delivery\validation\iq_verify.ps1` on the signed artefacts (`-AllowUntrustedTestCertificate`,
-`-ExpectedSignerThumbprint 38CD07B35B854ABDFDB1111197892283C592BEB9`):
+`-ExpectedSignerThumbprint A7A10EF6C07D90AE33511A38030171AF58B1D423`):
 
 | Run | Time | Result |
 | --- | --- | --- |

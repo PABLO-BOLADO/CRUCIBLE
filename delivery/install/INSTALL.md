@@ -142,13 +142,13 @@ the data root if it can.
 CRUCIBLE opens no network socket. The "connectors" it needs are local
 read/write paths:
 
-- **Source (legacy package), read-only.** Only the `generic_odm` profile has a
-  reader: a CDISC ODM 1.3.2 metadata XML file plus SAS XPT datasets in a package
-  directory. The operator declares the location in `[source].path` (or the
-  study package). CSV, Excel, SQLite, Parquet and ODBC readers exist as library
-  code only and are not wired into the host; Rave and InForm are profile names
-  only. ODBC, if ever used, would also need the vendor driver installed
-  (`odbc32.dll` is a Windows component).
+- **Source (legacy package), read-only.** `extract.start` reads the profile the project declares:
+  `generic_odm` (CDISC ODM 1.3.2 metadata XML plus SAS XPT datasets), `rave` (ODM with the Medidata
+  `mdsol:` shape), `inform` and `generic_csv`. The operator declares the location in `[source].path`
+  (or the study package). They are tested on synthetic sets and on the public IST-1 trial data in
+  the Rave shape; none has been checked against a customer export. The Excel, SQLite, Parquet and
+  ODBC readers are library-only and have no host profile. ODBC, if ever used, would also need the
+  vendor driver installed (`odbc32.dll` is a Windows component).
 - **Destination, write.** The engine writes a package in `vaultsim`'s own
   template format (`crucible-vaultsim-template/1`), built from public
   documentation and never validated against the real EDC Migrator (and the
@@ -172,12 +172,13 @@ None of the following is in this bundle, and nothing in it changes the machine.
 default; it refuses to apply anything). The commands sketched there are for a
 disposable machine or a signed-off production install.
 
-- **Code signing.** The executables are unsigned. GATE 0 reports the
-  `dev_unsigned` profile, accepts it only with `allow_dev_unsigned = true`, and
-  marks the reports NOT VALID FOR PRODUCTION. A production installation signs
-  every executable with the publisher's certificate and pins the publisher
-  thumbprint; Authenticode verification (`WinVerifyTrust`) is not implemented
-  in this build (the probe reports `UNAVAILABLE` when a thumbprint is set).
+- **Code signing.** This delivery signs the executables and the MSI with a self-signed **test**
+  certificate (signature present, chain not trusted). Authenticode chain verification
+  (`WinVerifyTrust`) is not implemented in this build (the probe reports `UNAVAILABLE` when a
+  thumbprint is set), so GATE 0 still reports the `dev_unsigned` profile, accepts it only with
+  `allow_dev_unsigned = true`, and marks the reports NOT VALID FOR PRODUCTION. A production
+  installation signs every executable with the publisher's certificate and pins the publisher
+  thumbprint.
 - **TPM-backed key protection.** Keys (the installation signing key, project
   and idempotency keys, the archive identity) are wrapped with the Windows
   DPAPI of the account that runs the host. TPM sealing/KEK is not implemented.
@@ -187,9 +188,11 @@ disposable machine or a signed-off production install.
   rule is defence in depth).
 - **Windows Error Reporting exclusions.** GATE 0 checks the WER registry
   policy; it is not changed by the bundle.
-- **Installer, service, ACLs, backup/restore, key rotation.** There is no
-  installer, no Windows service and no IQ. Backup, restore, key rotation, log
-  rotation and execution of the purge the close act declares do not exist.
+- **Windows service, ACLs.** There is no Windows service and the MSI of
+  `delivery/install/wix/` is a per-user demonstration installer: it writes under
+  `%LOCALAPPDATA%` and HKCU only, with no firewall rule, ACL change or HKLM value. Its
+  installation qualification, and that of the portable folder, is recorded in
+  `delivery/validation/` (see `IQ_PROTOCOL.md` and `delivery/RESULTS.md` §14.4).
 
 ## 6. Building the production bundle and its Python runtime
 

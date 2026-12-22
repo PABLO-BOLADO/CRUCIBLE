@@ -352,9 +352,8 @@ pub fn deliver(root: &Path, out: &Path, with_docs: bool) -> std::io::Result<Deli
         counts.0 += 1;
         counts.1 += bytes.len() as u64;
     }
-    // The `CHECKPOINT_*.md` and `COORDINATION.md` files of the root are working
-    // files of the implementation (they name paths of the machine they were
-    // written on): they are not source and are not shipped.
+    // Working files of the implementation (they name paths of the machine they
+    // were written on) are not source and are not shipped.
 
     // 2. The plan documents, only by decision of the owner.
     if with_docs {

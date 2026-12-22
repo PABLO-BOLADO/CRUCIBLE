@@ -131,10 +131,11 @@ path:
 * no local group, no ACL custom action, no HKLM registry value, no elevation prompt;
 * **no data root creation**: `config\crucible.toml` carries the marker
   `data_root = '%LOCALAPPDATA%\CRUCIBLE\data'`; the data root, its keys and the demo project
-  `prj_demo` are created by the engine host on first start (portable contract (d) in
-  `COORDINATION.md`; `QUICKSTART.md` marks it as pending from the engine until it lands). Until then
-  the operator creates the data root and `config\roles.toml` as in `QUICKSTART.md` §3;
-* no change to the configuration file and no code signing of the executables;
+  `prj_demo` are created by the engine host on first start (verified by the first-start step of the
+  IQ, `delivery/RESULTS.md` §14.4); the operator can also create them beforehand as in
+  `QUICKSTART.md` §3;
+* no change to the configuration file; the MSI is signed after building with the test certificate
+  (`delivery/release/sign-test.ps1`) and the executables inside it are signed before packaging;
 * no removal of the data root on uninstall (it is user data; delete
   `%LOCALAPPDATA%\CRUCIBLE\data` separately if the procedure requires it).
 

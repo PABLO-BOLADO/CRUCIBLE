@@ -9,7 +9,7 @@
 //! real well-known pipe `\\.\pipe\crucible`.
 //!
 //! Two of the five checks need something a single-process test cannot provide
-//! and are covered by construction, as recorded in `CHECKPOINT_0.md`:
+//! and are covered by construction:
 //!
 //! * "a remote client is rejected" — the pipe is created with
 //!   `PIPE_REJECT_REMOTE_CLIENTS`; a remote client needs a second machine.

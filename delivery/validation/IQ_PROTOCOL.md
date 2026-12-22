@@ -6,7 +6,7 @@
 > ran on the portable folder and on the per-user MSI installed and uninstalled on the authoring machine
 > (reports `iq-report-portable.txt`, `iq-report-msi-signed.txt`, `iq-report-msi-uninstall-signed.txt` in
 > `C:\Users\josep\Projects\crucible-release-out`). The three executables and the MSI are signed with a
-> self-signed test certificate only (`38CD07B35B854ABDFDB1111197892283C592BEB9`, valid until
+> self-signed test certificate only (`A7A10EF6C07D90AE33511A38030171AF58B1D423`, valid until
 > 2027-12-22); Windows Sandbox is not available on this machine, and every step that needs a clean IQ VM
 > remains **to be executed**. No result is claimed or invented here.
 

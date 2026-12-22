@@ -1,30 +1,35 @@
 # CRUCIBLE
 
 **A deterministic, auditable migration factory for legacy EDC studies into Vault EDC.**
-It moves clinical study data from legacy EDC systems (designed for Medidata Rave, Oracle InForm and generic CDISC ODM; the generic CDISC ODM and Medidata Rave paths run through the host to the close act,
-InForm and generic CSV extract from the host) into Vault EDC casebooks, with proof that every value is accounted for (H-222, H-223).
+It moves clinical study data from legacy EDC systems (Medidata Rave, Oracle InForm, generic CDISC ODM and
+generic CSV shapes) into Vault EDC casebooks, with proof that every value is accounted for (H-222, H-223).
 
-> **Status:** implemented and run end to end on the synthetic test sets against a local test double of the
-> target; the final host runs of 2026-12-18 closed (A_control, B_poor, C_massive, N_nhanes real and seeded,
-> the injected variants) and the ones touched by the last corrections were repeated on 2026-12-21 (R_ist,
-> the 20 gate-3 tests of B_poor and the three-set resident run),
-> the portable ZIP and per-user MSI are built, signed with a test certificate and qualified, and the
-> OQ, PQ and IQ records of 2026-12-22 exist. The GATE 3 memory at the largest scale still misses the
-> 6 GB target. About 100,000 lines of Rust in seven crates, an independent verifier in Python, a Tauri 2
-> interface. The static inventory (`delivery/validation/INVENTORY_SUMMARY.json`, status `to be executed`)
-> counts **1160 cargo tests** (crates/ and ui/) and **199 pytest tests**; the executed OQ record of
-> 2026-12-22 has 1,294 passed. What is **not** implemented is listed, with the file to check, in
-> [`delivery/statements/KNOWN_LIMITATIONS.md`](delivery/statements/KNOWN_LIMITATIONS.md). The `docs/` folder is the **design**;
-> where the design and the code differ, the code and the delivery documents are what counts.
+> **Status:** implemented and run end to end on the synthetic and open test sets against a local test
+double of the target; the final host runs closed on 2026-12-18 and the ones touched by the last
+corrections were repeated on 2026-12-21 (R_ist, the 20 gate-3 tests of B_poor and the three-set
+resident run). The portable ZIP and the per-user MSI are built, signed with a test certificate and
+qualified; the IQ, OQ and PQ records of 2026-12-22 exist. About 100,000 lines of Rust in seven crates,
+an independent verifier in Python and a Tauri 2 interface. The static inventory
+(`delivery/validation/INVENTORY_SUMMARY.json`, status `to be executed`) counts **1,160 cargo tests**
+(crates/ and ui/) and **199 pytest tests**; the executed OQ record of 2026-12-22 has 1,294 passed,
+0 failed and 65 ignored. Known gaps: the GATE 3 memory at the largest scale misses the 6 GB target
+(11,243.1 MiB peak working set) and the target exercised is the test double `vaultsim`, never a real
+Vault. What is **not** implemented is listed, with the file to check, in
+[`delivery/statements/KNOWN_LIMITATIONS.md`](delivery/statements/KNOWN_LIMITATIONS.md).
+> The `docs/` folder is the **design**; where the design and the code differ, the code and the
+delivery documents are what counts.
 
 ## Start here
 
 | If you want to | Open |
 | --- | --- |
+| Read the five-minute summary | [`delivery/EXECUTIVE_SUMMARY.md`](delivery/EXECUTIVE_SUMMARY.md) |
+| Walk the product on one page | [`delivery/guide/index.html`](delivery/guide/index.html) (interactive guide, with a recorded walkthrough) |
+| Watch the project presentation | [`delivery/presentations/CRUCIBLE_project_presentation.mp4`](delivery/presentations/CRUCIBLE_project_presentation.mp4) or the deck `.pptx` beside it |
 | See a finished migration in two minutes, with no build | Serve `ui/crucible-ui/ui/` and open it in a browser ([`delivery/guides/USER_GUIDE.md`](delivery/guides/USER_GUIDE.md) §2). The list of studies opens; a recorded run opens read-only, in a guided or a technical view |
 | Know what was measured | [`delivery/RESULTS.md`](delivery/RESULTS.md) |
 | Know what it does not do | [`delivery/statements/KNOWN_LIMITATIONS.md`](delivery/statements/KNOWN_LIMITATIONS.md) |
-| Install the portable bundle | [`delivery/install/INSTALL.md`](delivery/install/INSTALL.md) |
+| Install the portable bundle (or the per-user MSI) | [`delivery/release/QUICKSTART.md`](delivery/release/QUICKSTART.md) and [`delivery/install/INSTALL.md`](delivery/install/INSTALL.md) |
 | Rebuild and re-verify everything | `cargo xtask ci`, then the end-to-end runs described in [`delivery/REBUILD.md`](delivery/REBUILD.md); the final measured figures are in [`delivery/RESULTS.md`](delivery/RESULTS.md) §14 |
 | Read the design | The documentation index below |
 
@@ -43,7 +48,7 @@ InForm and generic CSV extract from the host) into Vault EDC casebooks, with pro
 | Validation listings (`tools/listings`): 60 SQL listings (S, R, V) over a SQLite review database built from the source package, the loaded destination and the close act | Implemented, standard-library Python only |
 | Self-contained installation: a portable bundle folder assembled by `cargo xtask bundle` | Implemented; see [`delivery/install/INSTALL.md`](delivery/install/INSTALL.md) |
 | Source profiles: CDISC ODM + SAS XPT (`generic_odm`), Rave (`rave`), InForm (`inform`), generic CSV (`generic_csv`); SQLite, Parquet and ODBC readers are library only; `sas7bdat` is not implemented | Implemented and wired to the host, from public documentation, never checked against a customer export |
-| Network transport to a real target, TLS on the egress broker, TPM keys, a commercial code-signing certificate | **Not implemented**: nothing in this delivery touches a real system. `crucible-broker` sends only to the vaultsim HTTP double on `127.0.0.1` (TLS and the certificate-name allow-list are not built). The per-user MSI under `delivery/install/wix/` is built and signed with a self-signed test certificate; it installed, first-started and uninstalled cleanly in the IQ checks of 2026-12-21 (`delivery/RESULTS.md` §14.4) |
+| Network transport to a real target, TLS on the egress broker, TPM keys, a commercial code-signing certificate | **Not implemented**: nothing in this delivery touches a real system. `crucible-broker` sends only to the vaultsim HTTP double on `127.0.0.1` (TLS and the certificate-name allow-list are not built). The per-user MSI under `delivery/install/wix/` is built and signed with a self-signed test certificate; it installed, first-started and uninstalled cleanly in the IQ checks of 2026-12-22 (`delivery/RESULTS.md` §14.4) |
 | Portfolio scheduling across studies | Host `portfolio.*` methods and CLI verbs exist (`portfolio.run` refused); there is no scheduler |
 
 ## Transparency statement (H-239)
@@ -151,9 +156,14 @@ delta, go/no-go (`docs/22` §9, H-231).
 
 ## Version control
 
-**Local** Git, with no remote until an explicit decision is made to push it to GitHub. Hooks prevent
-committing **real study data**; the synthetic and open test sets under `testdata/` are committed (H-237,
-`docs/14` §3).
+**Local** Git on a single `main` branch. Hooks prevent committing **real study data**, credentials or PHI;
+the synthetic and open test sets under `testdata/` are committed (H-237, `docs/14` §3). Nothing is
+pushed to a remote by the build, test or release scripts.
+
+## Licence
+
+Copyright notice in [`LICENSE`](LICENSE); the transparency and non-interference statement is
+[`delivery/statements/TRANSPARENCY.md`](delivery/statements/TRANSPARENCY.md).
 
 ## Documentation index
 

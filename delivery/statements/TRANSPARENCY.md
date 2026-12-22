@@ -28,8 +28,9 @@ to be true.
 - It opens no network socket. The engine's dependency policy bans the HTTP and TLS crates (`deny.toml`),
   and the interface talks to the engine over a local named pipe.
 - It does not scrape, probe or load-test any service.
-- It changes nothing on the machine it runs on: there is no installer, and no step of this delivery
-  edits firewall rules, access control lists, services or the registry.
+- It changes nothing on the machine it runs on beyond its own data root and, when used, the
+  per-user MSI (writes under `%LOCALAPPDATA%` and one HKCU key with its Add/Remove entry; no
+  firewall rule, access control list, service or HKLM registry value).
 
 Any use against a real environment would be decided and run by the vendor, under its own procedures.
 

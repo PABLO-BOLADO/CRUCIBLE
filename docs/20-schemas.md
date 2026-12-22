@@ -1881,5 +1881,5 @@ The engine host is expected to serialise a package into one `package` stream (ad
 in a fixed order: `crucible_manifest.json` when the package has one, then `data/*.csv` sorted by
 name), pipe it to `vaultsim load --stdin`, and read the extract stream from
 `vaultsim extract <db> --stdout`; it must not leave package CSVs or extract CSVs in clear on
-disk. The exact integration contract (command, format, exit codes) is recorded in
-`COORDINATION.md` (block-23 session, L1 vaultsim side).
+disk. The exact integration contract (command, format, exit codes) is in `testdata/vaultsim/README.md`
+(the vaultsim side).

@@ -370,9 +370,8 @@ impl Study {
             .ok_or_else(|| invalid("study: [study].target_python is not declared"))?;
         // A relative path that names a file is resolved against the directory of
         // the configuration file, as `target_pythonpath` is, so that an installed
-        // bundle can name `..\runtime\python\python.exe` (COORDINATION.md,
-        // 2026-12-14); a bare command name is left for the launcher to find on
-        // PATH.
+        // bundle can name `..\runtime\python\python.exe`; a bare command name is
+        // left for the launcher to find on PATH.
         let python = {
             let path = Path::new(&python);
             let named = path

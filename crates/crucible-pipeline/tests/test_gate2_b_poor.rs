@@ -329,7 +329,7 @@ fn gate2_triages_the_columns_of_b_poor() {
 }
 
 #[test]
-#[ignore = "needs testdata/B_poor/source (regenerated, not committed) AND the plan of B_poor does not compile yet: a `normalize_unit` chain needs the unit as a second input of the same mapping, and the scored chain of AESPID does not produce the field's format (CHECKPOINT_3.md section 8)"]
+#[ignore = "needs testdata/B_poor/source (regenerated, not committed) AND the plan of B_poor does not compile yet: a `normalize_unit` chain needs the unit as a second input of the same mapping, and the scored chain of AESPID does not produce the field's format (see IMPLEMENTATION_NOTES.md)"]
 fn gate2_compiles_the_plan_and_runs_the_dry_run() {
     let scratch = Scratch::new("dryrun");
     let (directory, manifest) = extract(&scratch);

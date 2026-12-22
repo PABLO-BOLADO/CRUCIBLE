@@ -1156,7 +1156,7 @@ fn gate4_writes_the_package_of_the_new_casebook_version() {
         let written_now = hashes.len() - existing.len();
         println!("CASEBOOKS after={} written={written_now}", hashes.len());
         // EXPECTED.json declares 48 written (68 after). What this run writes is
-        // printed above and compared in CHECKPOINT_5.md: the difference is an
+        // printed above and compared in IMPLEMENTATION_NOTES.md: the difference is an
         // open item, not something this test hides.
         for forbidden in [
             "SEQUENCE_INVALID",
