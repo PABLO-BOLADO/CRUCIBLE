@@ -1,0 +1,144 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/lineage.v1.json",
+    "title": "crucible.lineage.v1",
+    "description": "The manifest of a lineage closure (docs/20 §11.8, H-251): B <-> A before the load, A -> B -> V after the readback. The engine and verifier-py compute the root independently and the two must be equal. The per-cell records are Parquet with keyed digests only.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "closure",
+        "plan_hash",
+        "contract_hash",
+        "readback",
+        "cells",
+        "outcomes",
+        "unexplained",
+        "root_engine",
+        "root_verifier_py",
+        "root"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.lineage.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "closure": {
+            "type": "string",
+            "enum": [
+                "ab",
+                "abv"
+            ]
+        },
+        "plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "contract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "readback": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "cells": {
+            "type": "object",
+            "required": [
+                "a",
+                "b",
+                "v"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "a": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "b": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "v": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "outcomes": {
+            "type": "object",
+            "required": [
+                "CONSUMED",
+                "NO_INFORMATION",
+                "SPONSOR_DECLINED"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "CONSUMED": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "NO_INFORMATION": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "SPONSOR_DECLINED": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "v_classes": {
+            "type": "object",
+            "required": [
+                "EQUAL",
+                "RULE_EFFECT"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "EQUAL": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "RULE_EFFECT": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "unexplained": {
+            "type": "integer",
+            "const": 0
+        },
+        "root_engine": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "root_verifier_py": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "root": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

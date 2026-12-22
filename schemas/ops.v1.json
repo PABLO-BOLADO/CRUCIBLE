@@ -1,0 +1,703 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/ops.v1.json",
+    "title": "crucible.ops.v1",
+    "description": "One value operation with its parameters (docs/04 \u00a72.11, docs/21 \u00a71): the object a plan step carries in `op`. The 17 operations are a closed list; every parameter outside this file is refused. `assign_sequence` and `assign_unscheduled` are structural derivations, not value operations, and live in the plan per (source dataset, form) pair (docs/21 \u00a70.6, \u00a70.7).",
+    "type": "object",
+    "oneOf": [
+        {
+            "type": "object",
+            "required": [
+                "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "identity"
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "trim"
+                },
+                "side": {
+                    "type": "string",
+                    "enum": [
+                        "left",
+                        "right",
+                        "both"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "cast"
+                },
+                "to": {
+                    "type": "string",
+                    "enum": [
+                        "text",
+                        "int",
+                        "decimal",
+                        "bool",
+                        "instant",
+                        "date",
+                        "time"
+                    ]
+                },
+                "scale": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 38
+                },
+                "time_unit": {
+                    "type": "string",
+                    "enum": [
+                        "s",
+                        "ms",
+                        "us",
+                        "ns"
+                    ]
+                },
+                "rounding": {
+                    "$ref": "#/$defs/rounding"
+                },
+                "decimal_sep": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1
+                },
+                "group_sep": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4
+                },
+                "true_values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "false_values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "hyphens": {
+                    "type": "string",
+                    "enum": [
+                        "keep",
+                        "to_hyphen_minus"
+                    ]
+                },
+                "utc": {
+                    "type": "boolean"
+                },
+                "format": {
+                    "type": "string",
+                    "enum": [
+                        "HH:mm"
+                    ]
+                },
+                "seconds": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "truncate"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "rules"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "parse_date"
+                },
+                "rules": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "century_pivot": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                },
+                "partial": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "un"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "rules"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "parse_timestamp"
+                },
+                "rules": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "zone": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "on_gap": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "shift_forward"
+                    ]
+                },
+                "on_fold": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "earlier",
+                        "later"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "normalize_case"
+                },
+                "to": {
+                    "type": "string",
+                    "enum": [
+                        "upper",
+                        "lower"
+                    ]
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "ascii",
+                        "unicode_simple"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "table"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "map_enum"
+                },
+                "table": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "on_missing": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "null",
+                        "passthrough"
+                    ]
+                },
+                "target": {
+                    "type": "string",
+                    "enum": [
+                        "picklist",
+                        "codelist"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "sentinels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "null_map"
+                },
+                "sentinels": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "to": {
+                    "type": "string",
+                    "enum": [
+                        "null",
+                        "sentinel"
+                    ]
+                },
+                "empty_as": {
+                    "type": "string",
+                    "enum": [
+                        "keep",
+                        "null"
+                    ]
+                },
+                "space_as": {
+                    "type": "string",
+                    "enum": [
+                        "keep",
+                        "empty",
+                        "null"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "pattern",
+                "group"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "regex_extract"
+                },
+                "pattern": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "group": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99
+                },
+                "on_no_match": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "null"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "separator",
+                "parts"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "split"
+                },
+                "separator": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "parts": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                },
+                "on_fewer": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "pad_null"
+                    ]
+                },
+                "on_more": {
+                    "type": "string",
+                    "enum": [
+                        "error",
+                        "join_last"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "separator",
+                "null_policy"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "concat"
+                },
+                "separator": {
+                    "type": "string"
+                },
+                "null_policy": {
+                    "type": "string",
+                    "enum": [
+                        "skip",
+                        "empty",
+                        "propagate"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "units",
+                "analyte",
+                "scale",
+                "rounding"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "normalize_unit"
+                },
+                "units": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "analyte": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "const": "column"
+                        },
+                        {
+                            "type": "object",
+                            "required": [
+                                "fixed"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "fixed": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        }
+                    ]
+                },
+                "scale": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 38
+                },
+                "rounding": {
+                    "$ref": "#/$defs/rounding"
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "keys",
+                "null_policy"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "to_json"
+                },
+                "keys": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "null_policy": {
+                    "type": "string",
+                    "enum": [
+                        "omit",
+                        "null"
+                    ]
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "coalesce"
+                },
+                "skip": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "null",
+                            "sentinel",
+                            "empty",
+                            "space"
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "constant"
+                },
+                "value": {
+                    "$ref": "#/$defs/const_value"
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "parent_object",
+                "match"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "resolve_ref"
+                },
+                "parent_object": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "match": {
+                    "type": "string",
+                    "enum": [
+                        "in_b",
+                        "in_v",
+                        "b_then_v"
+                    ]
+                },
+                "match_field": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "key_ops": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#"
+                    }
+                },
+                "required": {
+                    "type": "boolean"
+                }
+            }
+        },
+        {
+            "type": "object",
+            "required": [
+                "op",
+                "separator"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "op": {
+                    "type": "string",
+                    "const": "explode"
+                },
+                "separator": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "on_empty": {
+                    "type": "string",
+                    "enum": [
+                        "one_null_row",
+                        "no_rows"
+                    ]
+                },
+                "dedupe": {
+                    "type": "boolean"
+                }
+            }
+        }
+    ],
+    "$defs": {
+        "rounding": {
+            "type": "string",
+            "enum": [
+                "HALF_EVEN",
+                "HALF_UP"
+            ]
+        },
+        "const_value": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "v"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "text"
+                        },
+                        "v": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "v"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "integer"
+                        },
+                        "v": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "scale",
+                        "v"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "decimal"
+                        },
+                        "scale": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 38
+                        },
+                        "v": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "v"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "boolean"
+                        },
+                        "v": {
+                            "type": "boolean"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "v"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "const": "date"
+                        },
+                        "v": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

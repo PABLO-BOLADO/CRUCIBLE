@@ -1,0 +1,558 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/design_change.v1.json",
+    "title": "crucible.design_change.v1",
+    "description": "A proposal to add items, a form or codelist codes to the study design, with the evidence that no existing item can carry the data (docs/20 §11.7, H-249). One document per source dataset. It carries no cell values. Unlike other artifacts it names the actors, because the segregation (proposer != approver) is part of what the sponsor reviews.",
+    "type": "object",
+    "required": [
+        "schema",
+        "change_id",
+        "project_id",
+        "study",
+        "kind",
+        "source_dataset",
+        "base",
+        "items",
+        "proposed_by",
+        "external_signoffs",
+        "design_sink",
+        "applied"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.design_change.v1"
+        },
+        "change_id": {
+            "type": "string",
+            "pattern": "^dc_[0-9]+$"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "study": {
+            "type": "string"
+        },
+        "kind": {
+            "type": "string",
+            "enum": [
+                "new_items",
+                "new_form",
+                "codelist_extension"
+            ]
+        },
+        "source_dataset": {
+            "type": "string",
+            "minLength": 1
+        },
+        "base": {
+            "type": "object",
+            "required": [
+                "casebook_version",
+                "contract_hash",
+                "cde_hash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "casebook_version": {
+                    "type": "string"
+                },
+                "contract_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "cde_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        },
+        "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "$ref": "#/$defs/item"
+            }
+        },
+        "form": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "proposed_by": {
+            "type": "object",
+            "required": [
+                "sid",
+                "name",
+                "event"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "sid": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "event": {
+                    "type": "string",
+                    "format": "evt-id"
+                }
+            }
+        },
+        "external_signoffs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "reference",
+                    "role",
+                    "document_hash"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "reference": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "QA",
+                            "sponsor_data_owner",
+                            "study_designer",
+                            "UAT"
+                        ]
+                    },
+                    "document_hash": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "design_sink": {
+            "type": "string",
+            "enum": [
+                "design_change_spec",
+                "design_sink_internal",
+                "vaultsim"
+            ]
+        },
+        "applied": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "required": [
+                "casebook_version",
+                "contract_hash",
+                "verification",
+                "event"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "casebook_version": {
+                    "type": "string"
+                },
+                "contract_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "verification": {
+                    "type": "object",
+                    "required": [
+                        "result",
+                        "added",
+                        "missing",
+                        "unexpected",
+                        "altered"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "result": {
+                            "type": "string",
+                            "enum": [
+                                "EXACT",
+                                "MISMATCH"
+                            ]
+                        },
+                        "added": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "missing": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "unexpected": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "altered": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "event": {
+                    "type": "string",
+                    "format": "evt-id"
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "item": {
+            "type": "object",
+            "required": [
+                "position",
+                "source",
+                "triage",
+                "observed",
+                "search",
+                "proposed",
+                "review"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "position": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "source": {
+                    "type": "object",
+                    "required": [
+                        "dataset",
+                        "column"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "dataset": {
+                            "type": "string"
+                        },
+                        "column": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "triage": {
+                    "type": "object",
+                    "required": [
+                        "class",
+                        "checks",
+                        "reclassified_by_person",
+                        "rows_checked",
+                        "proof_hash"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "class": {
+                            "type": "string",
+                            "enum": [
+                                "EMPTY",
+                                "REDUNDANT",
+                                "TECHNICAL",
+                                "CLINICAL"
+                            ]
+                        },
+                        "checks": {
+                            "type": "object",
+                            "required": [
+                                "EMPTY",
+                                "REDUNDANT",
+                                "TECHNICAL"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "EMPTY": {
+                                    "type": "boolean"
+                                },
+                                "REDUNDANT": {
+                                    "type": "boolean"
+                                },
+                                "TECHNICAL": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "reclassified_by_person": {
+                            "type": "boolean"
+                        },
+                        "rows_checked": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "proof_hash": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    }
+                },
+                "observed": {
+                    "type": "object",
+                    "required": [
+                        "non_empty",
+                        "distinct",
+                        "max_length",
+                        "closed_set",
+                        "content_digest"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "non_empty": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "distinct": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "max_length": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "closed_set": {
+                            "type": "boolean"
+                        },
+                        "subjects": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "sites": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "content_digest": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    }
+                },
+                "search": {
+                    "type": "object",
+                    "required": [
+                        "items_scored",
+                        "transformations_tried",
+                        "top5",
+                        "evidence_hash"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "items_scored": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "transformations_tried": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "top5": {
+                            "type": "array",
+                            "maxItems": 5,
+                            "items": {
+                                "type": "object",
+                                "required": [
+                                    "form",
+                                    "item_group",
+                                    "item",
+                                    "score_bp",
+                                    "rejected_because"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "form": {
+                                        "type": "string"
+                                    },
+                                    "item_group": {
+                                        "type": "string"
+                                    },
+                                    "item": {
+                                        "type": "string"
+                                    },
+                                    "score_bp": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 10000
+                                    },
+                                    "rejected_because": {
+                                        "type": "string",
+                                        "enum": [
+                                            "hard_gate",
+                                            "score_below_min",
+                                            "codelist",
+                                            "length",
+                                            "form",
+                                            "cardinality"
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "evidence_hash": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    }
+                },
+                "proposed": {
+                    "type": "object",
+                    "required": [
+                        "placement",
+                        "item",
+                        "name_collision",
+                        "label",
+                        "type",
+                        "length",
+                        "precision",
+                        "codelist",
+                        "unit_codelist",
+                        "required",
+                        "rules"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "placement": {
+                            "type": "object",
+                            "required": [
+                                "form",
+                                "item_group",
+                                "new_form"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "form": {
+                                    "type": "string"
+                                },
+                                "item_group": {
+                                    "type": "string"
+                                },
+                                "new_form": {
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "item": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "name_collision": {
+                            "type": "boolean"
+                        },
+                        "label": {
+                            "type": "string"
+                        },
+                        "type": {
+                            "type": "string"
+                        },
+                        "length": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 0
+                        },
+                        "precision": {
+                            "type": [
+                                "object",
+                                "null"
+                            ]
+                        },
+                        "codelist": {
+                            "type": [
+                                "object",
+                                "null"
+                            ]
+                        },
+                        "unit_codelist": {
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        },
+                        "required": {
+                            "type": "boolean",
+                            "const": false
+                        },
+                        "rules": {
+                            "type": "array",
+                            "maxItems": 0
+                        }
+                    }
+                },
+                "review": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "decision",
+                            "actor",
+                            "edited",
+                            "destination",
+                            "event"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "decision": {
+                                "type": "string",
+                                "enum": [
+                                    "APPROVED",
+                                    "EDITED",
+                                    "REJECTED"
+                                ]
+                            },
+                            "actor": {
+                                "type": "object",
+                                "required": [
+                                    "sid",
+                                    "name"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "sid": {
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "edited": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ]
+                            },
+                            "destination": {
+                                "type": [
+                                    "object",
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "event": {
+                                "type": "string",
+                                "format": "evt-id"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

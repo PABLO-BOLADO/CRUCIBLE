@@ -1,0 +1,226 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/portfolio.v1.json",
+    "title": "crucible.portfolio.v1",
+    "description": "The queue, the capacity settings and the waves (docs/20 §11.5, H-232). No PHI. Written only by the engine host; study_state here is a cache, the chains are authoritative.",
+    "type": "object",
+    "required": [
+        "schema",
+        "studies",
+        "capacity",
+        "design_guard",
+        "waves"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.portfolio.v1"
+        },
+        "studies": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "project_id",
+                    "source_profile",
+                    "template",
+                    "priority",
+                    "wave",
+                    "depends_on",
+                    "target_cutover",
+                    "hold",
+                    "study_state",
+                    "blocked_from"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "project_id": {
+                        "type": "string",
+                        "format": "prj-id"
+                    },
+                    "source_profile": {
+                        "type": "string",
+                        "enum": [
+                            "rave",
+                            "inform",
+                            "generic_odm",
+                            "generic_csv"
+                        ]
+                    },
+                    "template": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "priority": {
+                        "type": "integer"
+                    },
+                    "wave": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "depends_on": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "project_id",
+                                "state"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "project_id": {
+                                    "type": "string",
+                                    "format": "prj-id"
+                                },
+                                "state": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "target_cutover": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "hold": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "reason"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "reason": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "study_state": {
+                        "type": "string",
+                        "enum": [
+                            "INTAKE",
+                            "PROFILED",
+                            "MAPPED",
+                            "SIGNED_OFF_1",
+                            "REHEARSED",
+                            "SIGNED_OFF_2",
+                            "CUTOVER",
+                            "RECONCILED",
+                            "CLOSED",
+                            "BLOCKED"
+                        ]
+                    },
+                    "blocked_from": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            }
+        },
+        "capacity": {
+            "type": "object",
+            "required": [
+                "max_parallel_runs",
+                "cpu_workers",
+                "memory_gib",
+                "disk_reserve_gib",
+                "api_budget_share",
+                "max_share",
+                "park_after_minutes",
+                "batch_max_studies"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "max_parallel_runs": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "cpu_workers": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "memory_gib": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "disk_reserve_gib": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "api_budget_share": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                },
+                "max_share": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                },
+                "park_after_minutes": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "batch_max_studies": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "design_guard": {
+            "type": "object",
+            "required": [
+                "max_new_items_per_study"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "max_new_items_per_study": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "waves": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "wave",
+                    "window"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "wave": {
+                        "type": "string"
+                    },
+                    "window": {
+                        "type": "object",
+                        "required": [
+                            "from",
+                            "to"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "from": {
+                                "type": "string"
+                            },
+                            "to": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

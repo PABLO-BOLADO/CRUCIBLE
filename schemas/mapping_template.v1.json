@@ -1,0 +1,318 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/mapping_template.v1.json",
+    "title": "crucible.mapping_template.v1",
+    "description": "A versioned mapping for a source profile and a CDASH-aligned form set (docs/20 §11.3, H-227). It carries no PHI: codelist maps hold only controlled terms of the design, never a free-text value seen in a study.",
+    "type": "object",
+    "required": [
+        "schema",
+        "template",
+        "version",
+        "predecessor",
+        "source_profile",
+        "form_set",
+        "structure",
+        "study_bindings",
+        "items",
+        "unions",
+        "codelist_maps",
+        "approved_exclusions",
+        "design_additions_seen",
+        "evidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.mapping_template.v1"
+        },
+        "template": {
+            "type": "string",
+            "pattern": "^[a-z_]+/[a-z0-9-]+$"
+        },
+        "version": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "predecessor": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "source_profile": {
+            "type": "string",
+            "enum": [
+                "rave",
+                "inform",
+                "generic_odm",
+                "generic_csv"
+            ]
+        },
+        "form_set": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "rulepack_seed": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "structure": {
+            "type": "object"
+        },
+        "study_bindings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "entry",
+                    "source",
+                    "target",
+                    "ops"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "entry": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "source": {
+                        "type": "object",
+                        "required": [
+                            "dataset",
+                            "column",
+                            "match"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "dataset": {
+                                "type": "string"
+                            },
+                            "column": {
+                                "type": "string"
+                            },
+                            "match": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "target": {
+                        "type": "object",
+                        "required": [
+                            "form",
+                            "item_group",
+                            "item"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "form": {
+                                "type": "string"
+                            },
+                            "item_group": {
+                                "type": "string"
+                            },
+                            "item": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "ops": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "unit": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "unions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "form",
+                    "sources"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "form": {
+                        "type": "string"
+                    },
+                    "sources": {
+                        "type": "array",
+                        "minItems": 2,
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "codelist_maps": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "item",
+                    "map"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "item": {
+                        "type": "string"
+                    },
+                    "map": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "approved_exclusions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "source",
+                    "reason_code",
+                    "triage",
+                    "loss_register_text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "source": {
+                        "type": "object",
+                        "required": [
+                            "dataset",
+                            "column"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "dataset": {
+                                "type": "string"
+                            },
+                            "column": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "reason_code": {
+                        "type": "string"
+                    },
+                    "triage": {
+                        "type": "string",
+                        "enum": [
+                            "EMPTY",
+                            "REDUNDANT",
+                            "TECHNICAL"
+                        ]
+                    },
+                    "function": {
+                        "type": "string"
+                    },
+                    "loss_register_text": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "design_additions_seen": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "source",
+                    "added",
+                    "design_change",
+                    "studies"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "source": {
+                        "type": "object"
+                    },
+                    "added": {
+                        "type": "object",
+                        "required": [
+                            "form",
+                            "item_group",
+                            "item",
+                            "label",
+                            "type"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "form": {
+                                "type": "string"
+                            },
+                            "item_group": {
+                                "type": "string"
+                            },
+                            "item": {
+                                "type": "string"
+                            },
+                            "label": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "design_change": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "studies": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                }
+            }
+        },
+        "evidence": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "project_id",
+                    "plan_hash"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "project_id": {
+                        "type": "string",
+                        "format": "prj-id"
+                    },
+                    "plan_hash": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

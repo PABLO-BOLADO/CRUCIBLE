@@ -1,0 +1,124 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/dest_response.v1.json",
+    "title": "crucible.dest_response.v1",
+    "description": "The destination's answer to a batch (docs/20 §9.2). Stored encrypted: the destination's message may repeat the values that were sent. Only its hash stays in the chain.",
+    "type": "object",
+    "required": [
+        "schema",
+        "batch_id",
+        "batch_hash",
+        "attempts",
+        "remote_id_checked",
+        "rate",
+        "results"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.dest_response.v1"
+        },
+        "batch_id": {
+            "type": "string",
+            "pattern": "^bat_[0-9]+$"
+        },
+        "batch_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "attempts": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "remote_id_checked": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "rate": {
+            "type": "object",
+            "required": [
+                "burst_remaining",
+                "response_delay_ms"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "burst_remaining": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0
+                },
+                "response_delay_ms": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0
+                }
+            }
+        },
+        "results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "idempotency_key",
+                    "status",
+                    "remote_id",
+                    "error"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "idempotency_key": {
+                        "type": "string",
+                        "format": "cr1-key"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "created",
+                            "updated",
+                            "unchanged",
+                            "rejected",
+                            "found",
+                            "not_found",
+                            "not_sent"
+                        ]
+                    },
+                    "remote_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "error": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "code",
+                            "message"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

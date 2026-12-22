@@ -1,0 +1,177 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/dest_batch.v1.json",
+    "title": "crucible.dest_batch.v1",
+    "description": "A batch built by a worker for the egress-broker (docs/20 §9.1). Destination fields only: never shadow columns or anything from the extract. Idempotency keys are unique within the batch.",
+    "type": "object",
+    "required": [
+        "schema",
+        "batch_id",
+        "run_id",
+        "identity",
+        "identity_hash",
+        "sink",
+        "operation",
+        "object",
+        "plan_hash",
+        "tranches",
+        "records",
+        "query"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.dest_batch.v1"
+        },
+        "batch_id": {
+            "type": "string",
+            "pattern": "^bat_[0-9]+$"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "identity": {
+            "type": "string",
+            "enum": [
+                "prod",
+                "test"
+            ]
+        },
+        "identity_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "sink": {
+            "type": "string",
+            "enum": [
+                "sink_edc_migrator_package",
+                "sink_edc_api",
+                "sink_edc_internal",
+                "sink_vault_objects",
+                "sink_file",
+                "sink_sql",
+                "sink_generic"
+            ]
+        },
+        "operation": {
+            "type": "string",
+            "enum": [
+                "create",
+                "upsert",
+                "exists",
+                "lookup",
+                "read_back",
+                "sample",
+                "delete"
+            ]
+        },
+        "object": {
+            "type": "string",
+            "minLength": 1
+        },
+        "plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "tranches": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "records": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "idempotency_key",
+                    "fields"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "idempotency_key": {
+                        "type": "string",
+                        "format": "cr1-key"
+                    },
+                    "structural_key": {
+                        "type": "object",
+                        "required": [
+                            "site",
+                            "subject",
+                            "event_group",
+                            "event_group_seq",
+                            "event",
+                            "form",
+                            "form_seq",
+                            "item_group",
+                            "item_group_seq"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "site": {
+                                "type": "string"
+                            },
+                            "subject": {
+                                "type": "string"
+                            },
+                            "event_group": {
+                                "type": "string"
+                            },
+                            "event_group_seq": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "event": {
+                                "type": "string"
+                            },
+                            "form": {
+                                "type": "string"
+                            },
+                            "form_seq": {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            "item_group": {
+                                "type": "string"
+                            },
+                            "item_group_seq": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        }
+                    },
+                    "fields": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "query": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "required": [
+                "field",
+                "values"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "field": {
+                    "type": "string"
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

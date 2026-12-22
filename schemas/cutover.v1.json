@@ -1,0 +1,153 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/cutover.v1.json",
+    "title": "crucible.cutover.v1",
+    "description": "The go/no-go record of a production cutover (docs/20 §3.7, H-189). ts_unix_ms and the actor are in the GO_NO_GO_RECORDED event, not in the document. It carries no cell values.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "approval_gate4",
+        "source_freeze_ref",
+        "final_extract_hash",
+        "source_fingerprint_event",
+        "load_window",
+        "calendar_check",
+        "decision"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.cutover.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "approval_gate4": {
+            "type": "string",
+            "format": "evt-id"
+        },
+        "source_freeze_ref": {
+            "type": "object",
+            "required": [
+                "declared_by",
+                "reference"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "declared_by": {
+                    "type": "string"
+                },
+                "reference": {
+                    "type": "string"
+                }
+            }
+        },
+        "portfolio_wave": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "final_extract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "source_fingerprint_event": {
+            "type": "string",
+            "format": "evt-id"
+        },
+        "load_window": {
+            "type": "object",
+            "required": [
+                "planned_hours",
+                "measured_records_per_hour",
+                "measured_api_hours"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "planned_hours": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "measured_records_per_hour": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "measured_api_hours": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(\\.[0-9]+)?$"
+                }
+            }
+        },
+        "calendar_check": {
+            "type": "object",
+            "required": [
+                "general_release_conflict"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "general_release_conflict": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "destination_access_control": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "configuration_mode",
+                "study_migration_mode"
+            ]
+        },
+        "rollback_criteria": {
+            "type": "string"
+        },
+        "checklist": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "item",
+                    "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "item": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "communications_log": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "format": "b3-digest"
+            }
+        },
+        "decision": {
+            "type": "string",
+            "enum": [
+                "GO",
+                "NO_GO"
+            ]
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

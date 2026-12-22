@@ -1,0 +1,488 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/plan.v1.json",
+    "title": "crucible.plan.v1",
+    "description": "The contract between GATE 2, GATE 3, the two auditors and verifier-py (docs/20 §2). Auditor 2 interprets it directly from this JSON. plan_hash is the hash of the document without pairs[].policies and pairs[].policy_hash.",
+    "type": "object",
+    "required": [
+        "schema",
+        "plan_id",
+        "plan_version",
+        "inputs",
+        "objects",
+        "load_order",
+        "predicted"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.plan.v1"
+        },
+        "plan_id": {
+            "type": "string",
+            "pattern": "^plan_[0-9]+$"
+        },
+        "plan_version": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "parents": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "format": "b3-digest"
+            }
+        },
+        "inputs": {
+            "type": "object",
+            "required": [
+                "extract_hash",
+                "contract_hash",
+                "contract_full_hash",
+                "v_sample_hash",
+                "v_lookup_hash",
+                "rulepack_hash",
+                "config_hash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "extract_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "contract_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "contract_full_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "v_sample_hash": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "b3-digest"
+                },
+                "v_lookup_hash": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "b3-digest"
+                },
+                "rulepack_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "config_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        },
+        "objects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "target",
+                    "form",
+                    "sources",
+                    "idempotency",
+                    "pairs"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "form": {
+                        "type": "string",
+                        "enum": [
+                            "table_to_object",
+                            "object_split",
+                            "object_union"
+                        ]
+                    },
+                    "sources": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "table",
+                                "union_tag",
+                                "natural_key"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "table": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "union_tag": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "natural_key": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "union_dedupe": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "required": [
+                            "by",
+                            "prefer"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "by": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "prefer": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "idempotency": {
+                        "type": "object",
+                        "required": [
+                            "field",
+                            "mode"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "field": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "mode": {
+                                "type": "string",
+                                "enum": [
+                                    "structural",
+                                    "hash",
+                                    "natural"
+                                ]
+                            }
+                        }
+                    },
+                    "pairs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/pair"
+                        }
+                    }
+                }
+            }
+        },
+        "load_order": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "predicted": {
+            "type": "object",
+            "required": [
+                "manual_review_count",
+                "coverage_ppm"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "manual_review_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "coverage_ppm": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "pair": {
+            "type": "object",
+            "required": [
+                "pair",
+                "columns",
+                "dropped",
+                "policies",
+                "policy_hash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "pair": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "row_scope": {
+                    "type": "string",
+                    "enum": [
+                        "decided_supplemental"
+                    ]
+                },
+                "structure": {
+                    "type": "object"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/column"
+                    }
+                },
+                "dropped": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/dropped"
+                    }
+                },
+                "policies": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "policy_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        },
+        "column": {
+            "type": "object",
+            "required": [
+                "mapping_id",
+                "source",
+                "target",
+                "disposition",
+                "status",
+                "score_bp",
+                "margin_bp",
+                "ops",
+                "lossy",
+                "expected_conformance_bp",
+                "evidence_hash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "mapping_id": {
+                    "type": "string",
+                    "pattern": "^m_[0-9]+$"
+                },
+                "source": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "target": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "part_targets": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "template": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "required": [
+                        "id",
+                        "entry"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "entry": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "disposition": {
+                    "type": "string",
+                    "enum": [
+                        "mapped",
+                        "concatenated",
+                        "split",
+                        "reference",
+                        "json_parked",
+                        "dropped",
+                        "deferred",
+                        "value_set_extension",
+                        "multiplexed"
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "PROPOSED",
+                        "AUTO_APPROVED",
+                        "NEEDS_REVIEW",
+                        "APPROVED",
+                        "REJECTED",
+                        "DEFERRED"
+                    ]
+                },
+                "score_bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                },
+                "margin_bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                },
+                "ops": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "op"
+                        ],
+                        "additionalProperties": {
+                            "type": [
+                                "string",
+                                "integer",
+                                "boolean",
+                                "null",
+                                "array",
+                                "object"
+                            ]
+                        },
+                        "properties": {
+                            "op": {
+                                "type": "string",
+                                "enum": [
+                                    "identity",
+                                    "trim",
+                                    "cast",
+                                    "parse_date",
+                                    "parse_timestamp",
+                                    "normalize_case",
+                                    "map_enum",
+                                    "null_map",
+                                    "regex_extract",
+                                    "split",
+                                    "concat",
+                                    "normalize_unit",
+                                    "to_json",
+                                    "coalesce",
+                                    "constant",
+                                    "resolve_ref",
+                                    "explode"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "lossy": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "op",
+                            "loses"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "op": {
+                                "type": "string"
+                            },
+                            "loses": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "expected_conformance_bp": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                },
+                "evidence_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        },
+        "dropped": {
+            "type": "object",
+            "required": [
+                "source",
+                "reason_code",
+                "content_digest"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "source": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "reason_code": {
+                    "type": "string"
+                },
+                "content_digest": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "outcome": {
+                    "type": "string",
+                    "enum": [
+                        "MAPPED",
+                        "NO_INFORMATION",
+                        "NEW_ITEM",
+                        "SPONSOR_DECLINED"
+                    ]
+                },
+                "triage": {
+                    "type": "string",
+                    "enum": [
+                        "EMPTY",
+                        "REDUNDANT",
+                        "TECHNICAL",
+                        "CLINICAL"
+                    ]
+                },
+                "proof_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        }
+    }
+}

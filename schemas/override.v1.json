@@ -1,0 +1,88 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/override.v1.json",
+    "title": "crucible.override.v1",
+    "description": "A policy or an override (docs/20 §4). No actor or timestamp in the document: the author and the time are in the OVERRIDE_RECORDED event that registers it, which points to the hash of this document.",
+    "type": "object",
+    "required": [
+        "schema",
+        "override_id",
+        "plan_id",
+        "pair",
+        "original_proposal",
+        "action",
+        "revokes",
+        "reason_code",
+        "reason_text",
+        "evidence_hash"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.override.v1"
+        },
+        "override_id": {
+            "type": "string",
+            "pattern": "^ovr_[0-9]+$"
+        },
+        "plan_id": {
+            "type": "string",
+            "pattern": "^plan_[0-9]+$"
+        },
+        "pair": {
+            "type": "string",
+            "minLength": 1
+        },
+        "mapping_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "pattern_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "original_proposal": {
+            "type": "object"
+        },
+        "action": {
+            "type": "string",
+            "enum": [
+                "ACCEPT",
+                "REJECT",
+                "REPLACE_TARGET",
+                "CHANGE_OPS",
+                "MARK_DROPPED",
+                "DEFER",
+                "MARK_QUARANTINE",
+                "MAP_NULL",
+                "MAP_SENTINEL",
+                "REJECT_BLOCK"
+            ]
+        },
+        "revokes": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "reason_code": {
+            "type": "string"
+        },
+        "reason_text": {
+            "type": "string"
+        },
+        "evidence_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

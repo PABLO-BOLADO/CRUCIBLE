@@ -1,0 +1,126 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/report.v1.json",
+    "title": "crucible.report.v1",
+    "description": "The signed report (docs/20 §6). The PDF/A is a rendering of the same JSON and is registered by hash. The mandatory sections are fixed and in order; section 8 was removed with SPC (H-210e) and its number is kept.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "engine_version",
+        "verifier_py_version",
+        "target_kind",
+        "sections"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.report.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "engine_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "verifier_py_version": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "target_kind": {
+            "type": "string",
+            "enum": [
+                "simulated",
+                "vendor_test",
+                "vendor_production"
+            ]
+        },
+        "extract_hash": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "plan_hash": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "contract_hash": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "cover": {
+            "type": "object",
+            "required": [
+                "not_valid_for_production"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "not_valid_for_production": {
+                    "type": "boolean"
+                },
+                "banner": {
+                    "type": "string"
+                }
+            }
+        },
+        "sections": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "items": {
+                "type": "object",
+                "required": [
+                    "number",
+                    "title",
+                    "content"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "number": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "content": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": [
+                                "string",
+                                "integer",
+                                "boolean",
+                                "null",
+                                "array",
+                                "object"
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

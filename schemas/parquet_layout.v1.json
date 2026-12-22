@@ -1,0 +1,162 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/parquet_layout.v1.json",
+    "title": "crucible.parquet_layout.v1",
+    "description": "The sidecar index of an encrypted Parquet file (docs/20 §10.4, H-200): one age stream per row group plus one for the head and one for the footer. The file is not the layout: the layout is normative for the columns (docs/20 §10.1) and the WriterProperties (docs/20 §10.2); this document is the index that lets a reader decrypt only the row groups it needs.",
+    "type": "object",
+    "required": [
+        "schema",
+        "layout",
+        "file",
+        "file_plain_b3",
+        "writer_properties",
+        "streams"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.parquet_layout.v1"
+        },
+        "layout": {
+            "type": "string",
+            "const": "crucible.parquet_layout.v1"
+        },
+        "file": {
+            "type": "string",
+            "minLength": 1
+        },
+        "file_plain_b3": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "writer_properties": {
+            "type": "object",
+            "required": [
+                "writer_version",
+                "compression",
+                "dictionary",
+                "statistics",
+                "column_index",
+                "bloom_filters",
+                "rows_per_group",
+                "data_page_limit",
+                "created_by",
+                "key_value_metadata",
+                "sort_columns"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "writer_version": {
+                    "type": "string",
+                    "const": "1.0"
+                },
+                "compression": {
+                    "type": "string",
+                    "const": "ZSTD(3)"
+                },
+                "dictionary": {
+                    "type": "string",
+                    "const": "ENABLED_FALLBACK_PLAIN"
+                },
+                "statistics": {
+                    "type": "boolean",
+                    "const": false
+                },
+                "column_index": {
+                    "type": "boolean",
+                    "const": false
+                },
+                "bloom_filters": {
+                    "type": "boolean",
+                    "const": false
+                },
+                "rows_per_group": {
+                    "type": "integer",
+                    "const": 65536
+                },
+                "data_page_limit": {
+                    "type": "integer",
+                    "const": 1048576
+                },
+                "created_by": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "key_value_metadata": {
+                    "type": "object",
+                    "required": [
+                        "crucible.layout"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "crucible.layout": {
+                            "type": "string",
+                            "const": "crucible.parquet_layout.v1"
+                        }
+                    }
+                },
+                "sort_columns": {
+                    "type": "array",
+                    "maxItems": 0
+                }
+            }
+        },
+        "streams": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "kind",
+                    "ordinal",
+                    "first_row",
+                    "rows",
+                    "offset",
+                    "length",
+                    "plain_length",
+                    "plain_b3"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "head",
+                            "row_group",
+                            "footer"
+                        ]
+                    },
+                    "ordinal": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "first_row": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "offset": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                    },
+                    "length": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                    },
+                    "plain_length": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                    },
+                    "plain_b3": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        }
+    }
+}

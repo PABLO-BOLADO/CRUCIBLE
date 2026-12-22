@@ -1,0 +1,159 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/contract_snapshot.v1.json",
+    "title": "crucible.contract_snapshot.v1",
+    "description": "The contract of one identity, frozen by a run at runs/<run_id>/contract/<identity>/contract.json (docs/20 §8, docs/04 GATE 0 #6). docs/20 defines the path but no schema: this is the answer of IMPLEMENTATION_NOTES.md Q-49. With the EDC sinks the contract is the casebook design (docs/05 §1.6, H-226): the vendor CDE file is kept as received, the normalised cde.json is written next to it, and contract_hash covers the canonical design plus the pinned API version (docs/05 §1.0).",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "identity",
+        "identity_hash",
+        "contract_hash",
+        "api_version",
+        "casebook_version",
+        "sink",
+        "cde_vendor",
+        "cde_normalised",
+        "sds",
+        "counts"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.contract_snapshot.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "identity": {
+            "type": "string",
+            "enum": [
+                "test",
+                "prod"
+            ]
+        },
+        "identity_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "contract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "api_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "casebook_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "sink": {
+            "type": "string",
+            "enum": [
+                "sink_edc_migrator_package",
+                "sink_edc_api",
+                "sink_edc_internal",
+                "sink_vault_objects",
+                "sink_file",
+                "sink_sql",
+                "sink_generic"
+            ]
+        },
+        "cde_vendor": {
+            "$ref": "#/$defs/file"
+        },
+        "cde_normalised": {
+            "$ref": "#/$defs/file"
+        },
+        "sds": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/file"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "counts": {
+            "type": "object",
+            "required": [
+                "event_groups",
+                "events",
+                "forms",
+                "item_groups",
+                "items",
+                "codelists",
+                "rules"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "event_groups": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "events": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "forms": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "item_groups": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "items": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "codelists": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "rules": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "file": {
+            "type": "object",
+            "required": [
+                "path",
+                "bytes",
+                "plain_b3"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "plain_b3": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        }
+    }
+}

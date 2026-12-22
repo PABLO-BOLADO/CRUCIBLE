@@ -1,0 +1,84 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/rebaseline.v1.json",
+    "title": "crucible.rebaseline.v1",
+    "description": "Links the manifest of a tranche made with the old plan to the new plan, with proof that the output does not change (docs/20 §3.4, H-76). Signed.",
+    "type": "object",
+    "required": [
+        "schema",
+        "tranche",
+        "old_manifest",
+        "old_plan_hash",
+        "new_plan_hash",
+        "old_policy_hash",
+        "new_policy_hash",
+        "exec_hash",
+        "proof"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.rebaseline.v1"
+        },
+        "tranche": {
+            "type": "string",
+            "minLength": 1
+        },
+        "old_manifest": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "old_plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "new_plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "old_policy_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "new_policy_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "exec_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "proof": {
+            "type": "object",
+            "required": [
+                "method",
+                "col_digests_equal",
+                "coverage_counts_equal",
+                "rows_equal"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "method": {
+                    "type": "string",
+                    "const": "recount"
+                },
+                "col_digests_equal": {
+                    "type": "boolean",
+                    "const": true
+                },
+                "coverage_counts_equal": {
+                    "type": "boolean",
+                    "const": true
+                },
+                "rows_equal": {
+                    "type": "boolean",
+                    "const": true
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

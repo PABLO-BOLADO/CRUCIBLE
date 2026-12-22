@@ -1,0 +1,105 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/block_manifest.v1.json",
+    "title": "crucible.block_manifest.v1",
+    "description": "Written only when the block is sealed (docs/20 §3.2). Lists the manifests of its tranches with the Merkle root over them, the verdicts of the two auditors with their commitment, and the arbitration result. Signed.",
+    "type": "object",
+    "required": [
+        "schema",
+        "block",
+        "tranches",
+        "tranches_root",
+        "verdict_a1",
+        "verdict_a1_commit",
+        "verdict_a2",
+        "arbitration"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.block_manifest.v1"
+        },
+        "block": {
+            "type": "string",
+            "pattern": "^[^/]+/[^/]+/b[0-9A-Z]+$"
+        },
+        "tranches": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "tranche",
+                    "manifest",
+                    "exec_hash"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "tranche": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "manifest": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "exec_hash": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "tranches_root": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "verdict_a1": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "PASS",
+                "FAIL"
+            ]
+        },
+        "verdict_a1_commit": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "verdict_a2": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "PASS",
+                "FAIL"
+            ]
+        },
+        "arbitration": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "SOURCE_DATA",
+                "TRANSFORMER_BUG",
+                "INTERPRETER_BUG",
+                "PLAN_BUG",
+                "UNKNOWN"
+            ]
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

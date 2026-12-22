@@ -1,0 +1,181 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/run_manifest.v1.json",
+    "title": "crucible.run_manifest.v1",
+    "description": "The run's manifest (docs/20 §3.3): run_hash = hash of the plan's inputs + plan_hash + the set of policy_hash + engine_version; the list of sealed blocks with the exec_hash of each tranche; the global root of the chains; the registered external anchors; the sign-offs and the egress attestation. Signed.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "engine_version",
+        "run_hash",
+        "blocks",
+        "chain_root",
+        "anchors",
+        "signoffs",
+        "egress_attestation"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.run_manifest.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "engine_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "run_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "blocks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "block",
+                    "manifest",
+                    "tranches"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "block": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "manifest": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "tranches": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "tranche",
+                                "exec_hash"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "tranche": {
+                                    "type": "string"
+                                },
+                                "exec_hash": {
+                                    "type": "string",
+                                    "format": "b3-digest"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "chain_root": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "anchors": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "event_id",
+                    "global_root",
+                    "heads"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "event_id": {
+                        "type": "string",
+                        "format": "evt-id"
+                    },
+                    "global_root": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "heads": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "chain",
+                                "seq",
+                                "head"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "chain": {
+                                    "type": "string"
+                                },
+                                "seq": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "head": {
+                                    "type": "string",
+                                    "format": "b3-digest"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "signoffs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "gate",
+                    "event_id",
+                    "over"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "gate": {
+                        "type": "string",
+                        "enum": [
+                            "GATE_2_EVALUATION",
+                            "GATE_4_RECONCILIATION"
+                        ]
+                    },
+                    "event_id": {
+                        "type": "string",
+                        "format": "evt-id"
+                    },
+                    "over": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "egress_attestation": {
+            "type": [
+                "object",
+                "null"
+            ]
+        },
+        "target_kind": {
+            "type": "string",
+            "enum": [
+                "simulated",
+                "vendor_test",
+                "vendor_production"
+            ]
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,119 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/intervention.v1.json",
+    "title": "crucible.intervention.v1",
+    "description": "A manual intervention (docs/20 §5). Stored encrypted: it carries the corrected value and free text, which may be PHI. Author and time are in the MANUAL_INTERVENTION event.",
+    "type": "object",
+    "required": [
+        "schema",
+        "intervention_id",
+        "scope",
+        "action",
+        "reason_code",
+        "reason_text",
+        "before_hash"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.intervention.v1"
+        },
+        "intervention_id": {
+            "type": "string",
+            "pattern": "^int_[0-9]+$"
+        },
+        "scope": {
+            "type": "object",
+            "required": [
+                "kind",
+                "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "enum": [
+                        "b_field",
+                        "a_row",
+                        "block",
+                        "tranche"
+                    ]
+                },
+                "object": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "union_tag": {
+                    "type": "string"
+                },
+                "key_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "idx": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "field": {
+                    "type": "string"
+                },
+                "addr_hint": {
+                    "type": "string"
+                }
+            }
+        },
+        "action": {
+            "type": "string",
+            "enum": [
+                "CORRECT",
+                "QUARANTINE",
+                "RELEASE_QUARANTINE",
+                "FORCE_TRANCHE",
+                "REOPEN",
+                "SKIP",
+                "BLOCK"
+            ]
+        },
+        "value": {
+            "type": "object",
+            "required": [
+                "layer",
+                "kind"
+            ],
+            "additionalProperties": {
+                "type": [
+                    "string",
+                    "integer",
+                    "boolean",
+                    "null"
+                ]
+            },
+            "properties": {
+                "layer": {
+                    "type": "string",
+                    "enum": [
+                        "raw",
+                        "interp"
+                    ]
+                },
+                "kind": {
+                    "type": "string"
+                }
+            }
+        },
+        "reason_code": {
+            "type": "string"
+        },
+        "reason_text": {
+            "type": "string"
+        },
+        "before_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crucible.invalid/schemas/backup.v1.json",
+  "title": "crucible.backup.v1",
+  "description": "The signed manifest of a backup archive of the data root (docs/14 §12, docs/20 §8, W7). It lists every copied file with its digest and the head of each project chain.",
+  "type": "object",
+  "required": [
+    "schema",
+    "created_unix_ms",
+    "chain_heads",
+    "files",
+    "files_root",
+    "signing_public_key"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "crucible.backup.v1"
+    },
+    "created_unix_ms": {
+      "type": "integer"
+    },
+    "chain_heads": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "format": "b3-digest"
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "b3"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "b3": {
+            "type": "string",
+            "format": "b3-digest"
+          }
+        }
+      }
+    },
+    "files_root": {
+      "type": "string",
+      "format": "b3-digest"
+    },
+    "signing_public_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

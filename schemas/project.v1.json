@@ -1,0 +1,244 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/project.v1.json",
+    "title": "crucible.project.v1",
+    "description": "project.json (docs/22 §1.1, docs/20 §8): identities, idempotency_domain, target_application, sink, source_profile, mapping_template, the accepted contracts per identity and the state. No PHI. docs/20 defines no schema for it: this is the answer of IMPLEMENTATION_NOTES.md Q-31. Written only by the engine host (H-174).",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "state",
+        "engine_version",
+        "config_path",
+        "idempotency_domain",
+        "idem_key_id",
+        "target_application",
+        "sink",
+        "source_profile",
+        "mapping_template",
+        "identity_prod",
+        "contracts"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.project.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "state": {
+            "type": "string",
+            "enum": [
+                "OPEN",
+                "CLOSED"
+            ]
+        },
+        "engine_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "config_path": {
+            "type": "string",
+            "minLength": 1
+        },
+        "idempotency_domain": {
+            "type": "string",
+            "minLength": 1
+        },
+        "idem_key_id": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "target_application": {
+            "type": "string",
+            "minLength": 1
+        },
+        "sink": {
+            "type": "string",
+            "enum": [
+                "sink_edc_migrator_package",
+                "sink_edc_api",
+                "sink_edc_internal",
+                "sink_vault_objects",
+                "sink_file",
+                "sink_sql",
+                "sink_generic"
+            ]
+        },
+        "source_profile": {
+            "type": "object",
+            "required": [
+                "name",
+                "version"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "enum": [
+                        "rave",
+                        "inform",
+                        "generic_odm",
+                        "generic_csv"
+                    ]
+                },
+                "version": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "mapping_template": {
+            "type": "string",
+            "minLength": 1
+        },
+        "identity_prod": {
+            "$ref": "#/$defs/identity"
+        },
+        "identity_test": {
+            "oneOf": [
+                {
+                    "$ref": "#/$defs/identity"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "contracts": {
+            "type": "object",
+            "required": [
+                "test",
+                "prod"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "test": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/accepted_contract"
+                    }
+                },
+                "prod": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/accepted_contract"
+                    }
+                }
+            }
+        }
+    },
+    "$defs": {
+        "identity": {
+            "type": "object",
+            "required": [
+                "kind",
+                "dsn",
+                "schema",
+                "api_version",
+                "remote_id",
+                "hosts",
+                "extra"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "enum": [
+                        "File",
+                        "Sql",
+                        "Http"
+                    ]
+                },
+                "dsn": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "schema": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "api_version": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "remote_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "hosts": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "host",
+                            "port"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "host": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "port": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 65535
+                            }
+                        }
+                    }
+                },
+                "extra": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "accepted_contract": {
+            "type": "object",
+            "required": [
+                "contract_hash",
+                "run_id",
+                "api_version",
+                "casebook_version",
+                "event_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "contract_hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "run_id": {
+                    "type": "string",
+                    "format": "run-id"
+                },
+                "api_version": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "casebook_version": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "event_id": {
+                    "type": "string",
+                    "format": "evt-id"
+                }
+            }
+        }
+    }
+}

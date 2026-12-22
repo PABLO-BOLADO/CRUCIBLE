@@ -1,0 +1,268 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/loss_register.v1.json",
+    "title": "crucible.loss_register.v1",
+    "description": "Everything from the source that does not reach the target as data, item by item (docs/20 §11.1, H-228). It carries no cell values: addresses, counts, digests and decisions. No actor or time: who decided and when come from the event in decision.event.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "run_id",
+        "extract_hash",
+        "plan_hash",
+        "contract_hash",
+        "audit_archive",
+        "entries",
+        "totals"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.loss_register.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "extract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "contract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "audit_archive": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "entries": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/entry"
+            }
+        },
+        "totals": {
+            "type": "object",
+            "required": [
+                "by_category",
+                "by_reason_code",
+                "by_source_outcome"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "by_category": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "by_reason_code": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "by_source_outcome": {
+                    "type": "object",
+                    "required": [
+                        "NO_INFORMATION",
+                        "SPONSOR_DECLINED"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "NO_INFORMATION": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "SPONSOR_DECLINED": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "entry": {
+            "type": "object",
+            "required": [
+                "entry",
+                "category",
+                "reason_code",
+                "source",
+                "count",
+                "content_digest",
+                "outcome",
+                "decision",
+                "archive_ref",
+                "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "entry": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "category": {
+                    "type": "string",
+                    "enum": [
+                        "data_item",
+                        "data_row",
+                        "codelist_value",
+                        "query",
+                        "query_authorship",
+                        "audit_trail",
+                        "signature",
+                        "provenance",
+                        "source_deletion",
+                        "attribute",
+                        "unloaded"
+                    ]
+                },
+                "reason_code": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "type": "object"
+                },
+                "target": {
+                    "type": [
+                        "object",
+                        "null"
+                    ]
+                },
+                "count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "content_digest": {
+                    "type": "string",
+                    "format": "b3-digest"
+                },
+                "outcome": {
+                    "type": "string",
+                    "enum": [
+                        "dropped",
+                        "ARCHIVED_ONLY",
+                        "NOT_SENT",
+                        "carried_as_attribute"
+                    ]
+                },
+                "source_outcome": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        null,
+                        "NO_INFORMATION",
+                        "SPONSOR_DECLINED"
+                    ]
+                },
+                "triage": {
+                    "type": "object",
+                    "required": [
+                        "class",
+                        "rows_checked",
+                        "counter_examples",
+                        "proof_hash"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "class": {
+                            "type": "string",
+                            "enum": [
+                                "EMPTY",
+                                "REDUNDANT",
+                                "TECHNICAL"
+                            ]
+                        },
+                        "function": {
+                            "type": "string"
+                        },
+                        "rows_checked": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "counter_examples": {
+                            "type": "integer",
+                            "const": 0
+                        },
+                        "proof_hash": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    }
+                },
+                "decision": {
+                    "type": "object",
+                    "required": [
+                        "kind",
+                        "ref"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "enum": [
+                                "triage",
+                                "sponsor_declined",
+                                "template_exclusion",
+                                "override",
+                                "intervention",
+                                "rows_reviewed",
+                                "accept_unloaded",
+                                "policy"
+                            ]
+                        },
+                        "ref": {
+                            "type": "string"
+                        },
+                        "event": {
+                            "type": "string",
+                            "format": "evt-id"
+                        }
+                    }
+                },
+                "archive_ref": {
+                    "type": "object",
+                    "required": [
+                        "join_index_digest"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "file": {
+                            "type": "string"
+                        },
+                        "join_index_digest": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    }
+                },
+                "text": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

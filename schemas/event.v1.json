@@ -1,0 +1,235 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/event.v1.json",
+    "title": "crucible.event.v1",
+    "description": "One JSONL line of audit/chains/<chain>.jsonl (docs/20 §1). hash(event) = BLAKE3(JCS(event)); the next event's prev is that hash. It never contains cell values: only digests, counts and addresses. ts_unix_ms is metadata and never enters the hash of a data artifact.",
+    "type": "object",
+    "required": [
+        "schema",
+        "event_id",
+        "chain",
+        "seq",
+        "prev",
+        "caused_by",
+        "ts_unix_ms",
+        "project_id",
+        "run_id",
+        "gate",
+        "kind",
+        "actor",
+        "subject",
+        "data",
+        "reason_code",
+        "signature"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.event.v1"
+        },
+        "event_id": {
+            "type": "string",
+            "format": "evt-id"
+        },
+        "chain": {
+            "type": "string",
+            "pattern": "^(w[0-9]{2}|coord|broker|project|portfolio)$"
+        },
+        "seq": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "prev": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "caused_by": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "format": "evt-id"
+            }
+        },
+        "ts_unix_ms": {
+            "type": "integer"
+        },
+        "project_id": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "run-id"
+        },
+        "gate": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "GATE_0_PRECONDITIONS",
+                "GATE_1_INDEXING",
+                "GATE_2_EVALUATION",
+                "GATE_3_TRANSFORMATION",
+                "GATE_3_2_SECOND_AUDIT",
+                "GATE_4_RECONCILIATION",
+                "GATE_4_5_REHEARSAL",
+                "GATE_5_LOAD",
+                "GATE_5_5_POST_LOAD_RECONCILIATION"
+            ]
+        },
+        "kind": {
+            "type": "string",
+            "enum": [
+                "PRECONDITION_CHECKED",
+                "EXTRACT_WRITTEN",
+                "BLOCK_INDEXED",
+                "PROFILE_WRITTEN",
+                "PLAN_PROPOSED",
+                "PLAN_COMPILED",
+                "OVERRIDE_RECORDED",
+                "APPROVAL_SIGNED",
+                "APPROVAL_INVALIDATED",
+                "TRANCHE_ASSIGNED",
+                "TRANCHE_WRITTEN",
+                "VERDICT_A1",
+                "VERDICT_A2",
+                "ARBITRATION",
+                "BLOCK_SEALED",
+                "DEFECT_REGISTERED",
+                "POLICY_DECIDED",
+                "MANUAL_INTERVENTION",
+                "REPORT_SIGNED",
+                "DEST_REQUEST",
+                "DEST_RESPONSE",
+                "READBACK_COMPARED",
+                "CONTRACT_REBASELINED",
+                "PURGE_EXECUTED",
+                "STOP",
+                "RESUME",
+                "SLO_MEASURED",
+                "EVIDENCE_ACKNOWLEDGED",
+                "CHAIN_ANCHORED",
+                "VERDICT_A1_COMMIT",
+                "REBASELINED",
+                "AMENDMENT_PROPOSED",
+                "ROWS_REVIEWED",
+                "EXTRACT_ABORTED",
+                "CHAIN_TAIL_TORN",
+                "CELL_VALUE_VIEWED",
+                "RULEPACK_PROMOTED",
+                "CONFIG_CHANGED",
+                "ROLES_CHANGED",
+                "MATERIALIZED",
+                "MATERIALIZE_KEY_REVEALED",
+                "EVIDENCE_EXPORTED",
+                "APPROVAL_WITHDRAWN",
+                "RUN_CREATED",
+                "RUN_ABANDONED",
+                "JOB_CANCELLED",
+                "PROJECT_CLOSED",
+                "SESSION_EXPIRED",
+                "WORKER_OOM",
+                "DISK_FULL",
+                "EXTENSION_APPROVED",
+                "PROJECT_CREATED",
+                "RUN_CLOSED",
+                "RUN_SUPERSEDED",
+                "PROJECT_REOPENED",
+                "CLOSE_ACT_SIGNED",
+                "KEY_RECOVERED",
+                "SIGNING_KEY_ROTATED",
+                "LOAD_PAUSED",
+                "LOAD_RESUMED",
+                "PURGE_CONFIRMED",
+                "UNLOADED_ACCEPTED",
+                "GO_NO_GO_RECORDED",
+                "EXTERNAL_SIGNOFF_ATTACHED",
+                "REMOVALS_DECIDED",
+                "SOURCE_FINGERPRINT_CHECKED",
+                "AMENDMENT_APPLIED",
+                "LEDGER_RESET",
+                "BACKUP_TAKEN",
+                "RESTORE_VERIFIED",
+                "SIGNER_ENROLLED",
+                "STUDY_ENQUEUED",
+                "STUDY_STATE_CHANGED",
+                "TEMPLATE_PROMOTED",
+                "PACKAGE_WRITTEN",
+                "AUDIT_ARCHIVED",
+                "LOSS_REGISTER_SIGNED",
+                "BATCH_SIGNOFF_SESSION",
+                "DESIGN_CHANGE_PROPOSED",
+                "DESIGN_CHANGE_APPROVED",
+                "DESIGN_CHANGE_APPLIED",
+                "LINEAGE_CLOSED",
+                "DATA_KEY_ROTATED"
+            ]
+        },
+        "actor": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "required": [
+                "sid",
+                "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "sid": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "subject": {
+            "type": "object",
+            "additionalProperties": {
+                "type": [
+                    "string",
+                    "integer",
+                    "boolean",
+                    "null"
+                ]
+            }
+        },
+        "data": {
+            "type": "object",
+            "additionalProperties": {
+                "type": [
+                    "string",
+                    "integer",
+                    "boolean",
+                    "null",
+                    "array",
+                    "object"
+                ]
+            }
+        },
+        "reason_code": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "signature": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    }
+}

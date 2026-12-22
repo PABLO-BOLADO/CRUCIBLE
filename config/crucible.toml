@@ -1,0 +1,53 @@
+# CRUCIBLE configuration (docs/14 §2).
+#
+# Two sections with different effects, plus the source declaration, which
+# belongs to the extract:
+#
+#   [semantics]  everything that can change a result; enters the plan (config_hash)
+#   [runtime]    how it runs; never enters the plan
+#   [source]     the source declaration; part of the extract, not of the plan
+#
+# The data root must be outside OneDrive, on a BitLocker volume (docs/01 §8).
+
+schema = "crucible.config.v1"
+
+[semantics]
+rows_per_block = 1000000
+max_manual_review_records = 50
+max_decisions_per_run = 120
+tau_auto_bp = 3500
+s_min_assign_bp = 4000
+max_null_rate_required_bp = 500
+v_sample_rows = 100000
+rule_coverage_min_bp = 9500
+max_new_items_per_study = 10
+# Only CHECKED against the version of the normalization tables the engine
+# embeds (docs/02 §A.5b). Writing another version here changes nothing.
+unicode_version = "18.0.0"
+tzdb_version = "2025b"
+
+[source]
+encoding = "utf-8"
+timezone = "Europe/Madrid"
+
+[runtime]
+project = "prj_xp-301"
+data_root = "C:\\CRUCIBLE-data"
+n_workers = 0
+batch_rows = 65536
+worker_mem_bytes = 2147483648
+coordinator_mem_bytes = 1073741824
+profile_mem_bytes = 1073741824
+oom_max_halvings = 4
+max_bytes_per_block = 268435456
+min_free_disk_bytes = 21474836480
+availability_mode = "hold"
+inactivity_lock_minutes = 10
+
+[runtime.security]
+require_bitlocker = true
+require_firewall_block = true
+disallow_synced_data_root = true
+# Development profile: unsigned executables are accepted and every report is
+# marked NOT VALID FOR PRODUCTION (docs/15 §2.1).
+allow_dev_unsigned = true

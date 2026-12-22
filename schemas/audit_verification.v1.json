@@ -1,0 +1,157 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/audit_verification.v1.json",
+    "title": "crucible.audit_verification.v1",
+    "description": "Result of audit.verify (docs/14 §1, docs/20 §7.2.2): chains, external anchors and signatures. docs/20 defines no artifact for it; this schema is the Phase 0 answer (IMPLEMENTATION_NOTES.md, Q-01). It carries no time.",
+    "type": "object",
+    "required": [
+        "schema",
+        "engine_version",
+        "project_id",
+        "chains",
+        "anchors",
+        "signatures_verified",
+        "ledger_segments",
+        "result",
+        "exit_code"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.audit_verification.v1"
+        },
+        "engine_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "chains": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "chain",
+                    "events",
+                    "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "chain": {
+                        "type": "string",
+                        "pattern": "^(w[0-9]{2}|coord|broker|project|portfolio)$"
+                    },
+                    "events": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "head": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "b3-digest"
+                    },
+                    "seq": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0
+                    },
+                    "status": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        },
+        "anchors": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "event_id",
+                    "global_root",
+                    "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "event_id": {
+                        "type": "string",
+                        "format": "evt-id"
+                    },
+                    "global_root": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "status": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        },
+        "global_root": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "short_code": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 12,
+            "maxLength": 12
+        },
+        "signatures_verified": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "ledger_segments": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "signing_public_key": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1
+        },
+        "result": {
+            "type": "string",
+            "enum": [
+                "OK",
+                "FAILED"
+            ]
+        },
+        "exit_code": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+        },
+        "reason_code": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                null,
+                "HASH_MISMATCH",
+                "CHAIN_TAIL_TORN",
+                "CAPABILITY_DENIED"
+            ]
+        },
+        "signature": {
+            "type": "string",
+            "minLength": 1
+        }
+    }
+}

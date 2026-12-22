@@ -1,0 +1,106 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/amendment.v1.json",
+    "title": "crucible.amendment.v1",
+    "description": "Groups N policies decided after sign-off 1 into one mechanical application (docs/20 §3.5, H-102, H-210b). It has no signature of its own.",
+    "type": "object",
+    "required": [
+        "schema",
+        "amendment_id",
+        "base_plan_hash",
+        "pairs",
+        "predicted_delta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.amendment.v1"
+        },
+        "amendment_id": {
+            "type": "string",
+            "pattern": "^amd_[0-9]+$"
+        },
+        "base_plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "pairs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "pair",
+                    "policy_hash_before",
+                    "policy_hash_after",
+                    "overrides_added",
+                    "overrides_revoked",
+                    "patterns",
+                    "requeued_tranches",
+                    "carried_tranches_digest"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "pair": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "policy_hash_before": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "policy_hash_after": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    },
+                    "overrides_added": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    },
+                    "overrides_revoked": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "b3-digest"
+                        }
+                    },
+                    "patterns": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "requeued_tranches": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "carried_tranches_digest": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "predicted_delta": {
+            "type": "object",
+            "required": [
+                "manual_review_count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "manual_review_count": {
+                    "type": "integer"
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

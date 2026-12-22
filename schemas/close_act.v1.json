@@ -1,0 +1,206 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/close_act.v1.json",
+    "title": "crucible.close_act.v1",
+    "description": "The project's close act (docs/20 §3.6, H-109, H-176). Signed by Release and Supervisor; immutable; a reopening produces a new act with sequence 2 and supersedes.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project_id",
+        "sequence",
+        "supersedes",
+        "runs",
+        "final_row_status",
+        "ledger",
+        "loss_register",
+        "audit_archive",
+        "design_changes",
+        "lineage_root_ab",
+        "lineage_root_abv",
+        "row_outcomes",
+        "purge_hold_days",
+        "retained",
+        "purge_after",
+        "external_signoffs",
+        "chain_root"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.close_act.v1"
+        },
+        "project_id": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "sequence": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "supersedes": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "runs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "run_id",
+                    "state",
+                    "run_manifest"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "run_id": {
+                        "type": "string",
+                        "format": "run-id"
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "ACTIVE",
+                            "ABANDONED",
+                            "CLOSED",
+                            "SUPERSEDED"
+                        ]
+                    },
+                    "run_manifest": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "final_row_status": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "ledger": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "string",
+                "format": "b3-digest"
+            }
+        },
+        "loss_register": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "audit_archive": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "design_changes": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "format": "b3-digest"
+            }
+        },
+        "lineage_root_ab": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "lineage_root_abv": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "row_outcomes": {
+            "type": "object",
+            "required": [
+                "LOADED",
+                "NO_INFORMATION",
+                "SPONSOR_DECLINED",
+                "QUARANTINED"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "LOADED": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "NO_INFORMATION": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "SPONSOR_DECLINED": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "QUARANTINED": {
+                    "type": "integer",
+                    "const": 0
+                }
+            }
+        },
+        "purge_hold_days": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "retained": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "purge_after": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "external_signoffs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "reference",
+                    "role",
+                    "document_hash"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "reference": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "role": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "document_hash": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "chain_root": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

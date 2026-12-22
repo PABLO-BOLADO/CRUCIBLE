@@ -1,0 +1,239 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/migrator_package.v1.json",
+    "title": "crucible.migrator_package.v1",
+    "description": "The manifest of a package written by sink_edc_migrator_package (docs/20 §11.4, H-223). It carries no cell values and goes in the evidence. rows is a count, never a value.",
+    "type": "object",
+    "required": [
+        "schema",
+        "project",
+        "run_id",
+        "study",
+        "identity",
+        "package",
+        "contract_hash",
+        "plan_hash",
+        "policy_hash",
+        "exec_hash",
+        "signoff2_root",
+        "template_schema",
+        "files",
+        "files_root",
+        "counts",
+        "limits",
+        "lint",
+        "keys"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.migrator_package.v1"
+        },
+        "project": {
+            "type": "string",
+            "format": "prj-id"
+        },
+        "run_id": {
+            "type": "string",
+            "format": "run-id"
+        },
+        "study": {
+            "type": "string"
+        },
+        "identity": {
+            "type": "string",
+            "enum": [
+                "prod",
+                "test"
+            ]
+        },
+        "package": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "contract_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "plan_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "policy_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "exec_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signoff2_root": {
+            "description": "Merkle root of the sealed tranche manifests sign-off 2 approved (docs/20 11.4, 3.5); null before sign-off 2, which is the package of the rehearsal (D-228).",
+            "type": ["string", "null"],
+            "format": "b3-digest"
+        },
+        "template_schema": {
+            "type": "object",
+            "required": [
+                "version",
+                "hash"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "version": {
+                    "type": "string"
+                },
+                "hash": {
+                    "type": "string",
+                    "format": "b3-digest"
+                }
+            }
+        },
+        "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "path",
+                    "role",
+                    "form",
+                    "rows",
+                    "bytes",
+                    "b3"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "form_data",
+                            "events",
+                            "queries",
+                            "attributes",
+                            "mapping"
+                        ]
+                    },
+                    "form": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "rows": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0
+                    },
+                    "bytes": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                    },
+                    "b3": {
+                        "type": "string",
+                        "format": "b3-digest"
+                    }
+                }
+            }
+        },
+        "files_root": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "counts": {
+            "type": "object"
+        },
+        "limits": {
+            "type": "object",
+            "required": [
+                "largest_file_bytes",
+                "load_number",
+                "cumulative_bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "largest_file_bytes": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                },
+                "load_number": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                },
+                "cumulative_bytes": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                }
+            }
+        },
+        "lint": {
+            "type": "object",
+            "required": [
+                "utf8",
+                "hyphen_minus_only",
+                "hierarchy_complete",
+                "itemgroup_sequence_present",
+                "values_in_design",
+                "queries_valid",
+                "template_schema_valid",
+                "deterministic"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "utf8": {
+                    "type": "boolean"
+                },
+                "hyphen_minus_only": {
+                    "type": "boolean"
+                },
+                "hierarchy_complete": {
+                    "type": "boolean"
+                },
+                "itemgroup_sequence_present": {
+                    "type": "boolean"
+                },
+                "values_in_design": {
+                    "type": "boolean"
+                },
+                "queries_valid": {
+                    "type": "boolean"
+                },
+                "template_schema_valid": {
+                    "type": "boolean"
+                },
+                "deterministic": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "loss_register": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "audit_archive": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "keys": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "signature": {
+            "type": "string"
+        }
+    }
+}

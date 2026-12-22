@@ -1,0 +1,391 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://crucible.invalid/schemas/cde.v1.json",
+    "title": "crucible.cde.v1",
+    "description": "CRUCIBLE's normalised view of the study design at one casebook version (docs/20 §11.6, H-226). contract_hash = BLAKE3(canonical CDE || SDS hash or empty || api_version). capabilities are left out: they are declared by the sink.",
+    "type": "object",
+    "required": [
+        "schema",
+        "study",
+        "casebook_version",
+        "cde_hash",
+        "sds_hash",
+        "event_groups",
+        "forms",
+        "codelists",
+        "unit_codelists",
+        "rules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "schema": {
+            "type": "string",
+            "const": "crucible.cde.v1"
+        },
+        "study": {
+            "type": "string",
+            "minLength": 1
+        },
+        "casebook_version": {
+            "type": "string",
+            "minLength": 1
+        },
+        "cde_hash": {
+            "type": "string",
+            "format": "b3-digest"
+        },
+        "sds_hash": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "b3-digest"
+        },
+        "event_groups": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "label",
+                    "repeating",
+                    "max_repeats",
+                    "order",
+                    "events"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "repeating": {
+                        "type": "boolean"
+                    },
+                    "max_repeats": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1
+                    },
+                    "order": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "name",
+                                "label",
+                                "order",
+                                "forms"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "order": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "forms": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "forms": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "label",
+                    "repeating",
+                    "max_repeats",
+                    "item_groups"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "repeating": {
+                        "type": "boolean"
+                    },
+                    "max_repeats": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1
+                    },
+                    "item_groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "name",
+                                "label",
+                                "repeating",
+                                "max_repeats",
+                                "order",
+                                "items"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "type": "string"
+                                },
+                                "repeating": {
+                                    "type": "boolean"
+                                },
+                                "max_repeats": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ],
+                                    "minimum": 1
+                                },
+                                "order": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "items": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/$defs/item"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "codelists": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "codes"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "codes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/code"
+                        }
+                    }
+                }
+            }
+        },
+        "unit_codelists": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "units"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "units": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/$defs/code"
+                        }
+                    }
+                }
+            }
+        },
+        "rules": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "kind",
+                    "reads",
+                    "writes"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "EditCheck",
+                            "Derivation",
+                            "Other"
+                        ]
+                    },
+                    "reads": {
+                        "type": "array",
+                        "items": {
+                            "type": "array"
+                        }
+                    },
+                    "writes": {
+                        "type": "array",
+                        "items": {
+                            "type": "array"
+                        }
+                    }
+                }
+            }
+        },
+        "signature": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "item": {
+            "type": "object",
+            "required": [
+                "name",
+                "label",
+                "type",
+                "required",
+                "length",
+                "precision",
+                "codelist",
+                "unit_codelist",
+                "unknown_parts",
+                "order",
+                "derived_by"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "Text",
+                        "Number",
+                        "Date",
+                        "DateTime",
+                        "Time",
+                        "Codelist",
+                        "UnitCodelist",
+                        "Checkbox",
+                        "Other"
+                    ]
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "length": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 0
+                },
+                "precision": {
+                    "type": [
+                        "object",
+                        "null"
+                    ],
+                    "required": [
+                        "digits",
+                        "scale"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                        "digits": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "scale": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                },
+                "codelist": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "unit_codelist": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "unknown_parts": {
+                    "type": "boolean"
+                },
+                "order": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "derived_by": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "code": {
+            "type": "object",
+            "required": [
+                "code",
+                "label",
+                "order"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "order": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        }
+    }
+}
