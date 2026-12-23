@@ -564,6 +564,12 @@ fn step_crate_graph(report: &mut Report) {
             ][..],
         ),
         ("crucible-cli", &["crucible-core", "crucible-engine"][..]),
+        // The egress broker is a separate process outside the engine graph
+        // (docs/01 §6.3): it drains the encrypted queue that `load` writes.
+        (
+            "crucible-broker",
+            &["crucible-core", "crucible-ledger", "crucible-load"][..],
+        ),
         // The UI is a separate process and links no engine code.
         ("crucible-ui", &[][..]),
         ("xtask", &[][..]),
@@ -660,10 +666,37 @@ fn step_crate_graph(report: &mut Report) {
     }
 }
 
+/// Runs `cargo test` over every workspace crate, in two halves.
+///
+/// `--workspace` unifies the features of all the crates, which can relink
+/// `xtask.exe` while it is the running process; Windows refuses that with
+/// "access denied" and no test runs. `xtask` is therefore tested on its own,
+/// with the features `cargo xtask` itself was built with. Nothing is left out.
+/// Returns the standard output of both halves, or what failed.
+fn workspace_tests(filter: &[&str]) -> Result<String, String> {
+    let mut stdout = String::new();
+    for selection in [
+        &["test", "--workspace", "--exclude", "xtask"][..],
+        &["test", "--package", "xtask"][..],
+    ] {
+        let args: Vec<&str> = selection.iter().chain(filter).copied().collect();
+        let output = cargo(&args).map_err(|err| format!("cargo test could not run: {err}"))?;
+        let text = String::from_utf8_lossy(&output.stdout);
+        if !output.status.success() {
+            return Err(format!(
+                "{}\n{}",
+                text.trim(),
+                String::from_utf8_lossy(&output.stderr).trim()
+            ));
+        }
+        stdout.push_str(&text);
+    }
+    Ok(stdout)
+}
+
 fn step_tests(report: &mut Report) {
-    match cargo(&["test", "--workspace"]) {
-        Ok(output) if output.status.success() => {
-            let stdout = String::from_utf8_lossy(&output.stdout);
+    match workspace_tests(&[]) {
+        Ok(stdout) => {
             let passed: usize = stdout
                 .lines()
                 .filter_map(|line| line.strip_prefix("test result: ok. "))
@@ -672,22 +705,15 @@ fn step_tests(report: &mut Report) {
                 .sum();
             report.pass("tests", &format!("{passed} tests passed"));
         }
-        Ok(output) => report.fail("tests", String::from_utf8_lossy(&output.stdout).trim()),
-        Err(err) => report.fail("tests", &format!("cargo test could not run: {err}")),
+        Err(what) => report.fail("tests", &what),
     }
 }
 
 fn step_vectors(report: &mut Report) {
     // docs/15 §2.2 step 4: the vectors with Rust **and** with verifier-py.
-    match cargo(&["test", "--workspace", "--", "vector"]) {
-        Ok(output) if output.status.success() => {
-            report.pass("vectors(rust)", "tests/vectors/*.jsonl are green in Rust")
-        }
-        Ok(output) => report.fail(
-            "vectors(rust)",
-            String::from_utf8_lossy(&output.stdout).trim(),
-        ),
-        Err(err) => report.fail("vectors(rust)", &format!("cargo test could not run: {err}")),
+    match workspace_tests(&["--", "vector"]) {
+        Ok(_) => report.pass("vectors(rust)", "tests/vectors/*.jsonl are green in Rust"),
+        Err(what) => report.fail("vectors(rust)", &what),
     }
     step_vectors_verifier_py(report);
 }

@@ -20,7 +20,7 @@ to its own crate when build times or the team justify it (§4).
 
 ---
 
-## 2. The eight crates
+## 2. The nine crates
 
 | Crate | Purpose | Depends on |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ to its own crate when build times or the team justify it (§4).
 | `crucible-engine` | Engine host: coordinator jobs (state machine), dispatcher, worker threads, egress-broker control, JSON-RPC server (H-174); **portfolio scheduler** and **template library** (H-227, H-232) | all of the above |
 | `crucible-cli` | Headless execution | `engine` |
 | `crucible-ui` | Tauri 2 interface | **none in Rust**: talks to `engine` over JSON-RPC (`docs/20` §7) |
+| `crucible-broker` | Egress broker (§6.3): separate process outside the engine graph, drains the encrypted queue written by `load` | `core`, `ledger`, `load` |
 
 > **Audit change (H-30, H-31).** There used to be 6 crates: the coordinator and the dispatcher had no
 > crate (the `scheduler` lived in `load`), and `audit` mixed the log, which everyone uses, with the
