@@ -691,11 +691,13 @@ publication review of §14.6 changed comments and documentation only; they are k
 
 **Note on commit identifiers.** Later on 2026-12-22 the history of `main` was consolidated into
 fifteen signed commits, one per logical area (`a8daa6d` carries that tree); the 349 commits of the
-development history (14 merges, 2026-12-07 to 2026-12-22) are kept reachable through the tag
-`archive/pre-consolidation-2026-12-22`. Every hash cited in this file and inside the validation
-records (`cdaa53c`, `20a35b5`, `9d53bed`, `de70354`, `f064919`, `326f8da`, `8c38b61`, `3026a86`)
-resolves with `git cat-file -t <hash>` and names the tree on which the run was taken; the release
-copy `RELEASE_NOTES.md` and the OQ/PQ records keep the hashes they were executed on.
+development history (14 merges, 2026-12-07 to 2026-12-22) are not part of the delivered repository
+and are kept outside it in the preserved bundle
+`C:\Users\josep\Projects\crucible-preserved-20261222\crucible-main-full.bundle`. The hashes cited in
+this file and inside the validation records (`cdaa53c`, `20a35b5`, `9d53bed`, `de70354`, `f064919`,
+`326f8da`) name the pre-consolidation trees on which the runs were taken and resolve in that bundle;
+the hashes of the consolidated commits (`8c38b61`, `3026a86`) resolve in this repository. The
+release copy `RELEASE_NOTES.md` and the OQ/PQ records keep the hashes they were executed on.
 
 What these records still do not cover: an independent reviewer's sign-off (`OQ_PROTOCOL.md` /
 `PQ_PROTOCOL.md`), the clean-room run, the signing of the validation records, the R_rave and
