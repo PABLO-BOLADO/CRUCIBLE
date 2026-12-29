@@ -2,7 +2,7 @@
 
 **Version:** 0.1.0 (`Cargo.toml`; replace with the version passed to `build-portable.ps1 -Version` and to
 `wix build -d EngineVersion` when it differs)
-**Date / commit:** to be filled by the build (from the release commit)
+**Date / commit:** 2026-12-22 / `3026a860ae23`
 **Status:** demonstration and evaluation build — not a validated production installation
 
 ## 1. What is in this release
@@ -149,17 +149,17 @@ result, optional missing values, exact unit conversions when both units are allo
   `validation_common.ps1`) with parse-only report verification; the real validation runs remain to be
   executed by the owner.
 
-## 3. Build hashes (to be filled by the build)
+## 3. Build hashes
 
-The values below are placeholders; the build fills them from `SHA256SUMS.txt` and the release commit.
-No hash is claimed until the real artefact exists.
+These are the artefacts built and signed on 2026-12-22 (`delivery/RESULTS.md` §14.4), from the commit in
+the table; later commits are not in them. The next build writes its own values in its copy of this file.
 
 | Artefact | Size (bytes) | SHA-256 |
 | --- | --- | --- |
-| `CRUCIBLE-portable-0.1.0.zip` | `TODO` | `TODO` (from `SHA256SUMS.txt`) |
-| `CRUCIBLE-0.1.0-x64.msi` (optional) | `TODO` | `TODO` (from `SHA256SUMS.txt`) |
-| `SHA256SUMS.txt` (outer) | `TODO` | `TODO` |
-| Git commit | — | `TODO` |
+| `CRUCIBLE-portable-0.1.0.zip` | 46,958,873 | `dbc97107e849a9b1a6691b6bd61f0dd69b30d8f5c15ce32edb4b7c5d8f7712a6` |
+| `CRUCIBLE-0.1.0-x64.msi` (optional) | 36,478,976 | `545936690e2de49971ec8f43cbd99af2f11ff02b3e7eea2db8e29de652728597` |
+| `SHA256SUMS.txt` (outer) | 183 | `042d48359eadb1243b0622e22335d58e5eabc36784b02fa46fd62195c18873ab` |
+| Git commit | — | `3026a860ae23` |
 | Engine version (`Cargo.toml`) | — | `0.1.0` |
 | Python runtime | — | CPython 3.12.10 embeddable, SHA-256 `4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3` (see `delivery/install/BUILD_BUNDLE.md` §2) |
 

@@ -106,9 +106,10 @@ defects seeded on top. Its state (prior evidence of 2026-12-14 and findings F-1â
 
 ## 5. How it relates to a migration team's daily work
 
-- **Legacy sources.** The engine reads CDISC ODM 1.3.2 metadata with SAS XPT datasets. A reader for
-  the Medidata Rave shape of ODM exists as a library, tested on public data and not connected to the
-  engine host; InForm exists only as a profile name.
+- **Legacy sources.** The engine host reads CDISC ODM 1.3.2 metadata with SAS XPT datasets, the
+  Medidata Rave shape of ODM, InForm-style exports and CSV. The Rave profile runs from the host to the
+  close act on public trial data (R_ist); the InForm profile is tested up to the extract, on a
+  synthetic set. Neither was checked against a customer export.
 - **Validation scripts and listings.** `tools/listings` builds a SQLite review database from the
   source, the target and the close act and runs 60 SQL listings (source, reconciliation and
   verification) to CSV. Adding a check is one `SELECT` with a header.
